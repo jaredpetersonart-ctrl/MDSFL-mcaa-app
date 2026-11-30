@@ -312,6 +312,13 @@
             color: var(--accent-blue);
         }
 
+        .matchup-helmet-img {
+            width: 68px;
+            height: 56px;
+            object-fit: contain;
+            display: block;
+        }
+
         .team-name {
             font-size: 0.85rem;
             font-weight: 700;
@@ -531,8 +538,10 @@
                 </div>
                 <div class="matchup-teams">
                     <div class="team-block">
-                        <div class="team-logo-circle" style="color: #4ade80;">
-                            <i class="fa-solid fa-shield-cat"></i>
+                        <div id="away-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
+                            <div class="team-logo-circle" style="color: #4ade80;">
+                                <i class="fa-solid fa-shield-cat"></i>
+                            </div>
                         </div>
                         <span class="team-name" id="away-team-name">USC</span>
                     </div>
@@ -542,8 +551,10 @@
                     </div>
 
                     <div class="team-block">
-                        <div class="team-logo-circle" style="color: #38bdf8;">
-                            <i class="fa-solid fa-hat-cowboy-side"></i>
+                        <div id="home-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
+                            <div class="team-logo-circle" style="color: #38bdf8;">
+                                <i class="fa-solid fa-hat-cowboy-side"></i>
+                            </div>
                         </div>
                         <span class="team-name" id="home-team-name">Penn State</span>
                     </div>
@@ -752,6 +763,16 @@
         }
     }
 
+    function renderMatchupLogo(elementId, { helmet, alt, icon, color }) {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        if (helmet) {
+            el.innerHTML = `<img src="${helmet}" alt="${alt}" class="matchup-helmet-img">`;
+        } else {
+            el.innerHTML = `<div class="team-logo-circle" style="color: ${color};"><i class="fa-solid ${icon}"></i></div>`;
+        }
+    }
+
     function switchLeague(league) {
         activeLeague = league;
         document.getElementById('btn-mdsfl').classList.remove('active');
@@ -770,6 +791,8 @@
             headlineTag.textContent = 'MDSFL Central Wire';
             awayTeam.textContent = 'USC';
             homeTeam.textContent = 'Penn State';
+            renderMatchupLogo('away-team-logo', { icon: 'fa-shield-cat', color: '#4ade80' });
+            renderMatchupLogo('home-team-logo', { icon: 'fa-hat-cowboy-side', color: '#38bdf8' });
         } else {
             document.getElementById('btn-mcaa').classList.add('active');
             heroLeagueTag.textContent = 'MCAA Dynasty';
@@ -777,6 +800,8 @@
             headlineTag.textContent = 'MCAA Press Release';
             awayTeam.textContent = 'Menomonee';
             homeTeam.textContent = 'Saint Cloud';
+            renderMatchupLogo('away-team-logo', { helmet: 'menomonee.png', alt: 'Menomonee Wolfpack helmet' });
+            renderMatchupLogo('home-team-logo', { helmet: 'saint-cloud.png', alt: 'Saint Cloud Norsemen helmet' });
         }
 
         renderTeams(league);
