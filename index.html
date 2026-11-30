@@ -714,18 +714,26 @@
             { name: "High Plains A&M Mustangs", short: "High Plains", mascot: "Mustangs", coach: "TBD", record: "0-0", scheme: "MCAA", helmet: "high-plain.png", icon: "fa-helmet-safety", color: "#94a3b8", notes: "MCAA member program." },
             { name: "UM Flathead", short: "UM Flathead", mascot: "MCAA", coach: "TBD", record: "0-0", scheme: "MCAA", helmet: "um-flathead.png", icon: "fa-helmet-safety", color: "#94a3b8", notes: "MCAA member program." }
         ],
-        MDSFL: Array.from({ length: 18 }, (_, i) => ({
-            name: `MDSFL Program ${i + 1}`,
-            short: `Program ${i + 1}`,
-            mascot: "MDSFL",
-            coach: "TBD",
-            record: "0-0",
-            scheme: "Spring League",
-            helmet: "",
-            icon: "fa-football",
-            color: "#38bdf8",
-            notes: "Midwest Division Spring Football League program."
-        }))
+        MDSFL: [
+            { name: "Illinois Fighting Illini", short: "Illinois", mascot: "Fighting Illini", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "illini.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." },
+            { name: "Indiana Hoosiers", short: "Indiana", mascot: "Hoosiers", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "hoosiers.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
+            { name: "Iowa Hawkeyes", short: "Iowa", mascot: "Hawkeyes", coach: "Bryson Steele", record: "0-0", scheme: "MDSFL", helmet: "hawkeyes.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
+            { name: "Maryland Terrapins", short: "Maryland", mascot: "Terrapins", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "terps.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
+            { name: "Michigan Wolverines", short: "Michigan", mascot: "Wolverines", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "wolverines.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
+            { name: "Michigan State Spartans", short: "Michigan State", mascot: "Spartans", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "spartans.png", icon: "fa-helmet-safety", color: "#22c55e", notes: "MDSFL member program." },
+            { name: "Minnesota Golden Gophers", short: "Minnesota", mascot: "Golden Gophers", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "gophers.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
+            { name: "Nebraska Cornhuskers", short: "Nebraska", mascot: "Cornhuskers", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "huskers.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
+            { name: "Northwestern Wildcats", short: "Northwestern", mascot: "Wildcats", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "wildcats.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
+            { name: "Ohio State Buckeyes", short: "Ohio State", mascot: "Buckeyes", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "buckeyes.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
+            { name: "Oregon Ducks", short: "Oregon", mascot: "Ducks", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "ducks.png", icon: "fa-helmet-safety", color: "#4ade80", notes: "MDSFL member program." },
+            { name: "Penn State Nittany Lions", short: "Penn State", mascot: "Nittany Lions", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "nittanylions.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
+            { name: "Purdue Boilermakers", short: "Purdue", mascot: "Boilermakers", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "boilermakers.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
+            { name: "Rutgers Scarlet Knights", short: "Rutgers", mascot: "Scarlet Knights", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "scarlet-knights.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
+            { name: "UCLA Bruins", short: "UCLA", mascot: "Bruins", coach: "Allen Ways", record: "0-0", scheme: "MDSFL", helmet: "bruins.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
+            { name: "USC Trojans", short: "USC", mascot: "Trojans", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "trojans.png", icon: "fa-helmet-safety", color: "#f59e0b", notes: "MDSFL member program." },
+            { name: "Washington Huskies", short: "Washington", mascot: "Huskies", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "huskies.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
+            { name: "Wisconsin Badgers", short: "Wisconsin", mascot: "Badgers", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "badgers.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." }
+        ]
     };
 
     let activeLeague = 'MDSFL';
@@ -736,12 +744,11 @@
         const count = document.getElementById('teams-dir-count');
         const list = TEAMS_DATA[league] || [];
 
-        if (title) title.textContent = `${league} Programs`;
-        if (count) count.textContent = `${list.length} TEAMS`;
+        if (title) title.textContent = `${league} Programs`; if (count) count.textContent = `${list.length} TEAMS`;
         if (!grid) return;
 
         grid.innerHTML = list.map((team, idx) => `
-            <div class="generic-card" style="padding: 14px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; cursor: pointer;" onclick="openTeamModal('${league}', ${idx})">
+            <div class="generic-card" style="padding: 14px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; cursor: pointer;" onclick="openTeamModal('${league}',${idx})">
                 ${
                     team.helmet
                         ? `<img src="${team.helmet}" alt="${team.name} helmet" style="width: 76px; height: 64px; object-fit: contain; display: block;">`
@@ -750,86 +757,4 @@
                            </div>`
                 }
                 <div>
-                    <div style="font-size: 0.95rem; font-weight: 700;">${team.short}</div>
-                    <div style="font-size: 0.75rem; color: var(--accent-gold); font-weight: 600;">${team.mascot}</div>
-                </div>
-            </div>
-        `).join('');
-    }
-
-    function openTeamModal(league, idx) {
-        const team = TEAMS_DATA[league]?.[idx];
-        if (!team) return;
-        document.getElementById('modal-team-league').textContent = `${league} Dynasty`;
-        document.getElementById('modal-team-name').textContent = team.name;
-        document.getElementById('modal-team-coach').textContent = `Head Coach: ${team.coach}`;
-        document.getElementById('modal-team-meta').textContent = `Record: ${team.record} \u2022 Identity: ${team.scheme}`;
-        document.getElementById('modal-team-notes').textContent = team.notes;
-        document.getElementById('team-modal').style.display = 'flex';
-    }
-
-    function closeTeamModal(event) {
-        if (!event || event.target.id === 'team-modal') {
-            document.getElementById('team-modal').style.display = 'none';
-        }
-    }
-
-    function switchLeague(league) {
-        activeLeague = league;
-        document.getElementById('btn-mdsfl').classList.remove('active');
-        document.getElementById('btn-mcaa').classList.remove('active');
-
-        const heroLeagueTag = document.getElementById('hero-league-tag');
-        const heroTitle = document.getElementById('hero-title-text');
-        const headlineTag = document.getElementById('headline-tag-text');
-        const homeTeam = document.getElementById('home-team-name');
-        const awayTeam = document.getElementById('away-team-name');
-
-        if (league === 'MDSFL') {
-            document.getElementById('btn-mdsfl').classList.add('active');
-            heroLeagueTag.textContent = 'MDSFL Dynasty';
-            heroTitle.innerHTML = 'Spring League<br>Showdown';
-            headlineTag.textContent = 'MDSFL Central Wire';
-            awayTeam.textContent = 'USC';
-            homeTeam.textContent = 'Penn State';
-        } else {
-            document.getElementById('btn-mcaa').classList.add('active');
-            heroLeagueTag.textContent = 'MCAA Dynasty';
-            heroTitle.innerHTML = 'Saint Cloud<br>Norsemen';
-            headlineTag.textContent = 'MCAA Press Release';
-            awayTeam.textContent = 'Menomonee';
-            homeTeam.textContent = 'Saint Cloud';
-        }
-
-        renderTeams(league);
-    }
-
-    function switchSubTab(event, tabId) {
-        if (event) event.preventDefault();
-
-        document.querySelectorAll('.sub-tab').forEach(tab => tab.classList.remove('active'));
-        if (event && event.currentTarget) {
-            event.currentTarget.classList.add('active');
-        }
-
-        document.querySelectorAll('.view-pane').forEach(pane => pane.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-    }
-
-    function switchBottomNav(event, tabId, navItemId) {
-        if (event) event.preventDefault();
-
-        document.querySelectorAll('.sub-tab').forEach(tab => tab.classList.remove('active'));
-
-        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-        document.getElementById(navItemId).classList.add('active');
-
-        document.querySelectorAll('.view-pane').forEach(pane => pane.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-    }
-
-    renderTeams('MDSFL');
-</script>
-
-</body>
-</html>
+                    <div style="font-size: 0.95rem; font-weight:
