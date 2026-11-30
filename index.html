@@ -229,38 +229,6 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: brightness(0.9);
-        }
-
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, #0f172a 10%, transparent 80%);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 16px;
-        }
-
-        .hero-team-badge {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.75rem;
-            color: #38bdf8;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .hero-title {
-            font-family: 'Teko', sans-serif;
-            font-size: 2.8rem;
-            line-height: 0.9;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #ffffff;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
         }
 
         .matchup-card {
@@ -521,13 +489,7 @@
         <div id="tab-home" class="view-pane active">
             <div class="hero-card">
                 <div class="hero-image-wrap">
-                    <img id="hero-img" src="https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=800&q=80" alt="Saint Cloud Norsemen Feature">
-                    <div class="hero-overlay">
-                        <div class="hero-team-badge">
-                            <i class="fa-solid fa-helmet-safety"></i> <span id="hero-league-tag">MDSFL Dynasty</span>
-                        </div>
-                        <h1 class="hero-title" id="hero-title-text">Spring League<br>Showdown</h1>
-                    </div>
+                    <img id="hero-img" src="https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=800&q=80" alt="Spring League Showdown Feature">
                 </div>
             </div>
 
@@ -779,8 +741,6 @@
         document.getElementById('btn-mcaa').classList.remove('active');
 
         const heroImg = document.getElementById('hero-img');
-        const heroLeagueTag = document.getElementById('hero-league-tag');
-        const heroTitle = document.getElementById('hero-title-text');
         const headlineTag = document.getElementById('headline-tag-text');
         const homeTeam = document.getElementById('home-team-name');
         const awayTeam = document.getElementById('away-team-name');
@@ -791,8 +751,6 @@
                 heroImg.src = 'https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=800&q=80';
                 heroImg.alt = 'Spring League Showdown Feature';
             }
-            heroLeagueTag.textContent = 'MDSFL Dynasty';
-            heroTitle.innerHTML = 'Spring League<br>Showdown';
             headlineTag.textContent = 'MDSFL Central Wire';
             awayTeam.textContent = 'USC';
             homeTeam.textContent = 'Penn State';
@@ -804,8 +762,6 @@
                 heroImg.src = 'norsemen-hero.png';
                 heroImg.alt = 'Saint Cloud Norsemen Hero';
             }
-            heroLeagueTag.textContent = 'MCAA Dynasty';
-            heroTitle.innerHTML = 'Saint Cloud<br>Norsemen';
             headlineTag.textContent = 'MCAA Press Release';
             awayTeam.textContent = 'Menomonee';
             homeTeam.textContent = 'Saint Cloud';
