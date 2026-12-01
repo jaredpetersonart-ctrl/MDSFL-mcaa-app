@@ -501,9 +501,7 @@
                 <div class="matchup-teams">
                     <div class="team-block">
                         <div id="away-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
-                            <div class="team-logo-circle" style="color: #4ade80;">
-                                <i class="fa-solid fa-shield-cat"></i>
-                            </div>
+                            <img src="IMG_6665.png" alt="USC Trojans helmet" class="matchup-helmet-img">
                         </div>
                         <span class="team-name" id="away-team-name">USC</span>
                     </div>
@@ -514,9 +512,7 @@
 
                     <div class="team-block">
                         <div id="home-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
-                            <div class="team-logo-circle" style="color: #38bdf8;">
-                                <i class="fa-solid fa-hat-cowboy-side"></i>
-                            </div>
+                            <img src="IMG_6662.png" alt="Penn State Nittany Lions helmet" class="matchup-helmet-img">
                         </div>
                         <span class="team-name" id="home-team-name">Penn State</span>
                     </div>
@@ -754,8 +750,8 @@
             headlineTag.textContent = 'MDSFL Central Wire';
             awayTeam.textContent = 'USC';
             homeTeam.textContent = 'Penn State';
-            renderMatchupLogo('away-team-logo', { icon: 'fa-shield-cat', color: '#4ade80' });
-            renderMatchupLogo('home-team-logo', { icon: 'fa-hat-cowboy-side', color: '#38bdf8' });
+            renderMatchupLogo('away-team-logo', { helmet: 'IMG_6665.png', alt: 'USC Trojans helmet' });
+            renderMatchupLogo('home-team-logo', { helmet: 'IMG_6662.png', alt: 'Penn State Nittany Lions helmet' });
         } else {
             document.getElementById('btn-mcaa').classList.add('active');
             if (heroImg) {
