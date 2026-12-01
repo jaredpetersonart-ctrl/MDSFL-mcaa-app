@@ -360,8 +360,10 @@
 
         .headline-img {
             width: 100%;
-            height: 160px;
+            height: 180px;
             object-fit: cover;
+            display: block;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
         }
 
         .headline-body {
@@ -527,10 +529,10 @@
                 </div>
 
                 <div class="headline-card">
-                    <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80" class="headline-img" alt="Headline">
+                    <img id="headline-img" src="brandon-arrington.png" class="headline-img" alt="Brandon Arrington Headline" onerror="this.style.display='none'">
                     <div class="headline-body">
                         <span class="headline-tag" id="headline-tag-text">MDSFL Central Wire</span>
-                        <div class="headline-text" id="headline-title-text">Saint Cloud Norsemen Claim Pivotal Victory in Week 3 Showdown</div>
+                        <div class="headline-text" id="headline-title-text">Brandon Arrington Shines in Week 3 MDSFL Spotlight</div>
                     </div>
                 </div>
             </div>
@@ -737,7 +739,9 @@
         document.getElementById('btn-mcaa').classList.remove('active');
 
         const heroImg = document.getElementById('hero-img');
+        const headlineImg = document.getElementById('headline-img');
         const headlineTag = document.getElementById('headline-tag-text');
+        const headlineTitle = document.getElementById('headline-title-text');
         const homeTeam = document.getElementById('home-team-name');
         const awayTeam = document.getElementById('away-team-name');
 
@@ -747,7 +751,13 @@
                 heroImg.src = 'IMG_6668.png';
                 heroImg.alt = 'Spring League Showdown Feature';
             }
+            if (headlineImg) {
+                headlineImg.style.display = 'block';
+                headlineImg.src = 'brandon-arrington.png';
+                headlineImg.alt = 'Brandon Arrington Headline';
+            }
             headlineTag.textContent = 'MDSFL Central Wire';
+            headlineTitle.textContent = 'Brandon Arrington Shines in Week 3 MDSFL Spotlight';
             awayTeam.textContent = 'USC';
             homeTeam.textContent = 'Penn State';
             renderMatchupLogo('away-team-logo', { helmet: 'IMG_6665.png', alt: 'USC Trojans helmet' });
@@ -755,10 +765,14 @@
         } else {
             document.getElementById('btn-mcaa').classList.add('active');
             if (heroImg) {
-                heroImg.src = 'mcaa-hero.png';
+                heroImg.src = 'norsemen-hero.png';
                 heroImg.alt = 'Saint Cloud Norsemen Hero';
             }
+            if (headlineImg) {
+                headlineImg.style.display = 'none';
+            }
             headlineTag.textContent = 'MCAA Press Release';
+            headlineTitle.textContent = 'Saint Cloud Norsemen Claim Pivotal Victory in Week 3 Showdown';
             awayTeam.textContent = 'Menomonee';
             homeTeam.textContent = 'Saint Cloud';
             renderMatchupLogo('away-team-logo', { helmet: 'menomonee.png', alt: 'Menomonee Wolfpack helmet' });
