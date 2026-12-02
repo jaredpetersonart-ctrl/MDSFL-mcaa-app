@@ -229,6 +229,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
         }
 
         .matchup-card {
@@ -491,7 +492,7 @@
         <div id="tab-home" class="view-pane active">
             <div class="hero-card">
                 <div class="hero-image-wrap">
-                    <img id="hero-img" src="IMG_6668.png" alt="MDSFL Hero Feature">
+                    <img id="hero-img" src="IMG_6668.png" alt="MDSFL Hero Feature" data-fallbacks="mdsfl-hero.png,brandon-arrington.png" onerror="handleImageFallback(this)">
                 </div>
             </div>
 
@@ -529,7 +530,7 @@
                 </div>
 
                 <div class="headline-card">
-                    <img id="headline-img" src="brandon-arrington.png" class="headline-img" alt="Brandon Arrington Headline" onerror="this.style.display='none'">
+                    <img id="headline-img" src="brandon-arrington.png" class="headline-img" alt="Brandon Arrington Headline" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
                     <div class="headline-body">
                         <span class="headline-tag" id="headline-tag-text">MDSFL Central Wire</span>
                         <div class="headline-text" id="headline-title-text">Brandon Arrington Shines in Week 3 MDSFL Spotlight</div>
@@ -670,7 +671,7 @@
             { name: "Penn State Nittany Lions", short: "Penn State", mascot: "Nittany Lions", coach: "Grady Cowthran", record: "0-0", scheme: "MDSFL", helmet: "IMG_6662.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
             { name: "Purdue Boilermakers", short: "Purdue", mascot: "Boilermakers", coach: "Coach T", record: "0-0", scheme: "MDSFL", helmet: "IMG_6661.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
             { name: "Rutgers Scarlet Knights", short: "Rutgers", mascot: "Scarlet Knights", coach: "Dihk Long", record: "0-0", scheme: "MDSFL", helmet: "IMG_6663.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
-            { name: "UCLA Bruins", short: "UCLA", mascot: "Bruins", coach: "", record: "0-0", scheme: "MDSFL", helmet: "IMG_6664.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
+            { name: "UCLA Bruins", short: "UCLA", mascot: "Bruins", coach: "Allen Ways", record: "0-0", scheme: "MDSFL", helmet: "IMG_6664.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
             { name: "USC Trojans", short: "USC", mascot: "Trojans", coach: "John Wayne", record: "0-0", scheme: "MDSFL", helmet: "IMG_6665.png", icon: "fa-helmet-safety", color: "#f59e0b", notes: "MDSFL member program." },
             { name: "Washington Huskies", short: "Washington", mascot: "Huskies", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "IMG_6666.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
             { name: "Wisconsin Badgers", short: "Wisconsin", mascot: "Badgers", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "IMG_6667.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." }
@@ -678,6 +679,25 @@
     };
 
     let activeLeague = 'MDSFL';
+
+    function handleImageFallback(img) {
+        const list = (img.dataset.fallbacks || '').split(',').map(s => s.trim()).filter(Boolean);
+        const idx = Number(img.dataset.fallbackIdx || '0');
+        if (idx < list.length) {
+            img.dataset.fallbackIdx = String(idx + 1);
+            img.src = list[idx];
+        } else {
+            img.style.display = 'none';
+        }
+    }
+
+    function setImageWithFallbacks(img, primarySrc, fallbacks = []) {
+        if (!img) return;
+        img.style.display = 'block';
+        img.dataset.fallbacks = fallbacks.join(',');
+        img.dataset.fallbackIdx = '0';
+        img.src = primarySrc;
+    }
 
     function renderTeams(league = activeLeague) {
         const grid = document.getElementById('teams-grid');
@@ -711,7 +731,7 @@
         if (!team) return;
         document.getElementById('modal-team-league').textContent = `${league} Dynasty`;
         document.getElementById('modal-team-name').textContent = team.name;
-        document.getElementById('modal-team-coach').textContent = `Head Coach: ${team.coach}`;
+        document.getElementById('modal-team-coach').textContent = `Head Coach: ${team.coach || 'TBD'}`;
         document.getElementById('modal-team-meta').textContent = `Record: ${team.record} \u2022 Identity: ${team.scheme}`;
         document.getElementById('modal-team-notes').textContent = team.notes;
         document.getElementById('team-modal').style.display = 'flex';
@@ -748,16 +768,15 @@
         if (league === 'MDSFL') {
             document.getElementById('btn-mdsfl').classList.add('active');
             if (heroImg) {
-                heroImg.src = 'mdsfl-hero.png';
                 heroImg.alt = 'MDSFL Hero Feature';
+                setImageWithFallbacks(heroImg, 'IMG_6668.png', ['mdsfl-hero.png', 'brandon-arrington.png']);
             }
             if (headlineImg) {
-                headlineImg.style.display = 'block';
-                headlineImg.src = 'brandon-arrington.png';
                 headlineImg.alt = 'Brandon Arrington Headline';
+                setImageWithFallbacks(headlineImg, 'brandon-arrington.png', ['IMG_6668.png']);
             }
             headlineTag.textContent = 'MDSFL Central Wire';
-            headlineTitle.textContent = 'Brandon Arrington Is Being Courted by UCLA, USC, IOWA and PENN STATE';
+            headlineTitle.textContent = 'Brandon Arrington Shines in Week 3 MDSFL Spotlight';
             awayTeam.textContent = 'USC';
             homeTeam.textContent = 'Penn State';
             renderMatchupLogo('away-team-logo', { helmet: 'IMG_6665.png', alt: 'USC Trojans helmet' });
@@ -765,16 +784,15 @@
         } else {
             document.getElementById('btn-mcaa').classList.add('active');
             if (heroImg) {
-                heroImg.src = 'mcaa-hero.png';
                 heroImg.alt = 'MCAA Hero Feature';
+                setImageWithFallbacks(heroImg, 'mcaa-hero.png', ['IMG_6668.png']);
             }
             if (headlineImg) {
-                headlineImg.style.display = 'block';
-                headlineImg.src = 'josh-hagg.png';
                 headlineImg.alt = 'MCAA Headline Feature';
+                setImageWithFallbacks(headlineImg, 'IMG_6668.png', ['mcaa-hero.png']);
             }
             headlineTag.textContent = 'MCAA Press Release';
-            headlineTitle.textContent = 'North Platte Is In Contention For Josh Hagg';
+            headlineTitle.textContent = 'Saint Cloud Norsemen Claim Pivotal Victory in Week 3 Showdown';
             awayTeam.textContent = 'Menomonee';
             homeTeam.textContent = 'Saint Cloud';
             renderMatchupLogo('away-team-logo', { helmet: 'menomonee.png', alt: 'Menomonee Wolfpack helmet' });
