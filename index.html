@@ -999,13 +999,14 @@
         }
     }
 
-    function renderMatchupLogo(elementId, { helmet, alt, icon, color }) {
+    function renderMatchupLogo(elementId, { helmet, alt, icon, color, flip = false }) {
         const el = document.getElementById(elementId);
         if (!el) return;
+        const flipClass = flip ? ' home-helmet-img' : '';
         if (helmet) {
-            el.innerHTML = `<img src="${helmet}" alt="${alt}" class="matchup-helmet-img">`;
+            el.innerHTML = `<img src="${helmet}" alt="${alt}" class="matchup-helmet-img${flipClass}">`;
         } else {
-            el.innerHTML = `<div class="team-logo-circle" style="color: ${color};"><i class="fa-solid ${icon}"></i></div>`;
+            el.innerHTML = `<div class="team-logo-circle${flipClass}" style="color: ${color};"><i class="fa-solid ${icon}"></i></div>`;
         }
     }
 
@@ -1036,7 +1037,7 @@
             awayTeam.textContent = 'USC';
             homeTeam.textContent = 'Penn State';
             renderMatchupLogo('away-team-logo', { helmet: 'IMG_6665.png', alt: 'USC Trojans helmet' });
-            renderMatchupLogo('home-team-logo', { helmet: 'IMG_6662.png', alt: 'Penn State Nittany Lions helmet' });
+            renderMatchupLogo('home-team-logo', { helmet: 'IMG_6662.png', alt: 'Penn State Nittany Lions helmet', flip: true });
         } else {
             document.getElementById('btn-mcaa').classList.add('active');
             if (heroImg) {
@@ -1052,7 +1053,7 @@
             awayTeam.textContent = 'Menomonee';
             homeTeam.textContent = 'Saint Cloud';
             renderMatchupLogo('away-team-logo', { helmet: 'menomonee.png', alt: 'Menomonee Wolfpack helmet' });
-            renderMatchupLogo('home-team-logo', { helmet: 'saint-cloud.png', alt: 'Saint Cloud Norsemen helmet' });
+            renderMatchupLogo('home-team-logo', { helmet: 'saint-cloud.png', alt: 'Saint Cloud Norsemen helmet', flip: true });
         }
 
         renderTeams(league);
