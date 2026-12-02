@@ -1,7 +1,19 @@
 {
   "MDSFL": {
     "0": [],
-    "1": [],
+    "1": [
+      {
+        "gotw": true,
+        "away": "Saint Cloud",
+        "home": "Illinois",
+        "status": "7:00 PM CST",
+        "day": "SAT",
+        "score": "",
+        "ctaLabel": "Stream on Twitch",
+        "ctaUrl": "https://www.twitch.tv",
+        "recapNote": ""
+      }
+    ],
     "2": [],
     "3": [],
     "4": [],
@@ -17,7 +29,19 @@
   },
   "MCAA": {
     "0": [],
-    "1": [],
+    "1": [
+      {
+        "gotw": true,
+        "away": "Saint Cloud",
+        "home": "Illinois",
+        "status": "7:00 PM CST",
+        "day": "SAT",
+        "score": "",
+        "ctaLabel": "Stream on Twitch",
+        "ctaUrl": "https://www.twitch.tv",
+        "recapNote": ""
+      }
+    ],
     "2": [],
     "3": [],
     "4": [],
