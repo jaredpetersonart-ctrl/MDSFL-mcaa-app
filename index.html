@@ -817,11 +817,23 @@
     }
 
     function findTeamInfo(league, teamLabel) {
-        const list = TEAMS_DATA[league] || [];
-        return list.find(t =>
-            t.short.toLowerCase() === teamLabel.toLowerCase() ||
-            t.name.toLowerCase() === teamLabel.toLowerCase()
-        ) || {
+        const primaryList = TEAMS_DATA[league] || [];
+        const allLists = Object.values(TEAMS_DATA).flat();
+        const normalized = String(teamLabel || '').trim().toLowerCase();
+
+        const matchInLeague = primaryList.find(t =>
+            t.short.toLowerCase() === normalized ||
+            t.name.toLowerCase() === normalized
+        );
+        if (matchInLeague) return matchInLeague;
+
+        const matchAcrossLeagues = allLists.find(t =>
+            t.short.toLowerCase() === normalized ||
+            t.name.toLowerCase() === normalized
+        );
+        if (matchAcrossLeagues) return matchAcrossLeagues;
+
+        return {
             short: teamLabel,
             record: "0-0",
             helmet: "",
