@@ -770,136 +770,51 @@
         ]
     };
 
-    // Regular season schedule (Weeks 0 through 13) — easily edit matchups, times, scores, or links later
-    const SCHEDULE_DATA = {
+    // Fallback schedule if schedule.json is unavailable or being deployed
+    const FALLBACK_SCHEDULE_DATA = {
         MDSFL: {
             0: [
-                {
-                    gotw: true,
-                    away: "Illinois",
-                    home: "USC",
-                    status: "7:30 PM EST",
-                    day: "SAT",
-                    score: "",
-                    ctaLabel: "Stream on Twitch",
-                    ctaUrl: "https://www.twitch.tv",
-                    recapNote: ""
-                },
-                {
-                    gotw: false,
-                    away: "Oregon",
-                    home: "Penn State",
-                    status: "3:30 PM EST",
-                    day: "SAT",
-                    score: "",
-                    ctaLabel: "Stream on Twitch",
-                    ctaUrl: "https://www.twitch.tv",
-                    recapNote: ""
-                }
+                { gotw: true, away: "Illinois", home: "USC", status: "7:30 PM EST", day: "SAT", score: "", ctaLabel: "Stream on Twitch", ctaUrl: "https://www.twitch.tv", recapNote: "" },
+                { gotw: false, away: "Oregon", home: "Penn State", status: "3:30 PM EST", day: "SAT", score: "", ctaLabel: "Stream on Twitch", ctaUrl: "https://www.twitch.tv", recapNote: "" }
             ],
             3: [
-                {
-                    gotw: true,
-                    away: "Ohio State",
-                    home: "Michigan",
-                    status: "7:00 PM EST",
-                    day: "FRI",
-                    score: "",
-                    ctaLabel: "Stream on Twitch",
-                    ctaUrl: "https://www.twitch.tv",
-                    recapNote: ""
-                },
-                {
-                    gotw: false,
-                    away: "Iowa",
-                    home: "Minnesota",
-                    status: "FINAL",
-                    day: "",
-                    score: "24 - 17",
-                    ctaLabel: "Recap",
-                    ctaUrl: "",
-                    recapNote: "Iowa holds off Minnesota in a physical Week 3 battle."
-                },
-                {
-                    gotw: false,
-                    away: "Nebraska",
-                    home: "Indiana",
-                    status: "1:00 PM EST",
-                    day: "SAT",
-                    score: "",
-                    ctaLabel: "Stream on Twitch",
-                    ctaUrl: "https://www.twitch.tv",
-                    recapNote: ""
-                }
+                { gotw: true, away: "Ohio State", home: "Michigan", status: "7:00 PM EST", day: "FRI", score: "", ctaLabel: "Stream on Twitch", ctaUrl: "https://www.twitch.tv", recapNote: "" },
+                { gotw: false, away: "Iowa", home: "Minnesota", status: "FINAL", day: "", score: "24 - 17", ctaLabel: "Recap", ctaUrl: "", recapNote: "Iowa holds off Minnesota in a physical Week 3 battle." },
+                { gotw: false, away: "Nebraska", home: "Indiana", status: "1:00 PM EST", day: "SAT", score: "", ctaLabel: "Stream on Twitch", ctaUrl: "https://www.twitch.tv", recapNote: "" }
             ]
         },
         MCAA: {
             0: [
-                {
-                    gotw: true,
-                    away: "High Plains",
-                    home: "Saint Cloud",
-                    status: "7:00 PM EST",
-                    day: "SAT",
-                    score: "",
-                    ctaLabel: "Stream on Twitch",
-                    ctaUrl: "https://www.twitch.tv",
-                    recapNote: ""
-                },
-                {
-                    gotw: false,
-                    away: "Saskatchewan",
-                    home: "Manitoba Tech",
-                    status: "4:00 PM EST",
-                    day: "SAT",
-                    score: "",
-                    ctaLabel: "Stream on Twitch",
-                    ctaUrl: "https://www.twitch.tv",
-                    recapNote: ""
-                }
+                { gotw: true, away: "High Plains", home: "Saint Cloud", status: "7:00 PM EST", day: "SAT", score: "", ctaLabel: "Stream on Twitch", ctaUrl: "https://www.twitch.tv", recapNote: "" },
+                { gotw: false, away: "Saskatchewan", home: "Manitoba Tech", status: "4:00 PM EST", day: "SAT", score: "", ctaLabel: "Stream on Twitch", ctaUrl: "https://www.twitch.tv", recapNote: "" }
             ],
             3: [
-                {
-                    gotw: true,
-                    away: "Menomonee",
-                    home: "Saint Cloud",
-                    status: "7:00 PM EST",
-                    day: "FRI",
-                    score: "",
-                    ctaLabel: "Stream on Twitch",
-                    ctaUrl: "https://www.twitch.tv",
-                    recapNote: ""
-                },
-                {
-                    gotw: false,
-                    away: "Idaho Highland",
-                    home: "Cheyenne Mountain",
-                    status: "FINAL",
-                    day: "",
-                    score: "21 - 14",
-                    ctaLabel: "Recap",
-                    ctaUrl: "",
-                    recapNote: "Idaho Highland edges Cheyenne Mountain in MCAA play."
-                },
-                {
-                    gotw: false,
-                    away: "North Platte",
-                    home: "Gardner State",
-                    status: "2:00 PM EST",
-                    day: "SAT",
-                    score: "",
-                    ctaLabel: "Stream on Twitch",
-                    ctaUrl: "https://www.twitch.tv",
-                    recapNote: ""
-                }
+                { gotw: true, away: "Menomonee", home: "Saint Cloud", status: "7:00 PM EST", day: "FRI", score: "", ctaLabel: "Stream on Twitch", ctaUrl: "https://www.twitch.tv", recapNote: "" },
+                { gotw: false, away: "Idaho Highland", home: "Cheyenne Mountain", status: "FINAL", day: "", score: "21 - 14", ctaLabel: "Recap", ctaUrl: "", recapNote: "Idaho Highland edges Cheyenne Mountain in MCAA play." },
+                { gotw: false, away: "North Platte", home: "Gardner State", status: "2:00 PM EST", day: "SAT", score: "", ctaLabel: "Stream on Twitch", ctaUrl: "https://www.twitch.tv", recapNote: "" }
             ]
         }
     };
 
     const START_WEEK = 0;
     const END_WEEK = 13;
+    let scheduleData = FALLBACK_SCHEDULE_DATA;
     let activeLeague = 'MDSFL';
     let activeWeek = 3;
+
+    async function loadScheduleJson() {
+        try {
+            const response = await fetch('./schedule.json', { cache: 'no-store' });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const parsed = await response.json();
+            if (parsed && typeof parsed === 'object') {
+                scheduleData = parsed;
+                renderScheduleGames(activeLeague, activeWeek);
+            }
+        } catch (err) {
+            console.warn('Using fallback schedule data:', err);
+        }
+    }
 
     function findTeamInfo(league, teamLabel) {
         const list = TEAMS_DATA[league] || [];
@@ -941,7 +856,7 @@
 
         renderSchedulePills();
 
-        const games = SCHEDULE_DATA[league]?.[week] || [];
+        const games = scheduleData[league]?.[String(week)] || scheduleData[league]?.[week] || [];
         if (!games.length) {
             listEl.innerHTML = `
                 <div class="generic-card" style="text-align: center; padding: 24px 16px;">
@@ -997,7 +912,7 @@
     }
 
     function openGameRecap(week, gameIdx) {
-        const game = SCHEDULE_DATA[activeLeague]?.[week]?.[gameIdx];
+        const game = scheduleData[activeLeague]?.[String(week)]?.[gameIdx] || scheduleData[activeLeague]?.[week]?.[gameIdx];
         if (!game) return;
         const summary = game.recapNote || `${game.away} vs. ${game.home} (${game.score || game.status})`;
         alert(`Week ${week} Recap: ${summary}`);
@@ -1152,6 +1067,7 @@
 
     renderTeams('MDSFL');
     renderScheduleGames('MDSFL', activeWeek);
+    loadScheduleJson();
 </script>
 
 </body>
