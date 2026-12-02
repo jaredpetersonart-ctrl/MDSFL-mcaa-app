@@ -817,7 +817,7 @@
 
     async function loadScheduleJson() {
         try {
-            const response = await fetch('./Schedule28.json', { cache: 'no-store' });
+            const response = await fetch('./schedule28.json', { cache: 'no-store' });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const parsed = await response.json();
             if (parsed && typeof parsed === 'object') {
