@@ -288,6 +288,10 @@
             display: block;
         }
 
+        .home-helmet-img {
+            transform: scaleX(-1);
+        }
+
         .team-name {
             font-size: 0.9rem;
             font-weight: 700;
@@ -603,7 +607,7 @@
 
                     <div class="team-block">
                         <div id="home-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
-                            <img src="IMG_6662.png" alt="Penn State Nittany Lions helmet" class="matchup-helmet-img">
+                            <img src="IMG_6662.png" alt="Penn State Nittany Lions helmet" class="matchup-helmet-img home-helmet-img">
                         </div>
                         <span class="team-name" id="home-team-name">Penn State</span>
                     </div>
@@ -842,11 +846,12 @@
         };
     }
 
-    function renderTeamVisual(team) {
+    function renderTeamVisual(team, { flip = false } = {}) {
+        const flipClass = flip ? ' home-helmet-img' : '';
         if (team.helmet) {
-            return `<img src="${team.helmet}" alt="${team.short} helmet" class="matchup-helmet-img">`;
+            return `<img src="${team.helmet}" alt="${team.short} helmet" class="matchup-helmet-img${flipClass}">`;
         }
-        return `<div class="team-logo-circle" style="color: ${team.color}; border-color: ${team.color};"><i class="fa-solid ${team.icon}"></i></div>`;
+        return `<div class="team-logo-circle${flipClass}" style="color: ${team.color}; border-color: ${team.color};"><i class="fa-solid ${team.icon}"></i></div>`;
     }
 
     function renderSchedulePills() {
@@ -882,6 +887,7 @@
         listEl.innerHTML = games.map((g, idx) => {
             const awayTeam = findTeamInfo(league, g.away);
             const homeTeam = findTeamInfo(league, g.home);
+            const shouldFlipHome = g.flipHome !== undefined ? Boolean(g.flipHome) : true;
             const buttonHtml = g.ctaUrl
                 ? `<a href="${g.ctaUrl}" target="_blank" class="recap-btn">${g.ctaLabel || 'Stream on Twitch'}</a>`
                 : `<button type="button" class="recap-btn" onclick="openGameRecap(${week}, ${idx})">${g.ctaLabel || 'Recap'}</button>`;
@@ -906,7 +912,7 @@
 
                         <div class="team-block">
                             <div style="min-height: 58px; display: flex; align-items: center; justify-content: center;">
-                                ${renderTeamVisual(homeTeam)}
+                                ${renderTeamVisual(homeTeam, { flip: shouldFlipHome })}
                             </div>
                             <span class="team-name">${homeTeam.short}</span>
                             <span class="team-record">(${homeTeam.record || '0-0'})</span>
