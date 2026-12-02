@@ -5,7 +5,7 @@
         "gotw": true,
         "away": "Illinois",
         "home": "USC",
-        "status": "7:30 PM EST",
+        "status": "7:30 PM CST",
         "day": "SAT",
         "score": "",
         "ctaLabel": "Stream on Twitch",
@@ -16,7 +16,7 @@
         "gotw": false,
         "away": "Oregon",
         "home": "Penn State",
-        "status": "3:30 PM EST",
+        "status": "3:30 PM CST",
         "day": "SAT",
         "score": "",
         "ctaLabel": "Stream on Twitch",
@@ -24,15 +24,13 @@
         "recapNote": ""
       }
     ],
-    "1": [],
-    "2": [],
-    "3": [
+    "1": [
       {
         "gotw": true,
-        "away": "Ohio State",
-        "home": "Michigan",
-        "status": "7:00 PM EST",
-        "day": "FRI",
+        "away": "Saint Cloud",
+        "home": "Illinois",
+        "status": "7:00 PM CST",
+        "day": "SAT",
         "score": "",
         "ctaLabel": "Stream on Twitch",
         "ctaUrl": "https://www.twitch.tv",
@@ -40,37 +38,27 @@
       },
       {
         "gotw": false,
-        "away": "Iowa",
-        "home": "Minnesota",
+        "away": "Michigan",
+        "home": "Iowa",
         "status": "FINAL",
         "day": "",
-        "score": "24 - 17",
+        "score": "27 - 20",
         "ctaLabel": "Recap",
         "ctaUrl": "",
-        "recapNote": "Iowa holds off Minnesota in a physical Week 3 battle."
+        "recapNote": "Michigan edges Iowa in a fourth-quarter finish in Week 1."
       },
       {
         "gotw": false,
-        "away": "Nebraska",
-        "home": "Indiana",
-        "status": "1:00 PM EST",
+        "away": "Ohio State",
+        "home": "Wisconsin",
+        "status": "2:30 PM CST",
         "day": "SAT",
         "score": "",
         "ctaLabel": "Stream on Twitch",
         "ctaUrl": "https://www.twitch.tv",
         "recapNote": ""
       }
-    ],
-    "4": [],
-    "5": [],
-    "6": [],
-    "7": [],
-    "8": [],
-    "9": [],
-    "10": [],
-    "11": [],
-    "12": [],
-    "13": []
+    ]
   },
   "MCAA": {
     "0": [
@@ -78,7 +66,7 @@
         "gotw": true,
         "away": "High Plains",
         "home": "Saint Cloud",
-        "status": "7:00 PM EST",
+        "status": "7:00 PM CST",
         "day": "SAT",
         "score": "",
         "ctaLabel": "Stream on Twitch",
@@ -89,7 +77,7 @@
         "gotw": false,
         "away": "Saskatchewan",
         "home": "Manitoba Tech",
-        "status": "4:00 PM EST",
+        "status": "4:00 PM CST",
         "day": "SAT",
         "score": "",
         "ctaLabel": "Stream on Twitch",
@@ -97,14 +85,12 @@
         "recapNote": ""
       }
     ],
-    "1": [],
-    "2": [],
-    "3": [
+    "1": [
       {
         "gotw": true,
-        "away": "Menomonee",
-        "home": "Saint Cloud",
-        "status": "7:00 PM EST",
+        "away": "Idaho Highland",
+        "home": "Menomonee",
+        "status": "6:30 PM CST",
         "day": "FRI",
         "score": "",
         "ctaLabel": "Stream on Twitch",
@@ -113,36 +99,15 @@
       },
       {
         "gotw": false,
-        "away": "Idaho Highland",
-        "home": "Cheyenne Mountain",
-        "status": "FINAL",
-        "day": "",
-        "score": "21 - 14",
-        "ctaLabel": "Recap",
-        "ctaUrl": "",
-        "recapNote": "Idaho Highland edges Cheyenne Mountain in MCAA play."
-      },
-      {
-        "gotw": false,
-        "away": "North Platte",
-        "home": "Gardner State",
-        "status": "2:00 PM EST",
+        "away": "Cheyenne Mountain",
+        "home": "North Platte",
+        "status": "2:30 PM CST",
         "day": "SAT",
         "score": "",
         "ctaLabel": "Stream on Twitch",
         "ctaUrl": "https://www.twitch.tv",
         "recapNote": ""
       }
-    ],
-    "4": [],
-    "5": [],
-    "6": [],
-    "7": [],
-    "8": [],
-    "9": [],
-    "10": [],
-    "11": [],
-    "12": [],
-    "13": []
+    ]
   }
 }
