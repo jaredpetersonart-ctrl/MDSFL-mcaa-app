@@ -770,9 +770,33 @@
         ]
     };
 
-    // Starter layout data — easily edit games, times, scores, or stream links later
+    // Regular season schedule (Weeks 0 through 13) — easily edit matchups, times, scores, or links later
     const SCHEDULE_DATA = {
         MDSFL: {
+            0: [
+                {
+                    gotw: true,
+                    away: "Illinois",
+                    home: "USC",
+                    status: "7:30 PM EST",
+                    day: "SAT",
+                    score: "",
+                    ctaLabel: "Stream on Twitch",
+                    ctaUrl: "https://www.twitch.tv",
+                    recapNote: ""
+                },
+                {
+                    gotw: false,
+                    away: "Oregon",
+                    home: "Penn State",
+                    status: "3:30 PM EST",
+                    day: "SAT",
+                    score: "",
+                    ctaLabel: "Stream on Twitch",
+                    ctaUrl: "https://www.twitch.tv",
+                    recapNote: ""
+                }
+            ],
             3: [
                 {
                     gotw: true,
@@ -810,6 +834,30 @@
             ]
         },
         MCAA: {
+            0: [
+                {
+                    gotw: true,
+                    away: "High Plains",
+                    home: "Saint Cloud",
+                    status: "7:00 PM EST",
+                    day: "SAT",
+                    score: "",
+                    ctaLabel: "Stream on Twitch",
+                    ctaUrl: "https://www.twitch.tv",
+                    recapNote: ""
+                },
+                {
+                    gotw: false,
+                    away: "Saskatchewan",
+                    home: "Manitoba Tech",
+                    status: "4:00 PM EST",
+                    day: "SAT",
+                    score: "",
+                    ctaLabel: "Stream on Twitch",
+                    ctaUrl: "https://www.twitch.tv",
+                    recapNote: ""
+                }
+            ],
             3: [
                 {
                     gotw: true,
@@ -848,7 +896,8 @@
         }
     };
 
-    const TOTAL_WEEKS = 7;
+    const START_WEEK = 0;
+    const END_WEEK = 13;
     let activeLeague = 'MDSFL';
     let activeWeek = 3;
 
@@ -876,11 +925,12 @@
     function renderSchedulePills() {
         const pillsEl = document.getElementById('schedule-week-pills');
         if (!pillsEl) return;
-        pillsEl.innerHTML = Array.from({ length: TOTAL_WEEKS }, (_, i) => {
-            const wk = i + 1;
+        const weeks = [];
+        for (let wk = START_WEEK; wk <= END_WEEK; wk++) {
             const isActive = wk === activeWeek ? 'active' : '';
-            return `<button type="button" class="week-pill ${isActive}" onclick="selectScheduleWeek(${wk})">WK ${wk}</button>`;
-        }).join('');
+            weeks.push(`<button type="button" class="week-pill ${isActive}" onclick="selectScheduleWeek(${wk})">WK ${wk}</button>`);
+        }
+        pillsEl.innerHTML = weeks.join('');
     }
 
     function renderScheduleGames(league = activeLeague, week = activeWeek) {
@@ -896,7 +946,7 @@
             listEl.innerHTML = `
                 <div class="generic-card" style="text-align: center; padding: 24px 16px;">
                     <h3>Week ${week} Slate TBD</h3>
-                    <p>${league} matchups for Week ${week} will be posted once finalized.</p>
+                    <p>${league} regular season matchups for Week ${week} will be posted once finalized.</p>
                 </div>
             `;
             return;
