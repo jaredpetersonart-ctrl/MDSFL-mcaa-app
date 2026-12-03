@@ -576,7 +576,7 @@
             </div>
         </div>
 
-        <a href="https://www.twitch.tv" target="_blank" class="live-audio-btn">
+        <a href="https://www.youtube.com/@Midwestdivisionfootball" target="_blank" rel="noopener" class="live-audio-btn">
             <span class="live-pulse"></span>
             LIVE STREAM
         </a>
@@ -706,7 +706,7 @@ As we head into spring practice, our focus is simple: control what we can contro
         <div id="tab-schedule" class="view-pane">
             <div class="schedule-top-row">
                 <h2 class="section-title" id="schedule-heading">League Schedule</h2>
-                <span class="week-badge" id="schedule-week-badge">WEEK 3</span>
+                <span class="week-badge" id="schedule-week-badge">WEEK 0</span>
             </div>
 
             <div class="week-pills" id="schedule-week-pills"></div>
@@ -817,7 +817,7 @@ As we head into spring practice, our focus is simple: control what we can contro
 
     let SCHEDULE_DATA = JSON.parse(JSON.stringify(FALLBACK_SCHEDULE_DATA));
     let currentLeague = 'MDSFL';
-    let currentWeek = 3;
+    let currentWeek = 0;
 
     function setImageWithFallbacks(imgEl, primarySrc, fallbacks = []) {
         if (!imgEl) return;
