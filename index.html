@@ -684,7 +684,7 @@
         <div id="pane-standings" class="view-pane">
             <div class="generic-card">
                 <h3 id="standings-heading">MDSFL Standings</h3>
-                <p>Conference standings update as weekly games are finalized in Schedule28.json and TEAMS_DATA.</p>
+                <p>Conference standings update as weekly games are finalized in schedule28.json and TEAMS_DATA.</p>
             </div>
         </div>
     </main>
@@ -797,7 +797,7 @@
 
         async function loadScheduleJson() {
             try {
-                const response = await fetch('./Schedule28.json?v=' + Date.now());
+                const response = await fetch('./schedule28.json?v=' + Date.now());
                 if (!response.ok) {
                     throw new Error('HTTP ' + response.status);
                 }
