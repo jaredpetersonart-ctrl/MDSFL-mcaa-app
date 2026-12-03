@@ -632,6 +632,12 @@
         </div>
 
         <div id="tab-news" class="view-pane">
+            <div class="hero-card">
+                <div class="hero-image-wrap">
+                    <img id="news-hero-img" src="news-hero.png" alt="League News Feature" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                </div>
+            </div>
+
             <div class="generic-card">
                 <h3>Wire &amp; Press Conferences</h3>
                 <p>Official statements, coach interviews, and weekly league wire communications.</p>
@@ -776,53 +782,45 @@
 
     const FALLBACK_SCHEDULE_DATA = {
         MDSFL: {
-            0: [],
-            1: [],
-            2: [],
-            3: [],
-            4: [],
-            5: [],
-            6: [],
-            7: [],
-            8: [],
-            9: [],
-            10: [],
-            11: [],
-            12: [],
-            13: []
+            0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: [], 11: [], 12: [], 13: []
         },
         MCAA: {
-            0: [],
-            1: [],
-            2: [],
-            3: [],
-            4: [],
-            5: [],
-            6: [],
-            7: [],
-            8: [],
-            9: [],
-            10: [],
-            11: [],
-            12: [],
-            13: []
+            0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: [], 11: [], 12: [], 13: []
         }
     };
 
-    const START_WEEK = 0;
-    const END_WEEK = 13;
-    let scheduleData = FALLBACK_SCHEDULE_DATA;
-    let activeLeague = 'MDSFL';
-    let activeWeek = 3;
+    let SCHEDULE_DATA = JSON.parse(JSON.stringify(FALLBACK_SCHEDULE_DATA));
+    let currentLeague = 'MDSFL';
+    let currentWeek = 3;
+
+    function setImageWithFallbacks(imgEl, primarySrc, fallbacks = []) {
+        if (!imgEl) return;
+        imgEl.dataset.fallbacks = fallbacks.join(',');
+        imgEl.src = primarySrc;
+    }
+
+    function handleImageFallback(imgEl) {
+        if (!imgEl || !imgEl.dataset.fallbacks) return;
+        const list = imgEl.dataset.fallbacks.split(',').map(s => s.trim()).filter(Boolean);
+        if (list.length === 0) {
+            imgEl.onerror = null;
+            return;
+        }
+        const nextSrc = list.shift();
+        imgEl.dataset.fallbacks = list.join(',');
+        imgEl.src = nextSrc;
+    }
 
     async function loadScheduleJson() {
         try {
-            const response = await fetch('./schedule28.json', { cache: 'no-store' });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const parsed = await response.json();
-            if (parsed && typeof parsed === 'object') {
-                scheduleData = parsed;
-                renderScheduleGames(activeLeague, activeWeek);
+            const response = await fetch('./Schedule28.json?v=' + Date.now());
+            if (!response.ok) {
+                throw new Error('HTTP ' + response.status);
+            }
+            const data = await response.json();
+            if (data && (data.MDSFL || data.MCAA)) {
+                SCHEDULE_DATA = data;
+                renderScheduleGames(currentLeague, currentWeek);
             }
         } catch (err) {
             console.warn('Using fallback schedule data:', err);
@@ -830,271 +828,193 @@
     }
 
     function findTeamInfo(league, teamLabel) {
-        const primaryList = TEAMS_DATA[league] || [];
-        const allLists = Object.values(TEAMS_DATA).flat();
-        const normalized = String(teamLabel || '').trim().toLowerCase();
-
-        const matchInLeague = primaryList.find(t =>
-            t.short.toLowerCase() === normalized ||
-            t.name.toLowerCase() === normalized
-        );
-        if (matchInLeague) return matchInLeague;
-
-        const matchAcrossLeagues = allLists.find(t =>
-            t.short.toLowerCase() === normalized ||
-            t.name.toLowerCase() === normalized
-        );
-        if (matchAcrossLeagues) return matchAcrossLeagues;
-
-        return {
-            short: teamLabel,
-            record: "0-0",
-            helmet: "",
-            icon: "fa-helmet-safety",
-            color: "#38bdf8"
-        };
-    }
-
-    function renderTeamVisual(team, { flip = false } = {}) {
-        const flipClass = flip ? ' home-helmet-img' : '';
-        if (team.helmet) {
-            return `<img src="${team.helmet}" alt="${team.short} helmet" class="matchup-helmet-img${flipClass}">`;
-        }
-        return `<div class="team-logo-circle${flipClass}" style="color: ${team.color}; border-color: ${team.color};"><i class="fa-solid ${team.icon}"></i></div>`;
-    }
-
-    function renderSchedulePills() {
-        const pillsEl = document.getElementById('schedule-week-pills');
-        if (!pillsEl) return;
-        const weeks = [];
-        for (let wk = START_WEEK; wk <= END_WEEK; wk++) {
-            const isActive = wk === activeWeek ? 'active' : '';
-            weeks.push(`<button type="button" class="week-pill ${isActive}" onclick="selectScheduleWeek(${wk})">WK ${wk}</button>`);
-        }
-        pillsEl.innerHTML = weeks.join('');
-    }
-
-    function renderScheduleGames(league = activeLeague, week = activeWeek) {
-        const badgeEl = document.getElementById('schedule-week-badge');
-        const listEl = document.getElementById('schedule-games-list');
-        if (badgeEl) badgeEl.textContent = `WEEK ${week}`;
-        if (!listEl) return;
-
-        renderSchedulePills();
-
-        const games = scheduleData[league]?.[String(week)] || scheduleData[league]?.[week] || [];
-        if (!games.length) {
-            listEl.innerHTML = `
-                <div class="generic-card" style="text-align: center; padding: 24px 16px;">
-                    <h3>Week ${week} Slate TBD</h3>
-                    <p>${league} regular season matchups for Week ${week} will be posted once finalized.</p>
-                </div>
-            `;
-            return;
-        }
-
-        listEl.innerHTML = games.map((g, idx) => {
-            const awayTeam = findTeamInfo(league, g.away);
-            const homeTeam = findTeamInfo(league, g.home);
-            const shouldFlipHome = g.flipHome !== undefined ? Boolean(g.flipHome) : true;
-            const buttonHtml = g.ctaUrl
-                ? `<a href="${g.ctaUrl}" target="_blank" class="recap-btn">${g.ctaLabel || 'Stream on Twitch'}</a>`
-                : `<button type="button" class="recap-btn" onclick="openGameRecap(${week}, ${idx})">${g.ctaLabel || 'Recap'}</button>`;
-
-            return `
-                <div class="matchup-card">
-                    ${g.gotw ? `<div class="gotw-label">Game of the Week</div>` : ''}
-                    <div class="matchup-teams">
-                        <div class="team-block">
-                            <div style="min-height: 58px; display: flex; align-items: center; justify-content: center;">
-                                ${renderTeamVisual(awayTeam)}
-                            </div>
-                            <span class="team-name">${awayTeam.short}</span>
-                            <span class="team-record">(${awayTeam.record || '0-0'})</span>
-                        </div>
-
-                        <div class="matchup-status">
-                            <span class="status-badge">${g.status || 'TBD'}</span>
-                            ${g.day ? `<span class="status-sub">${g.day}</span>` : ''}
-                            ${g.score ? `<span class="status-score">${g.score}</span>` : ''}
-                        </div>
-
-                        <div class="team-block">
-                            <div style="min-height: 58px; display: flex; align-items: center; justify-content: center;">
-                                ${renderTeamVisual(homeTeam, { flip: shouldFlipHome })}
-                            </div>
-                            <span class="team-name">${homeTeam.short}</span>
-                            <span class="team-record">(${homeTeam.record || '0-0'})</span>
-                        </div>
-                    </div>
-                    ${buttonHtml}
-                </div>
-            `;
-        }).join('');
-    }
-
-    function selectScheduleWeek(week) {
-        activeWeek = week;
-        renderScheduleGames(activeLeague, activeWeek);
-    }
-
-    function openGameRecap(week, gameIdx) {
-        const game = scheduleData[activeLeague]?.[String(week)]?.[gameIdx] || scheduleData[activeLeague]?.[week]?.[gameIdx];
-        if (!game) return;
-        const summary = game.recapNote || `${game.away} vs. ${game.home} (${game.score || game.status})`;
-        alert(`Week ${week} Recap: ${summary}`);
-    }
-
-    function handleImageFallback(img) {
-        const list = (img.dataset.fallbacks || '').split(',').map(s => s.trim()).filter(Boolean);
-        const idx = Number(img.dataset.fallbackIdx || '0');
-        if (idx < list.length) {
-            img.dataset.fallbackIdx = String(idx + 1);
-            img.src = list[idx];
-        } else {
-            img.style.display = 'none';
-        }
-    }
-
-    function setImageWithFallbacks(img, primarySrc, fallbacks = []) {
-        if (!img) return;
-        img.style.display = 'block';
-        img.dataset.fallbacks = fallbacks.join(',');
-        img.dataset.fallbackIdx = '0';
-        img.src = primarySrc;
-    }
-
-    function renderTeams(league = activeLeague) {
-        const grid = document.getElementById('teams-grid');
-        const title = document.getElementById('teams-dir-title');
-        const count = document.getElementById('teams-dir-count');
-        const list = TEAMS_DATA[league] || [];
-
-        if (title) title.textContent = `${league} Programs`;
-        if (count) count.textContent = `${list.length} TEAMS`;
-        if (!grid) return;
-
-        grid.innerHTML = list.map((team, idx) => `
-            <div class="generic-card" style="padding: 14px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; cursor: pointer;" onclick="openTeamModal('${league}', ${idx})">
-                ${
-                    team.helmet
-                        ? `<img src="${team.helmet}" alt="${team.name} helmet" style="width: 76px; height: 64px; object-fit: contain; display: block;">`
-                        : `<div class="team-logo-circle" style="color: ${team.color}; border-color: ${team.color};">
-                               <i class="fa-solid ${team.icon}"></i>
-                           </div>`
-                }
-                <div>
-                    <div style="font-size: 0.95rem; font-weight: 700;">${team.short}</div>
-                    <div style="font-size: 0.75rem; color: var(--accent-gold); font-weight: 600;">${team.mascot}</div>
-                </div>
-            </div>
-        `).join('');
-    }
-
-    function openTeamModal(league, idx) {
-        const team = TEAMS_DATA[league]?.[idx];
-        if (!team) return;
-        document.getElementById('modal-team-league').textContent = `${league} Dynasty`;
-        document.getElementById('modal-team-name').textContent = team.name;
-        document.getElementById('modal-team-coach').textContent = `Head Coach: ${team.coach || 'TBD'}`;
-        document.getElementById('modal-team-meta').textContent = `Record: ${team.record} \u2022 Identity: ${team.scheme}`;
-        document.getElementById('modal-team-notes').textContent = team.notes;
-        document.getElementById('team-modal').style.display = 'flex';
-    }
-
-    function closeTeamModal(event) {
-        if (!event || event.target.id === 'team-modal') {
-            document.getElementById('team-modal').style.display = 'none';
-        }
-    }
-
-    function renderMatchupLogo(elementId, { helmet, alt, icon, color, flip = false }) {
-        const el = document.getElementById(elementId);
-        if (!el) return;
-        const flipClass = flip ? ' home-helmet-img' : '';
-        if (helmet) {
-            el.innerHTML = `<img src="${helmet}" alt="${alt}" class="matchup-helmet-img${flipClass}">`;
-        } else {
-            el.innerHTML = `<div class="team-logo-circle${flipClass}" style="color: ${color};"><i class="fa-solid ${icon}"></i></div>`;
-        }
+        const target = (teamLabel || '').trim().toLowerCase();
+        const allTeams = [...(TEAMS_DATA[league] || []), ...TEAMS_DATA.MDSFL, ...TEAMS_DATA.MCAA];
+        return allTeams.find(t =>
+            t.short.toLowerCase() === target ||
+            t.name.toLowerCase() === target
+        ) || { short: teamLabel, name: teamLabel, record: '0-0', helmet: '' };
     }
 
     function switchLeague(league) {
-        activeLeague = league;
-        document.getElementById('btn-mdsfl').classList.remove('active');
-        document.getElementById('btn-mcaa').classList.remove('active');
+        currentLeague = league;
+        document.getElementById('btn-mdsfl').classList.toggle('active', league === 'MDSFL');
+        document.getElementById('btn-mcaa').classList.toggle('active', league === 'MCAA');
+        document.getElementById('teams-dir-title').textContent = league + ' Programs';
+        document.getElementById('teams-dir-count').textContent = (TEAMS_DATA[league] || []).length + ' TEAMS';
 
         const heroImg = document.getElementById('hero-img');
         const headlineImg = document.getElementById('headline-img');
         const headlineTag = document.getElementById('headline-tag-text');
         const headlineTitle = document.getElementById('headline-title-text');
-        const homeTeam = document.getElementById('home-team-name');
-        const awayTeam = document.getElementById('away-team-name');
+        const awayLogo = document.getElementById('away-team-logo');
+        const awayName = document.getElementById('away-team-name');
+        const homeLogo = document.getElementById('home-team-logo');
+        const homeName = document.getElementById('home-team-name');
 
         if (league === 'MDSFL') {
-            document.getElementById('btn-mdsfl').classList.add('active');
             if (heroImg) {
                 heroImg.alt = 'MDSFL Hero Feature';
                 setImageWithFallbacks(heroImg, 'IMG_6668.png', ['mdsfl-hero.png', 'brandon-arrington.png']);
             }
-            if (headlineImg) {
-                headlineImg.alt = 'Brandon Arrington Headline';
-                setImageWithFallbacks(headlineImg, 'brandon-arrington.png', ['IMG_6668.png']);
-            }
-            headlineTag.textContent = 'MDSFL Recruiting Wire';
-            headlineTitle.textContent = 'Brandon Arrington is being courted by UCLA, USC, Iowa and Penn State';
-            awayTeam.textContent = 'USC';
-            homeTeam.textContent = 'Penn State';
-            renderMatchupLogo('away-team-logo', { helmet: 'IMG_6665.png', alt: 'USC Trojans helmet' });
-            renderMatchupLogo('home-team-logo', { helmet: 'IMG_6662.png', alt: 'Penn State Nittany Lions helmet', flip: true });
+            if (awayLogo) awayLogo.innerHTML = '<img src="IMG_6665.png" alt="USC Trojans helmet" class="matchup-helmet-img">';
+            if (awayName) awayName.textContent = 'USC';
+            if (homeLogo) homeLogo.innerHTML = '<img src="IMG_6662.png" alt="Penn State Nittany Lions helmet" class="matchup-helmet-img home-helmet-img">';
+            if (homeName) homeName.textContent = 'Penn State';
+            if (headlineImg) setImageWithFallbacks(headlineImg, 'brandon-arrington.png', ['IMG_6668.png']);
+            if (headlineTag) headlineTag.textContent = 'MDSFL Recruiting Wire';
+            if (headlineTitle) headlineTitle.textContent = 'Brandon Arrington is being courted by UCLA, USC, Iowa and Penn State';
         } else {
-            document.getElementById('btn-mcaa').classList.add('active');
             if (heroImg) {
                 heroImg.alt = 'MCAA Hero Feature';
                 setImageWithFallbacks(heroImg, 'mcaa-hero.png', ['IMG_6668.png']);
             }
-            if (headlineImg) {
-                headlineImg.alt = 'Josh Hagg Headline';
-                setImageWithFallbacks(headlineImg, 'josh-hagg.png', ['IMG_6668.png']);
-            }
-            headlineTag.textContent = 'MCAA Recruiting Wire';
-            headlineTitle.textContent = 'North Platte is in contention for Josh Hagg';
-            awayTeam.textContent = 'Menomonee';
-            homeTeam.textContent = 'Saint Cloud';
-            renderMatchupLogo('away-team-logo', { helmet: 'menomonee.png', alt: 'Menomonee Wolfpack helmet' });
-            renderMatchupLogo('home-team-logo', { helmet: 'saint-cloud.png', alt: 'Saint Cloud Norsemen helmet', flip: true });
+            if (awayLogo) awayLogo.innerHTML = '<img src="menomonee.png" alt="Menomonee Wolfpack helmet" class="matchup-helmet-img">';
+            if (awayName) awayName.textContent = 'Menomonee';
+            if (homeLogo) homeLogo.innerHTML = '<img src="saint-cloud.png" alt="Saint Cloud Norsemen helmet" class="matchup-helmet-img home-helmet-img">';
+            if (homeName) homeName.textContent = 'Saint Cloud';
+            if (headlineImg) setImageWithFallbacks(headlineImg, 'josh-hagg.png', ['mcaa-hero.png', 'IMG_6668.png']);
+            if (headlineTag) headlineTag.textContent = 'MCAA League Wire';
+            if (headlineTitle) headlineTitle.textContent = 'Saint Cloud Norsemen prepare for physical conference slate at The Quarry';
         }
 
-        renderTeams(league);
-        renderScheduleGames(league, activeWeek);
+        renderTeamsGrid(league);
+        renderScheduleGames(league, currentWeek);
     }
 
-    function switchSubTab(event, tabId) {
-        if (event) event.preventDefault();
+    function switchSubTab(e, paneId) {
+        if (e) e.preventDefault();
+        document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
+        const target = document.getElementById(paneId);
+        if (target) target.classList.add('active');
 
-        document.querySelectorAll('.sub-tab').forEach(tab => tab.classList.remove('active'));
-        if (event && event.currentTarget) {
-            event.currentTarget.classList.add('active');
+        document.querySelectorAll('.sub-tab').forEach(tab => {
+            tab.classList.toggle('active', (tab.getAttribute('onclick') || '').includes(paneId));
+        });
+
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.getElementById('bnav-home').classList.add('active');
+    }
+
+    function switchBottomNav(e, paneId, navId) {
+        if (e) e.preventDefault();
+        document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
+        const target = document.getElementById(paneId);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        const navEl = document.getElementById(navId);
+        if (navEl) navEl.classList.add('active');
+    }
+
+    function renderWeekPills() {
+        const container = document.getElementById('schedule-week-pills');
+        if (!container) return;
+        let html = '';
+        for (let w = 0; w <= 13; w++) {
+            html += `<button class="week-pill ${w === currentWeek ? 'active' : ''}" onclick="selectWeek(${w})">WK ${w}</button>`;
+        }
+        container.innerHTML = html;
+    }
+
+    function selectWeek(week) {
+        currentWeek = week;
+        document.getElementById('schedule-week-badge').textContent = 'WEEK ' + week;
+        renderWeekPills();
+        renderScheduleGames(currentLeague, currentWeek);
+    }
+
+    function renderScheduleGames(league, week) {
+        const container = document.getElementById('schedule-games-list');
+        if (!container) return;
+        const leagueWeeks = SCHEDULE_DATA[league] || {};
+        const games = leagueWeeks[String(week)] || leagueWeeks[week] || [];
+
+        if (!games.length) {
+            container.innerHTML = `
+                <div class="generic-card" style="text-align: center; padding: 28px 18px;">
+                    <h3>Week ${week} Slate TBD</h3>
+                    <p>Matchups for ${league} Week ${week} have not been posted yet.</p>
+                </div>
+            `;
+            return;
         }
 
-        document.querySelectorAll('.view-pane').forEach(pane => pane.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
+        container.innerHTML = games.map(g => {
+            const awayTeam = findTeamInfo(league, g.away);
+            const homeTeam = findTeamInfo(league, g.home);
+            const awayImg = awayTeam.helmet ? `<img src="${awayTeam.helmet}" alt="${awayTeam.name}" class="matchup-helmet-img">` : '';
+            const homeImg = homeTeam.helmet ? `<img src="${homeTeam.helmet}" alt="${homeTeam.name}" class="matchup-helmet-img home-helmet-img">` : '';
+            const gotwLabel = g.gotw ? `<div class="gotw-label">GAME OF THE WEEK</div>` : '';
+            const ctaText = g.ctaLabel || (g.status === 'FINAL' ? 'Recap' : 'Stream on Twitch');
+            const ctaHref = g.ctaUrl || '#';
+            const noteHtml = g.recapNote ? `<p style="font-size: 0.78rem; color: var(--text-muted);">${g.recapNote}</p>` : '';
+
+            return `
+                <div class="matchup-card">
+                    ${gotwLabel}
+                    <div class="matchup-header">
+                        <span>WEEK ${week} &bull; ${g.day || 'SAT'}</span>
+                        <i class="fa-solid fa-football"></i>
+                    </div>
+                    <div class="matchup-teams">
+                        <div class="team-block">
+                            ${awayImg}
+                            <span class="team-name">${awayTeam.short}</span>
+                            <span class="team-record">(${awayTeam.record || '0-0'})</span>
+                        </div>
+                        <div class="matchup-status">
+                            <span class="status-badge">${g.status || 'TBD'}</span>
+                            ${g.score ? `<span class="status-score">${g.score}</span>` : ''}
+                        </div>
+                        <div class="team-block">
+                            ${homeImg}
+                            <span class="team-name">${homeTeam.short}</span>
+                            <span class="team-record">(${homeTeam.record || '0-0'})</span>
+                        </div>
+                    </div>
+                    ${noteHtml}
+                    <a href="${ctaHref}" target="_blank" rel="noopener" class="recap-btn">${ctaText}</a>
+                </div>
+            `;
+        }).join('');
     }
 
-    function switchBottomNav(event, tabId, navItemId) {
-        if (event) event.preventDefault();
-
-        document.querySelectorAll('.sub-tab').forEach(tab => tab.classList.remove('active'));
-
-        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-        document.getElementById(navItemId).classList.add('active');
-
-        document.querySelectorAll('.view-pane').forEach(pane => pane.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
+    function renderTeamsGrid(league) {
+        const container = document.getElementById('teams-grid');
+        if (!container) return;
+        const teams = TEAMS_DATA[league] || [];
+        document.getElementById('teams-dir-count').textContent = teams.length + ' TEAMS';
+        container.innerHTML = teams.map((t, idx) => `
+            <div class="generic-card" style="padding: 12px; text-align: center; cursor: pointer;" onclick="openTeamModal('${league}', ${idx})">
+                <img src="${t.helmet}" alt="${t.name}" style="width: 56px; height: 46px; object-fit: contain; margin: 0 auto 6px; display: block;">
+                <div style="font-weight: 700; font-size: 0.85rem;">${t.short}</div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">${t.record} &bull; ${t.coach}</div>
+            </div>
+        `).join('');
     }
 
-    renderTeams('MDSFL');
-    renderScheduleGames('MDSFL', activeWeek);
+    function openTeamModal(league, idx) {
+        const team = (TEAMS_DATA[league] || [])[idx];
+        if (!team) return;
+        document.getElementById('modal-team-league').textContent = league;
+        document.getElementById('modal-team-name').textContent = team.name;
+        document.getElementById('modal-team-coach').textContent = 'HC: ' + team.coach;
+        document.getElementById('modal-team-meta').textContent = `Record: ${team.record} • Scheme: ${team.scheme}`;
+        document.getElementById('modal-team-notes').textContent = team.notes;
+        document.getElementById('team-modal').style.display = 'flex';
+    }
+
+    function closeTeamModal(e) {
+        if (!e || e.target === document.getElementById('team-modal')) {
+            document.getElementById('team-modal').style.display = 'none';
+        }
+    }
+
+    // Initialize
+    renderWeekPills();
+    renderTeamsGrid(currentLeague);
+    renderScheduleGames(currentLeague, currentWeek);
     loadScheduleJson();
 </script>
 
