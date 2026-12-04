@@ -356,6 +356,103 @@
             color: #0f172a;
         }
 
+        /* Trophy / Rival Archive Card */
+        .trophy-card {
+            background: var(--bg-card);
+            border-radius: 18px;
+            border: 1px solid var(--bg-card-border);
+            padding: 16px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .trophy-stage {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .trophy-team-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .trophy-helmet-img {
+            width: 82px;
+            height: 66px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .trophy-team-name {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.45rem;
+            line-height: 1;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            text-align: center;
+        }
+
+        .trophy-center-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            min-width: 116px;
+        }
+
+        .trophy-img {
+            width: 82px;
+            height: 64px;
+            object-fit: contain;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .trophy-final-label {
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            color: #e2e8f0;
+            text-transform: uppercase;
+        }
+
+        .trophy-score {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.1rem;
+            line-height: 0.95;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
+        }
+
+        .trophy-banner-btn {
+            width: 100%;
+            background: rgba(14, 74, 110, 0.45);
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            color: var(--accent-blue);
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.35rem;
+            line-height: 1;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .trophy-banner-btn:active {
+            background: var(--accent-blue);
+            color: #0f172a;
+        }
+
         .schedule-top-row {
             display: flex;
             justify-content: space-between;
@@ -782,9 +879,16 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         </div>
 
         <div id="tab-more" class="view-pane">
+            <div class="section-header">
+                <h2 class="section-title" id="archives-heading">League History &amp; Archives</h2>
+                <span id="archives-league-badge" class="week-badge">MDSFL</span>
+            </div>
+
+            <div id="trophy-archives-list" style="display: flex; flex-direction: column; gap: 14px;"></div>
+
             <div class="generic-card">
-                <h3>League History &amp; Archives</h3>
-                <p>Past season champions, award winners, rulebook records, and league settings.</p>
+                <h3>Past Champions &amp; League Records</h3>
+                <p>Season titleholders, award winners, rulebook records, and dynasty archives.</p>
             </div>
         </div>
 
@@ -863,6 +967,112 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             { name: "USC Trojans", short: "USC", mascot: "Trojans", coach: "John Wayne", record: "0-0", scheme: "MDSFL", helmet: "IMG_6665.png", icon: "fa-helmet-safety", color: "#f59e0b", notes: "MDSFL member program." },
             { name: "Washington Huskies", short: "Washington", mascot: "Huskies", coach: "Purp Hazesmoker", record: "0-0", scheme: "MDSFL", helmet: "IMG_6666.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
             { name: "Wisconsin Badgers", short: "Wisconsin", mascot: "Badgers", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "IMG_6667.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." }
+        ]
+    };
+
+    const TROPHY_GAMES_DATA = {
+        MDSFL: [
+            {
+                trophyName: "Floyd of Rosedale",
+                trophyImg: "floyd-of-rosedale.png",
+                leftLabel: "IOWA",
+                leftHelmet: "IMG_6652.png",
+                rightLabel: "MINNESOTA",
+                rightHelmet: "IMG_6656.png",
+                status: "FINAL",
+                score: "52 -13",
+                recap: "Iowa dominated the Floyd of Rosedale matchup 52-13."
+            },
+            {
+                trophyName: "Illibuck Trophy",
+                trophyImg: "illibuck.png",
+                leftLabel: "ILLINOIS",
+                leftHelmet: "IMG_6650.png",
+                rightLabel: "OHIO STATE",
+                rightHelmet: "IMG_6659.png",
+                status: "FINAL",
+                score: "00 - 00",
+                recap: "Update Illibuck Trophy result when ready."
+            },
+            {
+                trophyName: "Old Oaken Bucket",
+                trophyImg: "old-oaken-bucket.png",
+                leftLabel: "INDIANA",
+                leftHelmet: "IMG_6651.png",
+                rightLabel: "PURDUE",
+                rightHelmet: "IMG_6661.png",
+                status: "FINAL",
+                score: "00 - 00",
+                recap: "Update Old Oaken Bucket result when ready."
+            },
+            {
+                trophyName: "Paul Bunyan Trophy",
+                trophyImg: "paul-bunyan.png",
+                leftLabel: "MICHIGAN",
+                leftHelmet: "IMG_6654.png",
+                rightLabel: "MICHIGAN ST",
+                rightHelmet: "IMG_6655.png",
+                status: "FINAL",
+                score: "00 - 00",
+                recap: "Update Paul Bunyan Trophy result when ready."
+            },
+            {
+                trophyName: "Land Grant Trophy",
+                trophyImg: "land-grant.png",
+                leftLabel: "MICHIGAN ST",
+                leftHelmet: "IMG_6655.png",
+                rightLabel: "PENN STATE",
+                rightHelmet: "IMG_6662.png",
+                status: "FINAL",
+                score: "00 - 00",
+                recap: "Update Land Grant Trophy result when ready."
+            },
+            {
+                trophyName: "Little Brown Jug",
+                trophyImg: "little-brown-jug.png",
+                leftLabel: "MICHIGAN",
+                leftHelmet: "IMG_6654.png",
+                rightLabel: "MINNESOTA",
+                rightHelmet: "IMG_6656.png",
+                status: "FINAL",
+                score: "00 - 00",
+                recap: "Update Little Brown Jug result when ready."
+            },
+            {
+                trophyName: "Paul Bunyan's Axe",
+                trophyImg: "bunnys-axe.png",
+                leftLabel: "MINNESOTA",
+                leftHelmet: "IMG_6656.png",
+                rightLabel: "WISCONSIN",
+                rightHelmet: "IMG_6667.png",
+                status: "FINAL",
+                score: "00 - 00",
+                recap: "Update Paul Bunyan's Axe result when ready."
+            },
+            {
+                trophyName: "Cy-Hawk / Heroes Trophy",
+                trophyImg: "heroes-trophy.png",
+                leftLabel: "IOWA",
+                leftHelmet: "IMG_6652.png",
+                rightLabel: "NEBRASKA",
+                rightHelmet: "IMG_6657.png",
+                status: "FINAL",
+                score: "00 - 00",
+                recap: "Update rivalry trophy score when ready."
+            }
+        ],
+        MCAA: [
+            {
+                trophyName: "North Star / Quarry Cup",
+                trophyImg: "quarry-cup.png",
+                leftLabel: "SAINT CLOUD",
+                leftHelmet: "saint-cloud.png",
+                rightLabel: "MENOMONEE",
+                rightHelmet: "menomonee.png",
+                status: "FINAL",
+                score: "00 - 00",
+                recap: "MCAA divisional trophy archive."
+            }
         ]
     };
 
@@ -945,6 +1155,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         document.getElementById('btn-mcaa').classList.toggle('active', league === 'MCAA');
         document.getElementById('teams-dir-title').textContent = league + ' Programs';
         document.getElementById('teams-dir-count').textContent = (TEAMS_DATA[league] || []).length + ' TEAMS';
+        document.getElementById('archives-league-badge').textContent = league;
 
         const heroImg = document.getElementById('hero-img');
         const headlineImg = document.getElementById('headline-img');
@@ -983,6 +1194,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
 
         renderTeamsGrid(league);
         renderScheduleGames(league, currentWeek);
+        renderTrophyArchives(league);
     }
 
     function switchSubTab(e, paneId) {
@@ -1083,6 +1295,54 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         }).join('');
     }
 
+    function renderTrophyArchives(league) {
+        const container = document.getElementById('trophy-archives-list');
+        if (!container) return;
+        const list = TROPHY_GAMES_DATA[league] || [];
+
+        if (!list.length) {
+            container.innerHTML = `
+                <div class="generic-card">
+                    <h3>No Trophy Games Listed</h3>
+                    <p>Rivalry and trophy game archives for ${league} will appear here.</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = list.map((item, idx) => `
+            <div class="trophy-card">
+                <div class="trophy-stage">
+                    <div class="trophy-team-col">
+                        <img src="${item.leftHelmet}" alt="${item.leftLabel} helmet" class="trophy-helmet-img">
+                        <span class="trophy-team-name">${item.leftLabel}</span>
+                    </div>
+
+                    <div class="trophy-center-col">
+                        <img src="${item.trophyImg}" alt="${item.trophyName}" class="trophy-img" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                        <span class="trophy-final-label">${item.status || 'FINAL'}</span>
+                        <span class="trophy-score">${item.score}</span>
+                    </div>
+
+                    <div class="trophy-team-col">
+                        <img src="${item.rightHelmet}" alt="${item.rightLabel} helmet" class="trophy-helmet-img home-helmet-img">
+                        <span class="trophy-team-name">${item.rightLabel}</span>
+                    </div>
+                </div>
+
+                <button type="button" class="trophy-banner-btn" onclick="openTrophyDetails('${league}', ${idx})">
+                    ${item.trophyName}
+                </button>
+            </div>
+        `).join('');
+    }
+
+    function openTrophyDetails(league, idx) {
+        const game = (TROPHY_GAMES_DATA[league] || [])[idx];
+        if (!game) return;
+        alert(`${game.trophyName}: ${game.leftLabel} vs ${game.rightLabel} (${game.score}) — ${game.recap}`);
+    }
+
     function renderTeamsGrid(league) {
         const container = document.getElementById('teams-grid');
         if (!container) return;
@@ -1118,6 +1378,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
     renderWeekPills();
     renderTeamsGrid(currentLeague);
     renderScheduleGames(currentLeague, currentWeek);
+    renderTrophyArchives(currentLeague);
     loadScheduleJson();
     loadPressConferenceText();
 </script>
