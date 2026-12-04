@@ -460,6 +460,14 @@
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
         }
 
+        .headline-video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            background: #000;
+        }
+
         .headline-body {
             padding: 12px;
         }
@@ -623,7 +631,7 @@
                         <span class="team-name" id="home-team-name">Penn State</span>
                     </div>
                 </div>
-                <a href="#recap" class="recap-btn" onclick="alert('Displaying Week 3 Game Recap Details')">Recap</a>
+                <a href="#recap" class="recap-btn" onclick="alert('Displaying Week 0 Game Recap Details')">Recap</a>
             </div>
 
             <div>
@@ -636,7 +644,7 @@
                     <img id="headline-img" src="brandon-arrington.png" class="headline-img" alt="Brandon Arrington Headline" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
                     <div class="headline-body">
                         <span class="headline-tag" id="headline-tag-text">MDSFL Recruiting Wire</span>
-                        <div class="headline-text" id="headline-title-text">Brandon Arrington is being courted by UCLA, USC, Iowa and Penn State</div>
+                        <div class="headline-text" id="headline-title-text">UCLA wins the Brandon Arrington sweepstakes</div>
                     </div>
                 </div>
             </div>
@@ -665,7 +673,7 @@ As we head into spring practice, our focus is simple: control what we can contro
             </div>
 
             <div class="headline-card">
-                <img src="coach-jennings.png" class="headline-img" alt="Minnesota Head Football Coach Jacob Jennings Press Conference" data-fallbacks="news-hero.png" onerror="handleImageFallback(this)">
+                <img src="coach-Jennings.png" class="headline-img" alt="Minnesota Head Football Coach Jacob Jennings Press Conference" data-fallbacks="news-hero.png" onerror="handleImageFallback(this)">
                 <div class="headline-body">
                     <span class="headline-tag">Press Conference &bull; Minnesota&rsquo;s Football Complex</span>
                     <div class="headline-text">Minnesota Head Football Coach Jacob Jennings</div>
@@ -683,6 +691,14 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         </div>
 
         <div id="tab-videos" class="view-pane">
+            <div class="headline-card">
+                <video src="purdue-presser.mp4" class="headline-video" controls playsinline preload="metadata"></video>
+                <div class="headline-body">
+                    <span class="headline-tag">Press Conference &bull; Purdue Boilermakers</span>
+                    <div class="headline-text">Purdue Press Conference Clip</div>
+                </div>
+            </div>
+
             <div class="generic-card">
                 <h3>Highlight Clips</h3>
                 <p>Watch condensed games, top plays of the week, and user submission reels.</p>
@@ -690,6 +706,14 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         </div>
 
         <div id="tab-photos" class="view-pane">
+            <div class="headline-card">
+                <img src="coach-mcdawns.png" class="headline-img" alt="New UM-Flathead Head Coach Eddie McDawns" data-fallbacks="mcaa-hero.png,IMG_6668.png" onerror="handleImageFallback(this)">
+                <div class="headline-body">
+                    <span class="headline-tag">MCAA Coaching Wire &bull; UM-Flathead</span>
+                    <div class="headline-text">Eddie McDawns takes over as new head coach at UM-Flathead</div>
+                </div>
+            </div>
+
             <div class="generic-card">
                 <h3>Photo Galleries</h3>
                 <p>Custom graphic showcases, uniform reveals, and game screenshot captures.</p>
@@ -807,9 +831,9 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             { name: "Nebraska Cornhuskers", short: "Nebraska", mascot: "Cornhuskers", coach: "Ndamaken Suh", record: "0-0", scheme: "MDSFL", helmet: "IMG_6657.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
             { name: "Northwestern Wildcats", short: "Northwestern", mascot: "Wildcats", coach: "Landen Tornow", record: "0-0", scheme: "MDSFL", helmet: "IMG_6658.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
             { name: "Ohio State Buckeyes", short: "Ohio State", mascot: "Buckeyes", coach: "Allan Hall", record: "0-0", scheme: "MDSFL", helmet: "IMG_6659.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
-            { name: "Oregon Ducks", short: "Oregon", mascot: "Ducks", coach: "Sco Ducks", record: "0-0", scheme: "MDSFL", helmet: "IMG_6660.png", icon: "fa-helmet-safety", color: "#4ade80", notes: "MDSFL member program." },
+            { name: "Oregon Ducks", short: "Oregon", mascot: "Ducks", coach: "So Ducks", record: "0-0", scheme: "MDSFL", helmet: "IMG_6660.png", icon: "fa-helmet-safety", color: "#4ade80", notes: "MDSFL member program." },
             { name: "Penn State Nittany Lions", short: "Penn State", mascot: "Nittany Lions", coach: "Sam Beck", record: "0-0", scheme: "MDSFL", helmet: "IMG_6662.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
-            { name: "Purdue Boilermakers", short: "Purdue", mascot: "Boilermakers", coach: "Miller Lite", record: "0-0", scheme: "MDSFL", helmet: "IMG_6661.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
+            { name: "Purdue Boilermakers", short: "Purdue", mascot: "Boilermakers", coach: "Coach T", record: "0-0", scheme: "MDSFL", helmet: "IMG_6661.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
             { name: "Rutgers Scarlet Knights", short: "Rutgers", mascot: "Scarlet Knights", coach: "Dihk Long", record: "8-5", scheme: "MDSFL", helmet: "IMG_6663.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
             { name: "UCLA Bruins", short: "UCLA", mascot: "Bruins", coach: "Don Keedyck", record: "0-0", scheme: "MDSFL", helmet: "IMG_6664.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
             { name: "USC Trojans", short: "USC", mascot: "Trojans", coach: "John Wayne", record: "0-0", scheme: "MDSFL", helmet: "IMG_6665.png", icon: "fa-helmet-safety", color: "#f59e0b", notes: "MDSFL member program." },
@@ -918,7 +942,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             if (homeName) homeName.textContent = 'Penn State';
             if (headlineImg) setImageWithFallbacks(headlineImg, 'brandon-arrington.png', ['IMG_6668.png']);
             if (headlineTag) headlineTag.textContent = 'MDSFL Recruiting Wire';
-            if (headlineTitle) headlineTitle.textContent = 'Brandon Arrington is being courted by UCLA, USC, Iowa and Penn State';
+            if (headlineTitle) headlineTitle.textContent = 'UCLA wins the Brandon Arrington sweepstakes';
         } else {
             if (heroImg) {
                 heroImg.alt = 'MCAA Hero Feature';
