@@ -366,7 +366,7 @@
             flex-direction: column;
             gap: 14px;
         }
-        
+
         .trophy-stage {
             display: grid;
             grid-template-columns: 1fr auto 1fr;
@@ -451,6 +451,120 @@
         .trophy-banner-btn:active {
             background: var(--accent-blue);
             color: #0f172a;
+        }
+
+        /* Betting Matchup Cards */
+        .betting-board-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .bet-matchup-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bet-matchup-card {
+            width: 100%;
+            background: #0c0e12;
+            border: 2px solid #1e2530;
+            border-radius: 14px;
+            padding: 8px 8px 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+        }
+
+        .bet-logos-stage {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .bet-logo-panel {
+            position: relative;
+            height: 112px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            background: var(--panel-bg, #1c2432);
+        }
+
+        .bet-logo-panel img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+        }
+
+        .bet-ou-badge {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            background: #0b0d11;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            border-radius: 6px;
+            padding: 3px 7px;
+            text-align: center;
+            line-height: 1.05;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .bet-ou-label {
+            display: block;
+            font-family: 'Teko', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.8px;
+            color: #cbd5e1;
+        }
+
+        .bet-ou-val {
+            display: block;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .bet-matchup-line {
+            margin-top: 8px;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.15rem;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        .bet-pick-bar {
+            width: 88%;
+            height: 22px;
+            background: #f1f5f9;
+            border-radius: 0 0 10px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Teko', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            color: #0f172a;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .bet-pick-bar.has-pick {
+            background: #38bdf8;
+            color: #061018;
+            font-weight: 700;
         }
 
         .schedule-top-row {
@@ -688,11 +802,11 @@
     </header>
 
     <nav class="sub-nav">
-        <a href="#home" class="sub-tab active" onclick="switchSubTab(event, 'tab-home')">Home</a>
-        <a href="#news" class="sub-tab" onclick="switchSubTab(event, 'tab-news')">News</a>
-        <a href="#videos" class="sub-tab" onclick="switchSubTab(event, 'tab-videos')">Videos</a>
-        <a href="#photos" class="sub-tab" onclick="switchSubTab(event, 'tab-photos')">Photos</a>
-        <a href="#podcast" class="sub-tab" onclick="switchSubTab(event, 'tab-podcast')">Podcast</a>
+        <a href="#home" class="sub-tab active" data-pane="tab-home" onclick="switchSubTab(event, 'tab-home')">Home</a>
+        <a href="#news" class="sub-tab" data-pane="tab-news" onclick="switchSubTab(event, 'tab-news')">News</a>
+        <a href="#videos" class="sub-tab" data-pane="tab-videos" onclick="switchSubTab(event, 'tab-videos')">Videos</a>
+        <a href="#photos" class="sub-tab" data-pane="tab-photos" onclick="switchSubTab(event, 'tab-photos')">Photos</a>
+        <a href="#podcast" class="sub-tab" data-pane="tab-podcast" onclick="switchSubTab(event, 'tab-podcast')">Podcast</a>
     </nav>
 
     <main class="content-area">
@@ -704,31 +818,8 @@
                 </div>
             </div>
 
-            <div class="matchup-card">
-                <div class="matchup-header">
-                    <span id="current-week-label">Week 0 Matchup</span>
-                    <i class="fa-solid fa-football"></i>
-                </div>
-                <div class="matchup-teams">
-                    <div class="team-block">
-                        <div id="away-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
-                            <img src="IMG_6665.png" alt="USC Trojans helmet" class="matchup-helmet-img">
-                        </div>
-                        <span class="team-name" id="away-team-name">USC</span>
-                    </div>
-
-                    <div class="matchup-status">
-                        <span class="status-badge">FINAL</span>
-                    </div>
-
-                    <div class="team-block">
-                        <div id="home-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
-                            <img src="IMG_6662.png" alt="Penn State Nittany Lions helmet" class="matchup-helmet-img home-helmet-img">
-                        </div>
-                        <span class="team-name" id="home-team-name">Penn State</span>
-                    </div>
-                </div>
-                <a href="#recap" class="recap-btn" onclick="alert('Displaying Week 0 Game Recap Details')">Recap</a>
+            <div id="home-featured-matchup" class="matchup-card">
+                <!-- Dynamically rendered by renderHomeFeaturedMatchup(currentLeague) -->
             </div>
 
             <div>
@@ -874,8 +965,10 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         <div id="tab-betting" class="view-pane">
             <div class="generic-card">
                 <h3>Prop Betting &amp; Lines</h3>
-                <p>Weekly game lines, user prop markets, and dynasty championship odds.</p>
+                <p>Weekly game lines, over/under totals, and tap a pick bar below any card to toggle your pick.</p>
             </div>
+
+            <div id="betting-board-list" class="betting-board-grid"></div>
         </div>
 
         <div id="tab-more" class="view-pane">
@@ -970,7 +1063,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         ]
     };
 
-       const TROPHY_GAMES_DATA = {
+    const TROPHY_GAMES_DATA = {
         MDSFL: [
             {
                 trophyName: "Floyd of Rosedale",
@@ -1227,8 +1320,33 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                 score: "56 - 38",
                 recap: ""
             }
-         ],
+        ]
     };
+
+    const BETTING_LINES_DATA = {
+        MDSFL: [
+            { away: "Michigan", awayLogo: "IMG_6654.png", awayBg: "#12264a", home: "Iowa", homeLogo: "IMG_6652.png", homeBg: "#eab308", spread: "IOWA (-7.5)", ou: "48.5" },
+            { away: "Indiana", awayLogo: "IMG_6651.png", awayBg: "#7f1d1d", home: "USC", homeLogo: "IMG_6665.png", homeBg: "#881337", spread: "USC (-14.5)", ou: "59.5" },
+            { away: "Oregon", awayLogo: "IMG_6660.png", awayBg: "#14532d", home: "Nebraska", homeLogo: "IMG_6657.png", homeBg: "#991b1b", spread: "NEBRASKA (-3.5)", ou: "58.5" },
+            { away: "Ohio State", awayLogo: "IMG_6659.png", awayBg: "#111827", home: "Northwestern", homeLogo: "IMG_6658.png", homeBg: "#4c1d95", spread: "NORTHWESTERN (-7.5)", ou: "57.5" },
+            { away: "Michigan State", awayLogo: "IMG_6655.png", awayBg: "#14532d", home: "Purdue", homeLogo: "IMG_6661.png", homeBg: "#111827", spread: "PURDUE (-6.5)", ou: "44.5" },
+            { away: "Illinois", awayLogo: "IMG_6650.png", awayBg: "#c2410c", home: "Minnesota", homeLogo: "IMG_6656.png", homeBg: "#5c161e", spread: "MINNESOTA (-3.5)", ou: "46.5" },
+            { away: "Washington", awayLogo: "IMG_6666.png", awayBg: "#4c1d95", home: "Penn State", homeLogo: "IMG_6662.png", homeBg: "#1e3a8a", spread: "PENN STATE (-21.5)", ou: "51.5" },
+            { away: "Rutgers", awayLogo: "IMG_6663.png", awayBg: "#991b1b", home: "UCLA", homeLogo: "IMG_6664.png", homeBg: "#1d4ed8", spread: "UCLA (-24.5)", ou: "58.0" }
+        ],
+        MCAA: [
+            { away: "North Platte", awayLogo: "north-platte.png", awayBg: "#991b1b", home: "Notre Sainte", homeLogo: "notre-sainte.png", homeBg: "#3f2e21", spread: "NORTH PLATTE (-21.5) AT NOTRE SAINTE", ou: "45.5", fullLine: true },
+            { away: "UM Flathead", awayLogo: "um-flathead.png", awayBg: "#d97706", home: "Idaho Highland", homeLogo: "idaho-highland.png", homeBg: "#4a2545", spread: "IDAHO HIGHLAND (-38.5)", ou: "61.5" },
+            { away: "Gardner State", awayLogo: "gardner-state.png", awayBg: "#14532d", home: "Arrow Rock", homeLogo: "arrow-rock.png", homeBg: "#6b1d2f", spread: "GARDNER STATE (-13.5) AT ARROW ROCK", ou: "48.5", fullLine: true },
+            { away: "Saint Cloud", awayLogo: "saint-cloud.png", awayBg: "#0284c7", home: "Manitoba Tech", homeLogo: "manitoba-tech.png", homeBg: "#1e1b4b", spread: "MANITOBA TECH (-10.5)", ou: "50.5" },
+            { away: "Park City", awayLogo: "park-city.png", awayBg: "#c2410c", home: "Cheyenne Mountain", homeLogo: "cheyenne-mountain.png", homeBg: "#1e3a8a", spread: "PARK CITY (-3.5) AT CHEYENNE MOUNTAIN", ou: "59.5", fullLine: true },
+            { away: "Saskatchewan", awayLogo: "saskatchewan.png", awayBg: "#14532d", home: "Menomonee", homeLogo: "menomonee.png", homeBg: "#0f2942", spread: "SASKATCHEWAN (-14.5) AT MENOMONEE", ou: "55.5", fullLine: true },
+            { away: "Wisconsin", awayLogo: "IMG_6667.png", awayBg: "#991b1b", home: "Ozark State", homeLogo: "ozark-state.png", homeBg: "#14532d", spread: "OZARK STATE (-11.5)", ou: "58.0" },
+            { away: "High Plains A&M", awayLogo: "high-plain.png", awayBg: "#c2410c", home: "Maryland", homeLogo: "IMG_6653.png", homeBg: "#991b1b", spread: "MARYLAND (-31.5)", ou: "56.5" }
+        ]
+    };
+
+    const activeBetPicks = {};
 
     const FALLBACK_SCHEDULE_DATA = {
         MDSFL: {
@@ -1299,8 +1417,103 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         const allTeams = [...(TEAMS_DATA[league] || []), ...TEAMS_DATA.MDSFL, ...TEAMS_DATA.MCAA];
         return allTeams.find(t =>
             t.short.toLowerCase() === target ||
-            t.name.toLowerCase() === target
+            t.name.toLowerCase() === target ||
+            (t.mascot && t.mascot.toLowerCase() === target)
         ) || { short: teamLabel, name: teamLabel, record: '0-0', helmet: '' };
+    }
+
+    function findTrophyMatchup(league, awayTeamName, homeTeamName) {
+        const list = TROPHY_GAMES_DATA[league] || [];
+        const awayInfo = findTeamInfo(league, awayTeamName);
+        const homeInfo = findTeamInfo(league, homeTeamName);
+
+        return list.find(item => {
+            const helmetsMatch = awayInfo.helmet && homeInfo.helmet && (
+                (item.leftHelmet === awayInfo.helmet && item.rightHelmet === homeInfo.helmet) ||
+                (item.leftHelmet === homeInfo.helmet && item.rightHelmet === awayInfo.helmet)
+            );
+
+            const a = (awayTeamName || '').trim().toLowerCase();
+            const h = (homeTeamName || '').trim().toLowerCase();
+            const l = (item.leftLabel || '').trim().toLowerCase();
+            const r = (item.rightLabel || '').trim().toLowerCase();
+            const namesMatch = (l === a && r === h) || (l === h && r === a);
+
+            return helmetsMatch || namesMatch;
+        }) || null;
+    }
+
+    function renderHomeFeaturedMatchup(league) {
+        const container = document.getElementById('home-featured-matchup');
+        if (!container) return;
+
+        const featured = league === 'MDSFL'
+            ? { weekLabel: 'Week 0 Matchup', away: 'USC', home: 'Penn State', status: 'FINAL', score: '', recapUrl: '#recap' }
+            : { weekLabel: 'Week 0 Matchup', away: 'Menomonee', home: 'Saint Cloud', status: 'FINAL', score: '21 - 41', recapUrl: '#recap' };
+
+        const awayTeam = findTeamInfo(league, featured.away);
+        const homeTeam = findTeamInfo(league, featured.home);
+        const trophyGame = findTrophyMatchup(league, featured.away, featured.home);
+
+        if (trophyGame) {
+            const trophyIdx = (TROPHY_GAMES_DATA[league] || []).indexOf(trophyGame);
+            const displayScore = featured.score || trophyGame.score;
+
+            container.innerHTML = `
+                <div class="matchup-header">
+                    <span>${featured.weekLabel} &bull; Rivalry Game</span>
+                    <i class="fa-solid fa-trophy" style="color: var(--accent-gold);"></i>
+                </div>
+                <div class="trophy-stage">
+                    <div class="trophy-team-col">
+                        <img src="${awayTeam.helmet}" alt="${awayTeam.name} helmet" class="trophy-helmet-img">
+                        <span class="trophy-team-name">${awayTeam.short}</span>
+                    </div>
+
+                    <div class="trophy-center-col">
+                        <img src="${trophyGame.trophyImg}" alt="${trophyGame.trophyName}" class="trophy-img" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                        <span class="trophy-final-label">${featured.status || trophyGame.status}</span>
+                        ${displayScore ? `<span class="trophy-score">${displayScore}</span>` : ''}
+                    </div>
+
+                    <div class="trophy-team-col">
+                        <img src="${homeTeam.helmet}" alt="${homeTeam.name} helmet" class="trophy-helmet-img home-helmet-img">
+                        <span class="trophy-team-name">${homeTeam.short}</span>
+                    </div>
+                </div>
+                <button type="button" class="trophy-banner-btn" onclick="openTrophyDetails('${league}', ${trophyIdx})">
+                    ${trophyGame.trophyName}
+                </button>
+            `;
+        } else {
+            container.innerHTML = `
+                <div class="matchup-header">
+                    <span id="current-week-label">${featured.weekLabel}</span>
+                    <i class="fa-solid fa-football"></i>
+                </div>
+                <div class="matchup-teams">
+                    <div class="team-block">
+                        <div id="away-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
+                            <img src="${awayTeam.helmet}" alt="${awayTeam.name} helmet" class="matchup-helmet-img">
+                        </div>
+                        <span class="team-name" id="away-team-name">${awayTeam.short}</span>
+                    </div>
+
+                    <div class="matchup-status">
+                        <span class="status-badge">${featured.status}</span>
+                        ${featured.score ? `<span class="status-score">${featured.score}</span>` : ''}
+                    </div>
+
+                    <div class="team-block">
+                        <div id="home-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
+                            <img src="${homeTeam.helmet}" alt="${homeTeam.name} helmet" class="matchup-helmet-img home-helmet-img">
+                        </div>
+                        <span class="team-name" id="home-team-name">${homeTeam.short}</span>
+                    </div>
+                </div>
+                <a href="${featured.recapUrl}" class="recap-btn" onclick="alert('Displaying ${featured.weekLabel} Game Recap Details')">Recap</a>
+            `;
+        }
     }
 
     function switchLeague(league) {
@@ -1315,20 +1528,12 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         const headlineImg = document.getElementById('headline-img');
         const headlineTag = document.getElementById('headline-tag-text');
         const headlineTitle = document.getElementById('headline-title-text');
-        const awayLogo = document.getElementById('away-team-logo');
-        const awayName = document.getElementById('away-team-name');
-        const homeLogo = document.getElementById('home-team-logo');
-        const homeName = document.getElementById('home-team-name');
 
         if (league === 'MDSFL') {
             if (heroImg) {
                 heroImg.alt = 'MDSFL Hero Feature';
                 setImageWithFallbacks(heroImg, 'IMG_6668.png', ['mdsfl-hero.png', 'brandon-arrington.png']);
             }
-            if (awayLogo) awayLogo.innerHTML = '<img src="IMG_6665.png" alt="USC Trojans helmet" class="matchup-helmet-img">';
-            if (awayName) awayName.textContent = 'USC';
-            if (homeLogo) homeLogo.innerHTML = '<img src="IMG_6662.png" alt="Penn State Nittany Lions helmet" class="matchup-helmet-img home-helmet-img">';
-            if (homeName) homeName.textContent = 'Penn State';
             if (headlineImg) setImageWithFallbacks(headlineImg, 'brandon-arrington.png', ['IMG_6668.png']);
             if (headlineTag) headlineTag.textContent = 'MDSFL Recruiting Wire';
             if (headlineTitle) headlineTitle.textContent = 'UCLA wins the Brandon Arrington sweepstakes';
@@ -1337,18 +1542,22 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                 heroImg.alt = 'MCAA Hero Feature';
                 setImageWithFallbacks(heroImg, 'mcaa-hero.png', ['IMG_6668.png']);
             }
-            if (awayLogo) awayLogo.innerHTML = '<img src="menomonee.png" alt="Menomonee Wolfpack helmet" class="matchup-helmet-img">';
-            if (awayName) awayName.textContent = 'Menomonee';
-            if (homeLogo) homeLogo.innerHTML = '<img src="saint-cloud.png" alt="Saint Cloud Norsemen helmet" class="matchup-helmet-img home-helmet-img">';
-            if (homeName) homeName.textContent = 'Saint Cloud';
             if (headlineImg) setImageWithFallbacks(headlineImg, 'josh-hagg.png', ['mcaa-hero.png', 'IMG_6668.png']);
             if (headlineTag) headlineTag.textContent = 'MCAA League Wire';
             if (headlineTitle) headlineTitle.textContent = 'Josh Hagg decides he will be furthering his career at Nebraska';
         }
 
+        renderHomeFeaturedMatchup(league);
         renderTeamsGrid(league);
         renderScheduleGames(league, currentWeek);
         renderTrophyArchives(league);
+        renderBettingBoard(league);
+    }
+
+    function clearTopSubTabs() {
+        document.querySelectorAll('.sub-tab').forEach(tab => {
+            tab.classList.remove('active');
+        });
     }
 
     function switchSubTab(e, paneId) {
@@ -1357,8 +1566,11 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         const target = document.getElementById(paneId);
         if (target) target.classList.add('active');
 
+        clearTopSubTabs();
         document.querySelectorAll('.sub-tab').forEach(tab => {
-            tab.classList.toggle('active', (tab.getAttribute('onclick') || '').includes(paneId));
+            if (tab.dataset.pane === paneId || (tab.getAttribute('onclick') || '').includes(paneId)) {
+                tab.classList.add('active');
+            }
         });
 
         document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -1367,6 +1579,8 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
 
     function switchBottomNav(e, paneId, navId) {
         if (e) e.preventDefault();
+        clearTopSubTabs();
+
         document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
         const target = document.getElementById(paneId);
         if (target) target.classList.add('active');
@@ -1374,6 +1588,10 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
         const navEl = document.getElementById(navId);
         if (navEl) navEl.classList.add('active');
+
+        if (paneId === 'tab-betting') {
+            renderBettingBoard(currentLeague);
+        }
     }
 
     function renderWeekPills() {
@@ -1447,6 +1665,50 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                 </div>
             `;
         }).join('');
+    }
+
+    function renderBettingBoard(league) {
+        const container = document.getElementById('betting-board-list');
+        if (!container) return;
+
+        const games = BETTING_LINES_DATA[league] || [];
+        container.innerHTML = games.map((g, idx) => {
+            const key = `${league}-${idx}`;
+            const picked = activeBetPicks[key] || '';
+            const captionText = g.fullLine
+                ? g.spread
+                : `${g.away.toUpperCase()} AT ${g.home.toUpperCase()} (${g.spread})`;
+
+            return `
+                <div class="bet-matchup-wrapper">
+                    <div class="bet-matchup-card">
+                        <div class="bet-logos-stage">
+                            <div class="bet-logo-panel" style="--panel-bg: ${g.awayBg};">
+                                <img src="${g.awayLogo}" alt="${g.away}" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                            </div>
+                            <div class="bet-ou-badge">
+                                <span class="bet-ou-label">O/U</span>
+                                <span class="bet-ou-val">${g.ou}</span>
+                            </div>
+                            <div class="bet-logo-panel" style="--panel-bg: ${g.homeBg};">
+                                <img src="${g.homeLogo}" alt="${g.home}" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                            </div>
+                        </div>
+                        <div class="bet-matchup-line">${captionText}</div>
+                    </div>
+                    <div class="bet-pick-bar ${picked ? 'has-pick' : ''}" onclick="cycleBetPick('${key}', '${g.away}', '${g.home}', '${g.ou}', '${league}')">
+                        ${picked ? `PICK: ${picked}` : ''}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function cycleBetPick(key, away, home, ou, league) {
+        const options = ['', away.toUpperCase(), `O/U ${ou}`, home.toUpperCase()];
+        const currentIdx = options.indexOf(activeBetPicks[key] || '');
+        activeBetPicks[key] = options[(currentIdx + 1) % options.length];
+        renderBettingBoard(league);
     }
 
     function renderTrophyArchives(league) {
@@ -1529,10 +1791,12 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
     }
 
     // Initialize
+    renderHomeFeaturedMatchup(currentLeague);
     renderWeekPills();
     renderTeamsGrid(currentLeague);
     renderScheduleGames(currentLeague, currentWeek);
     renderTrophyArchives(currentLeague);
+    renderBettingBoard(currentLeague);
     loadScheduleJson();
     loadPressConferenceText();
 </script>
