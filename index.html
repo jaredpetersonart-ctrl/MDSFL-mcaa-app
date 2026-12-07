@@ -292,6 +292,10 @@
             transform: scaleX(-1);
         }
 
+        .home-helmet-img.has-left-asset {
+            transform: none;
+        }
+
         .team-name {
             font-size: 0.9rem;
             font-weight: 700;
@@ -505,6 +509,10 @@
 
         .bet-logo-panel.home-panel img {
             transform: scaleX(-1.16) scaleY(1.16);
+        }
+
+        .bet-logo-panel.home-panel img.has-left-asset {
+            transform: scale(1.16);
         }
 
         .bet-ou-badge {
@@ -1030,6 +1038,41 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
 </div>
 
 <script>
+    const LEFT_FACING_HELMETS = new Set([
+        "IMG_6657.png",
+        "IMG_6658.png",
+        "IMG_6661.png",
+        "IMG_6666.png",
+        "IMG_6664.png",
+        "IMG_6663.png",
+        "IMG_6653.png",
+        "saint-cloud.png",
+        "um-flathead.png"
+    ]);
+
+    function getLeftFacingSrc(helmetFile) {
+        if (!helmetFile) return "";
+        return helmetFile.replace(/(\.[^.]+)$/, "-left$1");
+    }
+
+    function renderHomeHelmetImg(helmetFile, altText, extraClass = "") {
+        if (!helmetFile) return "";
+        const hasLeft = LEFT_FACING_HELMETS.has(helmetFile);
+        const src = hasLeft ? getLeftFacingSrc(helmetFile) : helmetFile;
+        const leftClass = hasLeft ? "has-left-asset" : "";
+        return `<img src="${src}" alt="${altText}" class="${extraClass} home-helmet-img ${leftClass}" data-mirror-fallback="${helmetFile}" onerror="handleLeftHelmetFallback(this)">`;
+    }
+
+    function handleLeftHelmetFallback(imgEl) {
+        if (!imgEl) return;
+        const fallback = imgEl.dataset.mirrorFallback;
+        imgEl.onerror = null;
+        imgEl.classList.remove("has-left-asset");
+        if (fallback && imgEl.src && !imgEl.src.endsWith("/" + fallback) && imgEl.getAttribute("src") !== fallback) {
+            imgEl.src = fallback;
+        }
+    }
+
     const TEAMS_DATA = {
         MCAA: [
             { name: "Saint Cloud Norsemen", short: "Saint Cloud", mascot: "Norsemen", coach: "Pete Callahan", record: "0-0", scheme: "3-4 Odd / Multiple", helmet: "saint-cloud.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "North Star flagship program competing in the MCAA." },
@@ -1483,7 +1526,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                     </div>
 
                     <div class="trophy-team-col">
-                        <img src="${homeTeam.helmet}" alt="${homeTeam.name} helmet" class="trophy-helmet-img home-helmet-img">
+                        ${renderHomeHelmetImg(homeTeam.helmet, `${homeTeam.name} helmet`, "trophy-helmet-img")}
                         <span class="trophy-team-name">${homeTeam.short}</span>
                     </div>
                 </div>
@@ -1512,7 +1555,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
 
                     <div class="team-block">
                         <div id="home-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
-                            <img src="${homeTeam.helmet}" alt="${homeTeam.name} helmet" class="matchup-helmet-img home-helmet-img">
+                            ${renderHomeHelmetImg(homeTeam.helmet, `${homeTeam.name} helmet`, "matchup-helmet-img")}
                         </div>
                         <span class="team-name" id="home-team-name">${homeTeam.short}</span>
                     </div>
@@ -1637,7 +1680,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             const awayTeam = findTeamInfo(league, g.away);
             const homeTeam = findTeamInfo(league, g.home);
             const awayImg = awayTeam.helmet ? `<img src="${awayTeam.helmet}" alt="${awayTeam.name}" class="matchup-helmet-img">` : '';
-            const homeImg = homeTeam.helmet ? `<img src="${homeTeam.helmet}" alt="${homeTeam.name}" class="matchup-helmet-img home-helmet-img">` : '';
+            const homeImg = renderHomeHelmetImg(homeTeam.helmet, homeTeam.name, "matchup-helmet-img");
             const gotwLabel = g.gotw ? `<div class="gotw-label">GAME OF THE WEEK</div>` : '';
             const ctaText = g.ctaLabel || (g.status === 'FINAL' ? 'Recap' : 'Stream on Twitch');
             const ctaHref = g.ctaUrl || '#';
@@ -1685,6 +1728,9 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                 ? g.spread
                 : `${g.away.toUpperCase()} AT ${g.home.toUpperCase()} (${g.spread})`;
 
+            const homeHasLeft = LEFT_FACING_HELMETS.has(g.homeLogo);
+            const homeSrc = homeHasLeft ? getLeftFacingSrc(g.homeLogo) : g.homeLogo;
+
             return `
                 <div class="bet-matchup-wrapper">
                     <div class="bet-matchup-card">
@@ -1697,7 +1743,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                                 <span class="bet-ou-val">${g.ou}</span>
                             </div>
                             <div class="bet-logo-panel home-panel" style="--panel-bg: ${g.homeBg};">
-                                <img src="${g.homeLogo}" alt="${g.home}" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                                <img src="${homeSrc}" alt="${g.home}" class="${homeHasLeft ? 'has-left-asset' : ''}" data-mirror-fallback="${g.homeLogo}" onerror="handleLeftHelmetFallback(this)">
                             </div>
                         </div>
                         <div class="bet-matchup-line">${captionText}</div>
@@ -1747,7 +1793,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                     </div>
 
                     <div class="trophy-team-col">
-                        <img src="${item.rightHelmet}" alt="${item.rightLabel} helmet" class="trophy-helmet-img home-helmet-img">
+                        ${renderHomeHelmetImg(item.rightHelmet, `${item.rightLabel} helmet`, "trophy-helmet-img")}
                         <span class="trophy-team-name">${item.rightLabel}</span>
                     </div>
                 </div>
