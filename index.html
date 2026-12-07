@@ -292,7 +292,7 @@
             transform: scaleX(-1);
         }
 
-        .home-helmet-img.has-left-asset {
+        img.home-helmet-img.has-left-asset {
             transform: none;
         }
 
@@ -1050,17 +1050,35 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         "um-flathead.png"
     ]);
 
+    function normalizeHelmetFile(file) {
+        if (!file) return "";
+        return String(file).trim().split("?")[0];
+    }
+
+    function hasLeftAsset(helmetFile) {
+        const clean = normalizeHelmetFile(helmetFile);
+        if (!clean) return false;
+        if (clean.endsWith("-left.png")) return true;
+        return LEFT_FACING_HELMETS.has(clean);
+    }
+
     function getLeftFacingSrc(helmetFile) {
-        if (!helmetFile) return "";
-        return helmetFile.replace(/(\.[^.]+)$/, "-left$1");
+        const clean = normalizeHelmetFile(helmetFile);
+        if (!clean) return "";
+        if (clean.endsWith("-left.png")) return clean;
+        return clean.replace(/(\.[^.]+)$/, "-left$1");
     }
 
     function renderHomeHelmetImg(helmetFile, altText, extraClass = "") {
-        if (!helmetFile) return "";
-        const hasLeft = LEFT_FACING_HELMETS.has(helmetFile);
-        const src = hasLeft ? getLeftFacingSrc(helmetFile) : helmetFile;
-        const leftClass = hasLeft ? "has-left-asset" : "";
-        return `<img src="${src}" alt="${altText}" class="${extraClass} home-helmet-img ${leftClass}" data-mirror-fallback="${helmetFile}" onerror="handleLeftHelmetFallback(this)">`;
+        const clean = normalizeHelmetFile(helmetFile);
+        if (!clean) return "";
+        const useLeft = hasLeftAsset(clean);
+        const src = useLeft ? getLeftFacingSrc(clean) : clean;
+        const mirrorFallback = clean.endsWith("-left.png")
+            ? clean.replace(/-left(\.[^.]+)$/, "$1")
+            : clean;
+        const leftClass = useLeft ? "has-left-asset" : "";
+        return `<img src="${src}" alt="${altText}" class="${extraClass} home-helmet-img ${leftClass}" data-mirror-fallback="${mirrorFallback}" onerror="handleLeftHelmetFallback(this)">`;
     }
 
     function handleLeftHelmetFallback(imgEl) {
@@ -1679,8 +1697,10 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         container.innerHTML = games.map(g => {
             const awayTeam = findTeamInfo(league, g.away);
             const homeTeam = findTeamInfo(league, g.home);
-            const awayImg = awayTeam.helmet ? `<img src="${awayTeam.helmet}" alt="${awayTeam.name}" class="matchup-helmet-img">` : '';
-            const homeImg = renderHomeHelmetImg(homeTeam.helmet, homeTeam.name, "matchup-helmet-img");
+            const awayHelmetFile = normalizeHelmetFile(g.awayHelmet || awayTeam.helmet);
+            const homeHelmetFile = normalizeHelmetFile(g.homeHelmet || homeTeam.helmet);
+            const awayImg = awayHelmetFile ? `<img src="${awayHelmetFile}" alt="${awayTeam.name}" class="matchup-helmet-img">` : '';
+            const homeImg = renderHomeHelmetImg(homeHelmetFile, homeTeam.name, "matchup-helmet-img");
             const gotwLabel = g.gotw ? `<div class="gotw-label">GAME OF THE WEEK</div>` : '';
             const ctaText = g.ctaLabel || (g.status === 'FINAL' ? 'Recap' : 'Stream on Twitch');
             const ctaHref = g.ctaUrl || '#';
@@ -1728,8 +1748,12 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                 ? g.spread
                 : `${g.away.toUpperCase()} AT ${g.home.toUpperCase()} (${g.spread})`;
 
-            const homeHasLeft = LEFT_FACING_HELMETS.has(g.homeLogo);
-            const homeSrc = homeHasLeft ? getLeftFacingSrc(g.homeLogo) : g.homeLogo;
+            const homeClean = normalizeHelmetFile(g.homeLogo);
+            const homeHasLeft = hasLeftAsset(homeClean);
+            const homeSrc = homeHasLeft ? getLeftFacingSrc(homeClean) : homeClean;
+            const homeFallback = homeClean.endsWith("-left.png")
+                ? homeClean.replace(/-left(\.[^.]+)$/, "$1")
+                : homeClean;
 
             return `
                 <div class="bet-matchup-wrapper">
@@ -1743,7 +1767,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                                 <span class="bet-ou-val">${g.ou}</span>
                             </div>
                             <div class="bet-logo-panel home-panel" style="--panel-bg: ${g.homeBg};">
-                                <img src="${homeSrc}" alt="${g.home}" class="${homeHasLeft ? 'has-left-asset' : ''}" data-mirror-fallback="${g.homeLogo}" onerror="handleLeftHelmetFallback(this)">
+                                <img src="${homeSrc}" alt="${g.home}" class="${homeHasLeft ? 'has-left-asset' : ''}" data-mirror-fallback="${homeFallback}" onerror="handleLeftHelmetFallback(this)">
                             </div>
                         </div>
                         <div class="bet-matchup-line">${captionText}</div>
