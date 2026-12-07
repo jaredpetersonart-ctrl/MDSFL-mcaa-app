@@ -828,7 +828,7 @@
         <div id="tab-home" class="view-pane active">
             <div class="hero-card">
                 <div class="hero-image-wrap">
-                    <img id="hero-img" src="IMG_6668.png" alt="MDSFL Hero Feature" data-fallbacks="mdsfl-hero.png,mdsfl-afterthewhistle.png" onerror="handleImageFallback(this)">
+                    <img id="hero-img" src="IMG_6668.png" alt="MDSFL Hero Feature" data-fallbacks="mdsfl-hero.png,brandon-arrington.png" onerror="handleImageFallback(this)">
                 </div>
             </div>
 
@@ -843,10 +843,10 @@
                 </div>
 
                 <div class="headline-card">
-                    <img id="headline-img" src="mdsfl-afterthewhistle.png" class="headline-img" alt="Schedule release Headline" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                    <img id="headline-img" src="brandon-arrington.png" class="headline-img" alt="Brandon Arrington Headline" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
                     <div class="headline-body">
-                        <span class="headline-tag" id="headline-tag-text">MDSFL Preseason Schedule Release Stream</span>
-                        <div class="headline-text" id="headline-title-text">Schedule Release Party 8:oopm CST</div>
+                        <span class="headline-tag" id="headline-tag-text">MDSFL Recruiting Wire</span>
+                        <div class="headline-text" id="headline-title-text">UCLA wins the Brandon Arrington sweepstakes</div>
                     </div>
                 </div>
             </div>
@@ -1137,6 +1137,17 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
 
     const TROPHY_GAMES_DATA = {
         MDSFL: [
+            {
+                trophyName: "Hawkeye State Trophy",
+                trophyImg: "hawkeye-state.png",
+                leftLabel: "EASTERN IOWA",
+                leftHelmet: "eastern-iowa.png",
+                rightLabel: "IOWA",
+                rightHelmet: "IMG_6652.png",
+                status: "TBD",
+                score: "",
+                recap: "In-state battle between Eastern Iowa and Iowa."
+            },
             {
                 trophyName: "Floyd of Rosedale",
                 trophyImg: "floyd-of-rosedale.png",
@@ -1507,9 +1518,33 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
     }
 
     function findTrophyMatchup(league, awayTeamName, homeTeamName) {
-        const list = TROPHY_GAMES_DATA[league] || [];
+        const list = [
+            ...(TROPHY_GAMES_DATA[league] || []),
+            ...(TROPHY_GAMES_DATA.MDSFL || []),
+            ...(TROPHY_GAMES_DATA.MCAA || [])
+        ];
         const awayInfo = findTeamInfo(league, awayTeamName);
         const homeInfo = findTeamInfo(league, homeTeamName);
+
+        const a = (awayTeamName || '').trim().toLowerCase();
+        const h = (homeTeamName || '').trim().toLowerCase();
+        const isHawkeyeStatePair =
+            (a.includes('eastern iowa') && h === 'iowa') ||
+            (a === 'iowa' && h.includes('eastern iowa'));
+
+        if (isHawkeyeStatePair) {
+            return {
+                trophyName: "Hawkeye State Trophy",
+                trophyImg: "hawkeye-state.png",
+                leftLabel: "EASTERN IOWA",
+                leftHelmet: "eastern-iowa.png",
+                rightLabel: "IOWA",
+                rightHelmet: "IMG_6652.png",
+                status: "TBD",
+                score: "",
+                recap: "In-state battle between Eastern Iowa and Iowa."
+            };
+        }
 
         return list.find(item => {
             const helmetsMatch = awayInfo.helmet && homeInfo.helmet && (
@@ -1517,8 +1552,6 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                 (item.leftHelmet === homeInfo.helmet && item.rightHelmet === awayInfo.helmet)
             );
 
-            const a = (awayTeamName || '').trim().toLowerCase();
-            const h = (homeTeamName || '').trim().toLowerCase();
             const l = (item.leftLabel || '').trim().toLowerCase();
             const r = (item.rightLabel || '').trim().toLowerCase();
             const namesMatch = (l === a && r === h) || (l === h && r === a);
@@ -1532,7 +1565,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         if (!container) return;
 
         const featured = league === 'MDSFL'
-            ? { weekLabel: 'Week 0 Matchup', away: 'idaho highland', home: 'Maryland', status: 'TBD', score: '', recapUrl: '#recap' }
+            ? { weekLabel: 'Week 0 Matchup', away: 'USC', home: 'Penn State', status: 'FINAL', score: '', recapUrl: '#recap' }
             : { weekLabel: 'Week 0 Matchup', away: 'Menomonee', home: 'Saint Cloud', status: 'FINAL', score: '21 - 41', recapUrl: '#recap' };
 
         const awayTeam = findTeamInfo(league, featured.away);
@@ -1739,6 +1772,12 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             const homeHelmetFile = normalizeHelmetFile(g.homeHelmet || homeTeam.helmet);
             const awayImg = awayHelmetFile ? `<img src="${awayHelmetFile}" alt="${awayTeam.name}" class="matchup-helmet-img">` : '';
             const homeImg = renderHomeHelmetImg(homeHelmetFile, homeTeam.name, "matchup-helmet-img");
+            const matchedTrophy = g.trophyImg
+                ? { trophyImg: g.trophyImg, trophyName: g.trophyName || 'Trophy Game' }
+                : findTrophyMatchup(league, g.away, g.home);
+            const trophyCenterHtml = matchedTrophy
+                ? `<img src="${matchedTrophy.trophyImg}" alt="${matchedTrophy.trophyName}" title="${matchedTrophy.trophyName}" style="width: 54px; height: 42px; object-fit: contain; margin-bottom: 2px;" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">`
+                : '';
             const gotwLabel = g.gotw ? `<div class="gotw-label">GAME OF THE WEEK</div>` : '';
             const ctaText = g.ctaLabel || (g.status === 'FINAL' ? 'Recap' : 'Stream on Twitch');
             const ctaHref = g.ctaUrl || '#';
@@ -1758,6 +1797,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                             <span class="team-record">(${awayTeam.record || '0-0'})</span>
                         </div>
                         <div class="matchup-status">
+                            ${trophyCenterHtml}
                             <span class="status-badge">${g.status || 'TBD'}</span>
                             ${g.score ? `<span class="status-score">${g.score}</span>` : ''}
                         </div>
