@@ -1565,7 +1565,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         if (!container) return;
 
         const featured = league === 'MDSFL'
-            ? { weekLabel: 'Week 0 Matchup', away: 'USC', home: 'Penn State', status: 'FINAL', score: '', recapUrl: '#recap' }
+            ? { weekLabel: 'Week 0 Matchup', away: 'Idaho Highland', home: 'Maryland', status: 'TBD', score: '', recapUrl: '#recap' }
             : { weekLabel: 'Week 0 Matchup', away: 'Menomonee', home: 'Saint Cloud', status: 'FINAL', score: '21 - 41', recapUrl: '#recap' };
 
         const awayTeam = findTeamInfo(league, featured.away);
@@ -1651,17 +1651,17 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                 heroImg.alt = 'MDSFL Hero Feature';
                 setImageWithFallbacks(heroImg, 'IMG_6668.png', ['mdsfl-hero.png', 'brandon-arrington.png']);
             }
-            if (headlineImg) setImageWithFallbacks(headlineImg, 'brandon-arrington.png', ['IMG_6668.png']);
-            if (headlineTag) headlineTag.textContent = 'MDSFL Recruiting Wire';
-            if (headlineTitle) headlineTitle.textContent = 'UCLA wins the Brandon Arrington sweepstakes';
+            if (headlineImg) setImageWithFallbacks(headlineImg, 'mdsfl-afterthewhistle.png', ['IMG_6668.png']);
+            if (headlineTag) headlineTag.textContent = 'MDSFL Preseason Schedule Release Stream';
+            if (headlineTitle) headlineTitle.textContent = 'After the Whistle Preseason Show 8:00pm CST';
         } else {
             if (heroImg) {
                 heroImg.alt = 'MCAA Hero Feature';
                 setImageWithFallbacks(heroImg, 'mcaa-hero.png', ['IMG_6668.png']);
             }
-            if (headlineImg) setImageWithFallbacks(headlineImg, 'josh-hagg.png', ['mcaa-hero.png', 'IMG_6668.png']);
-            if (headlineTag) headlineTag.textContent = 'MCAA League Wire';
-            if (headlineTitle) headlineTitle.textContent = 'Josh Hagg decides he will be furthering his career at Nebraska';
+            if (headlineImg) setImageWithFallbacks(headlineImg, 'mdsfl-afterthewhistle.png', ['mcaa-hero.png', 'IMG_6668.png']);
+            if (headlineTag) headlineTag.textContent = 'MDSFL Preseason Schedule Release Stream';
+            if (headlineTitle) headlineTitle.textContent = 'After the Whistle Preseason Show 8:00pm CST';
         }
 
         renderHomeFeaturedMatchup(league);
