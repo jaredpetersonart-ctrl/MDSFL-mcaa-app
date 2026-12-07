@@ -1,6 +1,18 @@
 {
   "MDSFL": {
-    "0": [],
+    "0": [
+      {
+        "away": "High Plain A&M",
+        "home": "Illinois",
+        "day": "",
+        "status": "",
+        "score": "",
+        "gotw": false,
+        "recapNote": "",
+        "ctaLabel": "Recap",
+        "ctaUrl": "#recap"
+      }
+    ],
     "1": [],
     "2": [],
     "3": [],
