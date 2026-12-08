@@ -1062,6 +1062,15 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         "um-flathead.png"
     ]);
 
+    const HIDDEN_TEAM_TAB_NAMES = new Set([
+        "notre dame",
+        "iowa state",
+        "boise state",
+        "ndsu",
+        "unlv",
+        "missouri"
+    ]);
+
     function normalizeHelmetFile(file) {
         if (!file) return "";
         return String(file).trim().split("?")[0];
@@ -1108,6 +1117,13 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         imgEl.src = "IMG_6668.png";
     }
 
+    function isHiddenFromTeamTab(team) {
+        if (!team) return false;
+        return [team.name, team.short, team.mascot]
+            .filter(Boolean)
+            .some(label => HIDDEN_TEAM_TAB_NAMES.has(String(label).trim().toLowerCase()));
+    }
+
     const TEAMS_DATA = {
         MCAA: [
             { name: "Saint Cloud Norsemen", short: "Saint Cloud", mascot: "Norsemen", coach: "Pete Callahan", record: "0-0", scheme: "3-4 Odd / Multiple", helmet: "saint-cloud.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "North Star flagship program competing in the MCAA." },
@@ -1126,27 +1142,21 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             { name: "UM Flathead", short: "UM Flathead", mascot: "Yellowbellies", coach: "Eddie McDawns", record: "0-0", scheme: "MCAA", helmet: "um-flathead.png", icon: "fa-helmet-safety", color: "#94a3b8", notes: "MCAA member program." }
         ],
         MDSFL: [
-            { name: "Boise State Broncos", short: "Boise State", mascot: "Broncos", coach: "", record: "0-0", scheme: "MDSFL", helmet: "boise-state.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
             { name: "Illinois Fighting Illini", short: "Illinois", mascot: "Fighting Illini", coach: "Jared Peterson", record: "0-0", scheme: "MDSFL", helmet: "IMG_6650.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." },
             { name: "Indiana Hoosiers", short: "Indiana", mascot: "Hoosiers", coach: "Himtohy Himpson", record: "0-0", scheme: "MDSFL", helmet: "IMG_6651.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
-            { name: "Iowa State Cyclones", short: "Iowa State", mascot: "Cyclones", coach: "", record: "0-0", scheme: "MDSFL", helmet: "iowa-state.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
             { name: "Iowa Hawkeyes", short: "Iowa", mascot: "Hawkeyes", coach: "Bryson Steele", record: "0-0", scheme: "MDSFL", helmet: "IMG_6652.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
             { name: "Maryland Terrapins", short: "Maryland", mascot: "Terrapins", coach: "Big Jim Tater Jr", record: "0-0", scheme: "MDSFL", helmet: "IMG_6653.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
             { name: "Michigan Wolverines", short: "Michigan", mascot: "Wolverines", coach: "Xavier Cerebo", record: "0-0", scheme: "MDSFL", helmet: "IMG_6654.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
             { name: "Michigan State Spartans", short: "Michigan State", mascot: "Spartans", coach: "Alex Van Dam", record: "0-0", scheme: "MDSFL", helmet: "IMG_6655.png", icon: "fa-helmet-safety", color: "#22c55e", notes: "MDSFL member program." },
             { name: "Minnesota Golden Gophers", short: "Minnesota", mascot: "Golden Gophers", coach: "Jacob Jennings", record: "0-0", scheme: "MDSFL", helmet: "IMG_6656.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
-            { name: "Missouri Tigers", short: "Missouri", mascot: "Tigers", coach: "", record: "0-0", scheme: "MDSFL", helmet: "mizzou.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." }, 
             { name: "Nebraska Cornhuskers", short: "Nebraska", mascot: "Cornhuskers", coach: "Ndamaken Suh", record: "0-0", scheme: "MDSFL", helmet: "IMG_6657.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
-            { name: "North Dakota State Bison", short: "NDSU", mascot: "Bison", coach: "", record: "0-0", scheme: "MDSFL", helmet: "ndsu.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
             { name: "Northwestern Wildcats", short: "Northwestern", mascot: "Wildcats", coach: "Landen Tornow", record: "0-0", scheme: "MDSFL", helmet: "IMG_6658.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
-            { name: "Notre Dame Fighting Irish", short: "Notre Dame", mascot: "Fighting Irish", coach: "", record: "0-0", scheme: "MDSFL", helmet: "notre-dame.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
             { name: "Ohio State Buckeyes", short: "Ohio State", mascot: "Buckeyes", coach: "Allan Hall", record: "0-0", scheme: "MDSFL", helmet: "IMG_6659.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
             { name: "Oregon Ducks", short: "Oregon", mascot: "Ducks", coach: "Phillip K. Duck", record: "0-0", scheme: "MDSFL", helmet: "IMG_6660.png", icon: "fa-helmet-safety", color: "#4ade80", notes: "MDSFL member program." },
             { name: "Penn State Nittany Lions", short: "Penn State", mascot: "Nittany Lions", coach: "Sam Beck", record: "0-0", scheme: "MDSFL", helmet: "IMG_6662.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
             { name: "Purdue Boilermakers", short: "Purdue", mascot: "Boilermakers", coach: "Miller Light", record: "0-0", scheme: "MDSFL", helmet: "IMG_6661.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
             { name: "Rutgers Scarlet Knights", short: "Rutgers", mascot: "Scarlet Knights", coach: "Dihk Long", record: "8-5", scheme: "MDSFL", helmet: "IMG_6663.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
             { name: "UCLA Bruins", short: "UCLA", mascot: "Bruins", coach: "Don Keedyck", record: "0-0", scheme: "MDSFL", helmet: "IMG_6664.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
-            { name: "UNLV Running Rebels", short: "UNLV", mascot: "Rebels", coach: "", record: "0-0", scheme: "NCAA", helmet: "unlv.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "NCAA member program." }, 
             { name: "USC Trojans", short: "USC", mascot: "Trojans", coach: "John Wayne", record: "0-0", scheme: "MDSFL", helmet: "IMG_6665.png", icon: "fa-helmet-safety", color: "#f59e0b", notes: "MDSFL member program." },
             { name: "Washington Huskies", short: "Washington", mascot: "Huskies", coach: "Purp Hazesmoker", record: "0-0", scheme: "MDSFL", helmet: "IMG_6666.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
             { name: "Wisconsin Badgers", short: "Wisconsin", mascot: "Badgers", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "IMG_6667.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." }
@@ -1626,7 +1636,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         if (!container) return;
 
         const featured = league === 'MDSFL'
-            ? { weekLabel: 'Week 0 Matchup', away: 'Idaho Highland', home: 'Maryland', status: 'TBD', score: '', recapUrl: '#recap' }
+            ? { weekLabel: 'Week 0 Matchup', away: 'USC', home: 'Penn State', status: 'FINAL', score: '', recapUrl: '#recap' }
             : { weekLabel: 'Week 0 Matchup', away: 'Menomonee', home: 'Saint Cloud', status: 'FINAL', score: '21 - 41', recapUrl: '#recap' };
 
         const awayTeam = findTeamInfo(league, featured.away);
@@ -1699,7 +1709,6 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         document.getElementById('btn-mdsfl').classList.toggle('active', league === 'MDSFL');
         document.getElementById('btn-mcaa').classList.toggle('active', league === 'MCAA');
         document.getElementById('teams-dir-title').textContent = league + ' Programs';
-        document.getElementById('teams-dir-count').textContent = (TEAMS_DATA[league] || []).length + ' TEAMS';
         document.getElementById('archives-league-badge').textContent = league;
 
         const heroImg = document.getElementById('hero-img');
@@ -1975,20 +1984,23 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
     }
 
     function renderTeamsGrid(league) {
-      const HIDDEN_TEAM_TAB_NAMES = new Set([
-        "notre dame",
-        "iowa state",
-        "boise state",
-        "ndsu",
-        "unlv",
-        "missouri"
-    ]);
+        const container = document.getElementById('teams-grid');
+        if (!container) return;
+        const allTeams = TEAMS_DATA[league] || [];
+        const visibleEntries = allTeams
+            .map((team, idx) => ({ team, idx }))
+            .filter(({ team }) => !isHiddenFromTeamTab(team));
 
-    function isHiddenFromTeamTab(team) {
-        if (!team) return false;
-        return [team.name, team.short, team.mascot]
-            .filter(Boolean)
-            .some(label => HIDDEN_TEAM_TAB_NAMES.has(String(label).trim().toLowerCase()));
+        const countEl = document.getElementById('teams-dir-count');
+        if (countEl) countEl.textContent = visibleEntries.length + ' TEAMS';
+
+        container.innerHTML = visibleEntries.map(({ team: t, idx }) => `
+            <div class="generic-card" style="padding: 12px; text-align: center; cursor: pointer;" onclick="openTeamModal('${league}', ${idx})">
+                <img src="${t.helmet}" alt="${t.name}" style="width: 56px; height: 46px; object-fit: contain; margin: 0 auto 6px; display: block;">
+                <div style="font-weight: 700; font-size: 0.85rem;">${t.short}</div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">${t.record} &bull; ${t.coach}</div>
+            </div>
+        `).join('');
     }
 
     function renderTeamScheduleInModal(league, team) {
