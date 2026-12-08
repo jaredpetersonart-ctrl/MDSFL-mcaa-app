@@ -1025,13 +1025,25 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
     </nav>
 
     <div id="team-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 200; align-items: center; justify-content: center; padding: 16px;" onclick="closeTeamModal(event)">
-        <div class="generic-card" style="width: 100%; max-width: 420px; position: relative; border-color: var(--accent-blue);" onclick="event.stopPropagation()">
+        <div class="generic-card" style="width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; position: relative; border-color: var(--accent-blue);" onclick="event.stopPropagation()">
             <button onclick="closeTeamModal()" style="position: absolute; top: 12px; right: 12px; background: #1e293b; color: var(--text-primary); border: 1px solid var(--bg-card-border); border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-weight: 700;">X</button>
-            <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-gold); font-weight: 700;" id="modal-team-league">MCAA</div>
-            <h3 id="modal-team-name" style="font-size: 1.4rem; margin-top: 2px; margin-bottom: 4px;">Team Name</h3>
-            <p id="modal-team-coach" style="color: var(--text-primary); font-weight: 600; margin-bottom: 10px;">HC: TBD</p>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding-right: 36px;">
+                <img id="modal-team-helmet" src="" alt="" style="width: 56px; height: 46px; object-fit: contain; flex-shrink: 0;">
+                <div>
+                    <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-gold); font-weight: 700;" id="modal-team-league">MCAA</div>
+                    <h3 id="modal-team-name" style="font-size: 1.35rem; margin-top: 2px; margin-bottom: 0;">Team Name</h3>
+                </div>
+            </div>
+            <p id="modal-team-coach" style="color: var(--text-primary); font-weight: 600; margin-bottom: 6px;">HC: TBD</p>
             <p id="modal-team-meta" style="margin-bottom: 8px;">Record: 0-0 &bull; Scheme: Pro Style</p>
             <p id="modal-team-notes">Dynasty program profile and weekly scouting notes.</p>
+
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--bg-card-border);">
+                <div style="font-size: 0.72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 8px;">
+                    Full Season Schedule (WK 0–13)
+                </div>
+                <div id="modal-team-schedule" style="display: flex; flex-direction: column; gap: 6px;"></div>
+            </div>
         </div>
     </div>
 
@@ -1441,6 +1453,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
     let SCHEDULE_DATA = JSON.parse(JSON.stringify(FALLBACK_SCHEDULE_DATA));
     let currentLeague = 'MDSFL';
     let currentWeek = 0;
+    let activeModalTeam = null;
 
     function setImageWithFallbacks(imgEl, primarySrc, fallbacks = []) {
         if (!imgEl) return;
@@ -1470,6 +1483,9 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             if (data && (data.MDSFL || data.MCAA)) {
                 SCHEDULE_DATA = data;
                 renderScheduleGames(currentLeague, currentWeek);
+                if (activeModalTeam && document.getElementById('team-modal').style.display === 'flex') {
+                    renderTeamScheduleInModal(activeModalTeam.league, activeModalTeam.team);
+                }
             }
         } catch (err) {
             console.warn('Using fallback schedule data:', err);
@@ -1513,6 +1529,47 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             });
         });
         return map;
+    }
+
+    function matchesTeamLabel(label, team) {
+        const target = (label || '').trim().toLowerCase();
+        if (!target || !team) return false;
+        return [team.short, team.name, team.mascot]
+            .filter(Boolean)
+            .some(val => val.trim().toLowerCase() === target);
+    }
+
+    function getTeamFullSchedule(league, team) {
+        const rows = [];
+
+        for (let w = 0; w <= 13; w++) {
+            const wKey = String(w);
+            const mdsflWeek = (SCHEDULE_DATA.MDSFL && (SCHEDULE_DATA.MDSFL[wKey] || SCHEDULE_DATA.MDSFL[w])) || [];
+            const mcaaWeek = (SCHEDULE_DATA.MCAA && (SCHEDULE_DATA.MCAA[wKey] || SCHEDULE_DATA.MCAA[w])) || [];
+            const combinedWeek = [...mdsflWeek, ...mcaaWeek];
+
+            const game = combinedWeek.find(g => matchesTeamLabel(g.away, team) || matchesTeamLabel(g.home, team));
+
+            if (!game) {
+                rows.push({ week: w, text: 'BYE / Open', status: '' });
+                continue;
+            }
+
+            const isHome = matchesTeamLabel(game.home, team);
+            const oppName = isHome ? game.away : game.home;
+            const oppInfo = findTeamInfo(league, oppName);
+            const prefix = isHome ? 'vs' : '@';
+            const scorePart = game.score ? ` (${game.score})` : '';
+            const statusPart = game.status && game.status !== 'TBD' ? ` • ${game.status}` : '';
+
+            rows.push({
+                week: w,
+                text: `${prefix} ${oppInfo.short || oppName}${scorePart}${statusPart}`,
+                status: game.status || 'TBD'
+            });
+        }
+
+        return rows;
     }
 
     function findTrophyMatchup(league, awayTeamName, homeTeamName) {
@@ -1563,7 +1620,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         if (!container) return;
 
         const featured = league === 'MDSFL'
-            ? { weekLabel: 'Week 0 Matchup', away: 'Idaho Highland', home: 'Maryland', status: 'TBD', score: '', recapUrl: '#recap' }
+            ? { weekLabel: 'Week 0 Matchup', away: 'USC', home: 'Penn State', status: 'FINAL', score: '', recapUrl: '#recap' }
             : { weekLabel: 'Week 0 Matchup', away: 'Menomonee', home: 'Saint Cloud', status: 'FINAL', score: '21 - 41', recapUrl: '#recap' };
 
         const awayTeam = findTeamInfo(league, featured.away);
@@ -1649,17 +1706,17 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                 heroImg.alt = 'MDSFL Hero Feature';
                 setImageWithFallbacks(heroImg, 'IMG_6668.png', ['mdsfl-hero.png', 'brandon-arrington.png']);
             }
-            if (headlineImg) setImageWithFallbacks(headlineImg, 'mdsfl-afterthewhistle.png', ['IMG_6668.png']);
-            if (headlineTag) headlineTag.textContent = 'MDSFL Preseason Schedule Release Stream';
-            if (headlineTitle) headlineTitle.textContent = 'After the Whistle Preseason Show 8:00pm CST';
+            if (headlineImg) setImageWithFallbacks(headlineImg, 'brandon-arrington.png', ['IMG_6668.png']);
+            if (headlineTag) headlineTag.textContent = 'MDSFL Recruiting Wire';
+            if (headlineTitle) headlineTitle.textContent = 'UCLA wins the Brandon Arrington sweepstakes';
         } else {
             if (heroImg) {
                 heroImg.alt = 'MCAA Hero Feature';
                 setImageWithFallbacks(heroImg, 'mcaa-hero.png', ['IMG_6668.png']);
             }
-            if (headlineImg) setImageWithFallbacks(headlineImg, 'mdsfl-afterthewhistle.png', ['mcaa-hero.png', 'IMG_6668.png']);
-            if (headlineTag) headlineTag.textContent = 'MDSFL Preseason Schedule Release Stream';
-            if (headlineTitle) headlineTitle.textContent = 'After the Whistle Preseason Show 8:00pm CST';
+            if (headlineImg) setImageWithFallbacks(headlineImg, 'josh-hagg.png', ['mcaa-hero.png', 'IMG_6668.png']);
+            if (headlineTag) headlineTag.textContent = 'MCAA League Wire';
+            if (headlineTitle) headlineTitle.textContent = 'Josh Hagg decides he will be furthering his career at Nebraska';
         }
 
         renderHomeFeaturedMatchup(league);
@@ -1925,14 +1982,38 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         `).join('');
     }
 
+    function renderTeamScheduleInModal(league, team) {
+        const scheduleEl = document.getElementById('modal-team-schedule');
+        if (!scheduleEl || !team) return;
+
+        const rows = getTeamFullSchedule(league, team);
+        scheduleEl.innerHTML = rows.map(r => `
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 8px; background: #11151d; border: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem;">
+                <span style="font-weight: 700; color: var(--accent-gold);">WK ${r.week}</span>
+                <span style="color: ${r.text === 'BYE / Open' ? 'var(--text-muted)' : 'var(--text-primary)'}; font-weight: 600;">${r.text}</span>
+            </div>
+        `).join('');
+    }
+
     function openTeamModal(league, idx) {
         const team = (TEAMS_DATA[league] || [])[idx];
         if (!team) return;
+
+        activeModalTeam = { league, team };
+
+        const helmetEl = document.getElementById('modal-team-helmet');
+        if (helmetEl) {
+            helmetEl.src = team.helmet || 'IMG_6668.png';
+            helmetEl.alt = `${team.name} helmet`;
+        }
+
         document.getElementById('modal-team-league').textContent = league;
         document.getElementById('modal-team-name').textContent = team.name;
         document.getElementById('modal-team-coach').textContent = 'HC: ' + team.coach;
         document.getElementById('modal-team-meta').textContent = `Record: ${team.record} • Scheme: ${team.scheme}`;
         document.getElementById('modal-team-notes').textContent = team.notes;
+
+        renderTeamScheduleInModal(league, team);
         document.getElementById('team-modal').style.display = 'flex';
     }
 
