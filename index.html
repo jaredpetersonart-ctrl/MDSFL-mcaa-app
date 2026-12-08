@@ -722,6 +722,41 @@
             white-space: pre-line;
         }
 
+        .ranking-list {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ranking-item {
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #11151d;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .ranking-item-header {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .ranking-item-meta {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-top: 2px;
+        }
+
+        .ranking-item-body {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.48;
+            margin-top: 6px;
+        }
+
         .generic-card {
             background: var(--bg-card);
             border-radius: 16px;
@@ -828,7 +863,7 @@
         <div id="tab-home" class="view-pane active">
             <div class="hero-card">
                 <div class="hero-image-wrap">
-                    <img id="hero-img" src="IMG_6668.png" alt="MDSFL Hero Feature" data-fallbacks="mdsfl-hero.png,gotw-week_0.png" onerror="handleImageFallback(this)">
+                    <img id="hero-img" src="IMG_6668.png" alt="MDSFL Hero Feature" data-fallbacks="mdsfl-hero.png,brandon-arrington.png" onerror="handleImageFallback(this)">
                 </div>
             </div>
 
@@ -843,7 +878,7 @@
                 </div>
 
                 <div class="headline-card">
-                    <img id="headline-img" src="gotw-week_0.png" class="headline-img" alt="Week 0" data-fallbacks="jason-becca-deep-dive.png" onerror="handleImageFallback(this)">
+                    <img id="headline-img" src="brandon-arrington.png" class="headline-img" alt="Week 0" data-fallbacks="jason-becca-deep-dive.png" onerror="handleImageFallback(this)">
                     <div class="headline-body">
                         <span class="headline-tag" id="headline-tag-text">Spring Practices are wrapping up</span>
                         <div class="headline-text" id="headline-title-text">Heading Into Week 0</div>
@@ -856,6 +891,124 @@
             <div class="hero-card">
                 <div class="hero-image-wrap">
                     <img id="news-hero-img" src="news-hero.png" alt="MDSFL Network News Feature" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                </div>
+            </div>
+
+            <div class="headline-card">
+                <div class="headline-body">
+                    <span class="headline-tag">Power Rankings &bull; MDSFL Year 3 Preseason</span>
+                    <div class="headline-text">PFT&rsquo;s Year 3 Preseason MDSFL Power Rankings</div>
+                    <div class="presser-transcript">The off-season carousel has stopped spinning, the new coaching contracts are inked, and the Year 3 ledger starts fresh at 0-0. Until someone actually lines up and proves otherwise on the field, last year&rsquo;s regular-season numbers and coaching shakeups dictate the pecking order.</div>
+
+                    <div class="ranking-list">
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">1. Maryland Terps</div>
+                            <div class="ranking-item-meta">Last Year: 12&ndash;0, 9&ndash;0 Conf; +341 Diff, 28.4 MOV</div>
+                            <div class="ranking-item-body">Until someone actually beats Big Jim Tater Jr., the road to the MDSFL championship runs straight through College Park. Going undefeated while outscoring opponents by nearly four touchdowns a game earns you the top spot without debate.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">2. UCLA Bruins</div>
+                            <div class="ranking-item-meta">Last Year: 11&ndash;1, 8&ndash;1 Conf; +360 Diff, 30.0 MOV</div>
+                            <div class="ranking-item-body">They led the entire conference in point differential and margin of victory, and they ended Year 2 by winning a double-overtime thriller in the Battle for LA. Are they destined to repeat as National Champs?</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">3. USC Trojans</div>
+                            <div class="ranking-item-meta">Last Year: 10&ndash;2, 7&ndash;2 Conf; +211 Diff, 17.6 MOV</div>
+                            <div class="ranking-item-body">John Wayne&rsquo;s group was two overtime points away from playing for the conference crown last year. With 484 points scored in the regular season, they remain the biggest threat to crash the Maryland/UCLA party at the top.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">4. Iowa Hawkeyes</div>
+                            <div class="ranking-item-meta">Last Year: 10&ndash;2, 7&ndash;2 Conf; +141 Diff, 11.8 MOV</div>
+                            <div class="ranking-item-body">Bryson Steele keeps winning ten games a year by suffocating people and owning the fourth quarter. If you make a single mistake against Iowa, you&rsquo;re going to lose by a touchdown.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">5. Penn State Nittany Lions</div>
+                            <div class="ranking-item-meta">Last Year: 8&ndash;4, 6&ndash;3 Conf; +144 Diff, 12.0 MOV</div>
+                            <div class="ranking-item-body">Look past the 8 - 4 record Grady Cowthran&rsquo;s squad had the best point differential of the four-loss logjam and closed Year 2 by hanging 59 points on Michigan State. They are primed to jump back into the top tier.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">6. Nebraska Cornhuskers</div>
+                            <div class="ranking-item-meta">Last Year: 8&ndash;4, 6&ndash;3 Conf; +142 Diff, 11.8 MOV</div>
+                            <div class="ranking-item-body">Ndamaken Suh&rsquo;s defense held opponents to 276 points best among the middle-tier contenders and they were right there with Iowa in the Heroes Game. Clean up a couple of close losses, and Lincoln is back in the title hunt.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">7. Northwestern Wildcats</div>
+                            <div class="ranking-item-meta">Last Year: 8&ndash;4, 6&ndash;3 Conf; +26 Diff, 2.2 MOV</div>
+                            <div class="ranking-item-body">Landen Tornow squeezed eight wins out of a +26 point differential, which tells you they know how to survive tight games. The catch? Walking that tightrope two years in a row is tough business.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">8. Indiana Hoosiers</div>
+                            <div class="ranking-item-meta">Last Year: 7&ndash;5, 6&ndash;3 Conf; -8 Diff, -2.3 MOV</div>
+                            <div class="ranking-item-body">Himothy Himpson went 6-3 in conference play despite getting outscored on the season as a whole. Winning ugly is a skill, though eventually the underlying numbers catch up to you.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">9. Rutgers Scarlet Knights</div>
+                            <div class="ranking-item-meta">Last Year: 7&ndash;5, 5&ndash;4 Conf; +90 Diff, 7.5 MOV</div>
+                            <div class="ranking-item-body">Dihk Long&rsquo;s squad actually posted a much healthier point differential (+90) than both Northwestern and Indiana, even while finishing a game behind them in the standings. They&rsquo;re better than their ninth-place slot looks.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">10. Oregon Ducks</div>
+                            <div class="ranking-item-meta">Last Year: 7&ndash;5, 5&ndash;4 Conf; -9 Diff, -0.8 MOV</div>
+                            <div class="ranking-item-body">Phillip Duck closed Year 2 by pitching a 56&ndash;0 shutout against Washington, which buys plenty of off-season optimism. Now they just need that version of the team to show up before Thanksgiving.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">11. Michigan Wolverines</div>
+                            <div class="ranking-item-meta">Last Year: 7&ndash;5, 4&ndash;5 Conf; +83 Diff, 6.9 MOV</div>
+                            <div class="ranking-item-body">Xavier Cerebro salvaged the season by beating Ohio State in Week 13, but a 4-5 conference mark leaves plenty of work to do in Ann Arbor.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">12. Ohio State Buckeyes</div>
+                            <div class="ranking-item-meta">Last Year: 5&ndash;7, 3&ndash;6 Conf; +68 Diff, 5.7 MOV</div>
+                            <div class="ranking-item-body">A positive point differential and a sub-.500 record is the definition of an underachieving season, which is why Allen Hall is now running the show in Columbus. Expect a fast bounce-back.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">13. Michigan State Spartans</div>
+                            <div class="ranking-item-meta">Last Year: 5&ndash;7, 2&ndash;7 Conf; -76 Diff, -6.3 MOV</div>
+                            <div class="ranking-item-body">Alex Van Dam went 3-0 outside the conference and 2-7 inside it. Until they figure out how to beat Big Ten competition consistently, they&rsquo;re stuck in the bottom third.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">14. Minnesota Golden Gophers</div>
+                            <div class="ranking-item-meta">Last Year: 4&ndash;8, 3&ndash;6 Conf; -176 Diff, -14.7 MOV</div>
+                            <div class="ranking-item-body">Jacob Jenning&rsquo;s squad closed Year 2 on a genuine heater, knocking off Illinois and taking the Axe from Wisconsin. Carry that momentum into September and they won&rsquo;t stay down here long.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">15. Wisconsin Badgers</div>
+                            <div class="ranking-item-meta">Last Year: 3&ndash;9, 2&ndash;7 Conf; -162 Diff, -13.5 MOV</div>
+                            <div class="ranking-item-body">Coach T bolted for Purdue, leaving a vacated sideline and a defense that gave up 420 points a year ago. Whoever takes over in Madison has a full rebuild on their hands.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">16. Washington Huskies</div>
+                            <div class="ranking-item-meta">Last Year: 3&ndash;9, 1&ndash;8 Conf; -172 Diff, -14.3 MOV</div>
+                            <div class="ranking-item-body">Nick Bryson left for Eastern Iowa right after a 56-0 rivalry-week humiliation. Starting over with a new coach after giving up 417 points puts Seattle squarely in survival mode.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">17. Illinois Fighting Illini</div>
+                            <div class="ranking-item-meta">Last Year: 1&ndash;11, 1&ndash;8 Conf; -234 Diff, -19.5 MOV</div>
+                            <div class="ranking-item-body">Jared Peterson&rsquo;s group played much better down the stretch losing by a single point to Minnesota and by eight to Northwestern&mdash;than a 1-11 record suggests. Turning close moral victories into actual wins is the only item on the docket.</div>
+                        </div>
+
+                        <div class="ranking-item">
+                            <div class="ranking-item-header">18. Purdue Boilermakers</div>
+                            <div class="ranking-item-meta">Last Year: 1&ndash;11, 0&ndash;9 Conf; -239 Diff, -19.9 MOV</div>
+                            <div class="ranking-item-body">Winless in the conference and dead last in point differential last season, Purdue made a splash by hiring Miller Lite away from Wisconsin. There is nowhere to go but up in West Lafayette.</div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1129,13 +1282,13 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             { name: "Saint Cloud Norsemen", short: "Saint Cloud", mascot: "Norsemen", coach: "Pete Callahan", record: "0-0", scheme: "3-4 Odd / Multiple", helmet: "saint-cloud.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "North Star flagship program competing in the MCAA." },
             { name: "Menomonee Wolfpack", short: "Menomonee", mascot: "Wolfpack", coach: "Michael O\u2019Connell", record: "0-0", scheme: "Balanced Attack", helmet: "menomonee.png", icon: "fa-helmet-safety", color: "#4ade80", notes: "Physical divisional rival in Week 3 action." },
             { name: "Idaho Highland Craghorns", short: "Idaho Highland", mascot: "Craghorns", coach: "Garrett McCall", record: "0-0", scheme: "MCAA", helmet: "idaho-highland.png", icon: "fa-helmet-safety", color: "#f59e0b", notes: "MCAA member program." },
-            { name: "Cheyenne Mountain Raiders", short: "Cheyenne Mountain", mascot: "Raiders", coach: "Jon Gruden", record: "0-1", scheme: "MCAA", helmet: "cheyenne-mountain.png", icon: "fa-helmet-safety", color: "#f59e0b", notes: "MCAA member program." },
+            { name: "Cheyenne Mountain Raiders", short: "Cheyenne Mountain", mascot: "Raiders", coach: "Jon Gruden", record: "0-0", scheme: "MCAA", helmet: "cheyenne-mountain.png", icon: "fa-helmet-safety", color: "#f59e0b", notes: "MCAA member program." },
             { name: "Gardner State Prairie Bears", short: "Gardner State", mascot: "Prairie Bears", coach: "Tron Jones", record: "0-0", scheme: "MCAA", helmet: "gardner-state.png", icon: "fa-helmet-safety", color: "#22c55e", notes: "MCAA member program." },
             { name: "North Platte Express", short: "North Platte", mascot: "Express", coach: "Billy Baker", record: "0-0", scheme: "MCAA", helmet: "north-platte.png", icon: "fa-helmet-safety", color: "#f8fafc", notes: "MCAA member program." },
             { name: "Ozark State Hellbenders", short: "Ozark State", mascot: "Hellbenders", coach: "Marty Byrde", record: "0-0", scheme: "MCAA", helmet: "ozark-state.png", icon: "fa-helmet-safety", color: "#4ade80", notes: "MCAA member program." },
             { name: "Saskatchewan Harvest", short: "Saskatchewan", mascot: "Harvest", coach: "Ethan Stead", record: "0-0", scheme: "MCAA", helmet: "saskatchewan.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MCAA member program." },
             { name: "Park City Foxes", short: "Park City", mascot: "Foxes", coach: "Minky Binge", record: "0-0", scheme: "MCAA", helmet: "park-city.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MCAA member program." },
-            { name: "Manitoba Tech Mammoth", short: "Manitoba Tech", mascot: "Mammoth", coach: "Jeremy Wade", record: "0-1", scheme: "MCAA", helmet: "manitoba-tech.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MCAA member program." },
+            { name: "Manitoba Tech Mammoth", short: "Manitoba Tech", mascot: "Mammoth", coach: "Jeremy Wade", record: "0-0", scheme: "MCAA", helmet: "manitoba-tech.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MCAA member program." },
             { name: "Arrow Rock", short: "Arrow Rock", mascot: "Jaguars", coach: "Darius Whitaker", record: "0-0", scheme: "MCAA", helmet: "arrow-rock.png", icon: "fa-helmet-safety", color: "#94a3b8", notes: "MCAA member program." },
             { name: "Eastern Iowa", short: "Eastern Iowa", mascot: "Falcons", coach: "Nick Bryson", record: "0-0", scheme: "MCAA", helmet: "eastern-iowa.png", icon: "fa-helmet-safety", color: "#94a3b8", notes: "MCAA member program." },
             { name: "High Plains A&M Mustangs", short: "High Plains", mascot: "Mustangs", coach: "Duke Cormier", record: "0-0", scheme: "MCAA", helmet: "high-plain.png", icon: "fa-helmet-safety", color: "#94a3b8", notes: "MCAA member program." },
@@ -1152,10 +1305,10 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             { name: "Michigan State Spartans", short: "Michigan State", mascot: "Spartans", coach: "Alex Van Dam", record: "0-0", scheme: "MDSFL", helmet: "IMG_6655.png", icon: "fa-helmet-safety", color: "#22c55e", notes: "MDSFL member program." },
             { name: "Minnesota Golden Gophers", short: "Minnesota", mascot: "Golden Gophers", coach: "Jacob Jennings", record: "0-0", scheme: "MDSFL", helmet: "IMG_6656.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
             { name: "Missouri Tigers", short: "Missouri", mascot: "Tigers", coach: "", record: "0-0", scheme: "MDSFL", helmet: "mizzou.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." }, 
-            { name: "North Dakota State Bison", short: "NDSU", mascot: "Bison", coach: "", record: "0-0", scheme: "MDSFL", helmet: "ndsu.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." }, 
+            { name: "North Dakota State Bison", short: "North Dakota State", mascot: "Bison", coach: "", record: "0-0", scheme: "MDSFL", helmet: "ndsu.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." }, 
             { name: "Notre Dame Fighting Irish", short: "Notre Dame", mascot: "Irish", coach: "", record: "0-0", scheme: "MDSFL", helmet: "notre-dame.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." },
             { name: "Nebraska Cornhuskers", short: "Nebraska", mascot: "Cornhuskers", coach: "Ndamaken Suh", record: "0-0", scheme: "MDSFL", helmet: "IMG_6657.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
-            { name: "Northwestern Wildcats", short: "Northwestern", mascot: "Wildcats", coach: "Landen Tornow", record: "1-0", scheme: "MDSFL", helmet: "IMG_6658.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
+            { name: "Northwestern Wildcats", short: "Northwestern", mascot: "Wildcats", coach: "Landen Tornow", record: "0-0", scheme: "MDSFL", helmet: "IMG_6658.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
             { name: "Ohio State Buckeyes", short: "Ohio State", mascot: "Buckeyes", coach: "Allan Hall", record: "0-0", scheme: "MDSFL", helmet: "IMG_6659.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
             { name: "Oregon Ducks", short: "Oregon", mascot: "Ducks", coach: "Phillip K. Duck", record: "0-0", scheme: "MDSFL", helmet: "IMG_6660.png", icon: "fa-helmet-safety", color: "#4ade80", notes: "MDSFL member program." },
             { name: "Penn State Nittany Lions", short: "Penn State", mascot: "Nittany Lions", coach: "Sam Beck", record: "0-0", scheme: "MDSFL", helmet: "IMG_6662.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
@@ -1164,7 +1317,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             { name: "UCLA Bruins", short: "UCLA", mascot: "Bruins", coach: "Don Keedyck", record: "0-0", scheme: "MDSFL", helmet: "IMG_6664.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
             { name: "USC Trojans", short: "USC", mascot: "Trojans", coach: "John Wayne", record: "0-0", scheme: "MDSFL", helmet: "IMG_6665.png", icon: "fa-helmet-safety", color: "#f59e0b", notes: "MDSFL member program." },
             { name: "UNLV Running Rebels", short: "UNLV", mascot: "Rebels", coach: "", record: "0-0", scheme: "MDSFL", helmet: "unlv.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." }, 
-            { name: "Washington Huskies", short: "Washington", mascot: "Huskies", coach: "Purp Hazesmoker", record: "1-0", scheme: "MDSFL", helmet: "IMG_6666.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
+            { name: "Washington Huskies", short: "Washington", mascot: "Huskies", coach: "Purp Hazesmoker", record: "0-0", scheme: "MDSFL", helmet: "IMG_6666.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
             { name: "Wisconsin Badgers", short: "Wisconsin", mascot: "Badgers", coach: "TBD", record: "0-0", scheme: "MDSFL", helmet: "IMG_6667.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." }
         ]
     };
@@ -1650,8 +1803,25 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         const trophyGame = findTrophyMatchup(league, featured.away, featured.home);
 
         if (trophyGame) {
-            const trophyIdx = (TROPHY_GAMES_DATA[league] || []).indexOf(trophyGame);
+            const leagueList = TROPHY_GAMES_DATA[league] || [];
+            let trophyIdx = leagueList.indexOf(trophyGame);
+            let trophyLeague = league;
+            if (trophyIdx === -1) {
+                const otherLeague = league === 'MDSFL' ? 'MCAA' : 'MDSFL';
+                const otherIdx = (TROPHY_GAMES_DATA[otherLeague] || []).indexOf(trophyGame);
+                if (otherIdx !== -1) {
+                    trophyIdx = otherIdx;
+                    trophyLeague = otherLeague;
+                }
+            }
+
             const displayScore = featured.score || trophyGame.score;
+            const awayHelmetHtml = awayTeam.helmet
+                ? `<img src="${awayTeam.helmet}" alt="${awayTeam.name} helmet" class="trophy-helmet-img">`
+                : '';
+            const homeHelmetHtml = homeTeam.helmet
+                ? renderHomeHelmetImg(homeTeam.helmet, `${homeTeam.name} helmet`, "trophy-helmet-img")
+                : '';
 
             container.innerHTML = `
                 <div class="matchup-header">
@@ -1660,7 +1830,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                 </div>
                 <div class="trophy-stage">
                     <div class="trophy-team-col">
-                        <img src="${awayTeam.helmet}" alt="${awayTeam.name} helmet" class="trophy-helmet-img">
+                        ${awayHelmetHtml}
                         <span class="trophy-team-name">${awayTeam.short}</span>
                     </div>
 
@@ -1671,15 +1841,22 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                     </div>
 
                     <div class="trophy-team-col">
-                        ${renderHomeHelmetImg(homeTeam.helmet, `${homeTeam.name} helmet`, "trophy-helmet-img")}
+                        ${homeHelmetHtml}
                         <span class="trophy-team-name">${homeTeam.short}</span>
                     </div>
                 </div>
-                <button type="button" class="trophy-banner-btn" onclick="openTrophyDetails('${league}', ${trophyIdx})">
+                <button type="button" class="trophy-banner-btn" onclick="openTrophyDetails('${trophyLeague}', ${trophyIdx})">
                     ${trophyGame.trophyName}
                 </button>
             `;
         } else {
+            const awayHelmetHtml = awayTeam.helmet
+                ? `<img src="${awayTeam.helmet}" alt="${awayTeam.name} helmet" class="matchup-helmet-img">`
+                : '';
+            const homeHelmetHtml = homeTeam.helmet
+                ? renderHomeHelmetImg(homeTeam.helmet, `${homeTeam.name} helmet`, "matchup-helmet-img")
+                : '';
+
             container.innerHTML = `
                 <div class="matchup-header">
                     <span id="current-week-label">${featured.weekLabel}</span>
@@ -1688,7 +1865,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                 <div class="matchup-teams">
                     <div class="team-block">
                         <div id="away-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
-                            <img src="${awayTeam.helmet}" alt="${awayTeam.name} helmet" class="matchup-helmet-img">
+                            ${awayHelmetHtml}
                         </div>
                         <span class="team-name" id="away-team-name">${awayTeam.short}</span>
                     </div>
@@ -1700,7 +1877,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
 
                     <div class="team-block">
                         <div id="home-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
-                            ${renderHomeHelmetImg(homeTeam.helmet, `${homeTeam.name} helmet`, "matchup-helmet-img")}
+                            ${homeHelmetHtml}
                         </div>
                         <span class="team-name" id="home-team-name">${homeTeam.short}</span>
                     </div>
@@ -1725,19 +1902,19 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         if (league === 'MDSFL') {
             if (heroImg) {
                 heroImg.alt = 'MDSFL Hero Feature';
-                setImageWithFallbacks(heroImg, 'IMG_6668.png', ['mdsfl-hero.png', 'gotw-week_0.png']);
+                setImageWithFallbacks(heroImg, 'IMG_6668.png', ['mdsfl-hero.png', 'brandon-arrington.png']);
             }
-            if (headlineImg) setImageWithFallbacks(headlineImg, 'gotw-week_0.png', ['IMG_6668.png']);
-            if (headlineTag) headlineTag.textContent = 'MDSFL Week 0';
-            if (headlineTitle) headlineTitle.textContent = 'Week 0';
+            if (headlineImg) setImageWithFallbacks(headlineImg, 'brandon-arrington.png', ['IMG_6668.png']);
+            if (headlineTag) headlineTag.textContent = 'MDSFL Recruiting Wire';
+            if (headlineTitle) headlineTitle.textContent = 'UCLA wins the Brandon Arrington sweepstakes';
         } else {
             if (heroImg) {
                 heroImg.alt = 'MCAA Hero Feature';
                 setImageWithFallbacks(heroImg, 'mcaa-hero.png', ['IMG_6668.png']);
             }
-            if (headlineImg) setImageWithFallbacks(headlineImg, 'idaho-maryland.png', ['mcaa-hero.png', 'IMG_6668.png']);
+            if (headlineImg) setImageWithFallbacks(headlineImg, 'josh-hagg.png', ['mcaa-hero.png', 'IMG_6668.png']);
             if (headlineTag) headlineTag.textContent = 'MCAA League Wire';
-            if (headlineTitle) headlineTitle.textContent = 'Revenge Tour Starts Week 0';
+            if (headlineTitle) headlineTitle.textContent = 'Josh Hagg decides he will be furthering his career at Nebraska';
         }
 
         renderHomeFeaturedMatchup(league);
