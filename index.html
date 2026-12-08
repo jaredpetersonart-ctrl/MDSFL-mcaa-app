@@ -1975,11 +1975,34 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
     }
 
     function renderTeamsGrid(league) {
+      const HIDDEN_TEAM_TAB_NAMES = new Set([
+        "notre dame",
+        "iowa state",
+        "boise state",
+        "ndsu",
+        "unlv",
+        "missouri"
+    ]);
+
+    function isHiddenFromTeamTab(team) {
+        if (!team) return false;
+        return [team.name, team.short, team.mascot]
+            .filter(Boolean)
+            .some(label => HIDDEN_TEAM_TAB_NAMES.has(String(label).trim().toLowerCase()));
+    }
+
+    function renderTeamsGrid(league) {
         const container = document.getElementById('teams-grid');
         if (!container) return;
-        const teams = TEAMS_DATA[league] || [];
-        document.getElementById('teams-dir-count').textContent = teams.length + ' TEAMS';
-        container.innerHTML = teams.map((t, idx) => `
+        const allTeams = TEAMS_DATA[league] || [];
+        const visibleEntries = allTeams
+            .map((team, idx) => ({ team, idx }))
+            .filter(({ team }) => !isHiddenFromTeamTab(team));
+
+        const countEl = document.getElementById('teams-dir-count');
+        if (countEl) countEl.textContent = visibleEntries.length + ' TEAMS';
+
+        container.innerHTML = visibleEntries.map(({ team: t, idx }) => `
             <div class="generic-card" style="padding: 12px; text-align: center; cursor: pointer;" onclick="openTeamModal('${league}', ${idx})">
                 <img src="${t.helmet}" alt="${t.name}" style="width: 56px; height: 46px; object-fit: contain; margin: 0 auto 6px; display: block;">
                 <div style="font-weight: 700; font-size: 0.85rem;">${t.short}</div>
