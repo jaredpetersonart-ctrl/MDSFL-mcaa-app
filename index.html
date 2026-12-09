@@ -873,32 +873,7 @@
 
             <div id="power-rankings-container"></div>
 
-            <div class="headline-card">
-                <img src="coach-long.png" class="headline-img" alt="Coach Dihk Long Press Conference" data-fallbacks="news-hero.png" onerror="handleImageFallback(this)">
-                <div class="headline-body">
-                    <span class="headline-tag">Press Conference &bull; Rutgers Football Media Room</span>
-                    <div class="headline-text">Coach Dihk Long - Offseason Press Conference</div>
-                    <div id="presser-long-body" class="presser-transcript">&ldquo;Good afternoon, everybody. Appreciate you all being here today. Before we open it up to questions, I just want to say how proud I am of the foundation our staff and our players laid over these past twelve months.
-When we took over this program a year ago, we talked a lot about culture, toughness, and building things the right way&hellip; brick by brick, day by day. Going 8-5 in Year One isn't the ultimate standard here, and nobody in our building is satisfied with just making a bowl game, but it showed our guys that the blueprint works. When you go into a hostile environment like Columbus and walk out with a win against Ohio State, or when you go toe-to-toe for four quarters with the eventual National Champions in UCLA and take them right down to the wire, that builds real belief in the locker room. Those are the moments you point to in the weight room at 6:00 AM in February.
-
-Now, last year is in the rearview mirror. Nobody cares what you did in 2026 once spring ball starts. The margin for error in the Big Ten is razor-thin, and if we want to take that next step from being competitive to competing for championships, our daily habits have to elevate.
-Part of taking that next step is upgrading our roster, and we were very intentional in the transfer portal. Bringing in a guy like QB Reese at linebacker is huge for us. He&rsquo;s a high-motor, physical football player with great instincts, and he fits our DNA to a tee. He&rsquo;s already earned the respect of the guys in that defensive room just by how he approaches his business.
-
-As we head into spring practice, our focus is simple: control what we can control, stack good days on top of good days, and get 1% better every time we step on the grass. Expectations on the outside are going to rise, that&rsquo;s part of the deal when you start winning football games, but our internal expectations will always be higher than anything written on the outside.&rdquo;</div>
-                </div>
-            </div>
-
-            <div class="headline-card">
-                <img src="coach-jennings.png" class="headline-img" alt="Minnesota Head Football Coach Jacob Jennings Press Conference" data-fallbacks="news-hero.png" onerror="handleImageFallback(this)">
-                <div class="headline-body">
-                    <span class="headline-tag">Press Conference &bull; Minnesota&rsquo;s Football Complex</span>
-                    <div class="headline-text">Minnesota Head Football Coach Jacob Jennings</div>
-                    <div class="presser-transcript">&ldquo;I want teams to realize one thing. I&rsquo;m a southern boy who watch HBCUs go to war every Saturday. That taught me one thing, who see what a real team is made of when things get dirty. This year, we gonna see what these teams are made of.
-
-When you play Minnesota, it&rsquo;s gonna be ugly. It&rsquo;s finna be grimy, and it&rsquo;s finna be dirty. You gonna earn every yard, every point, and you gonna get that football rammed down your throat. We&rsquo;re gonna see who sinks or swims. This is one team.
-One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&rsquo;re ready to rip it out slow and painful.&rdquo;</div>
-                </div>
-            </div>
+            <div id="press-conferences-container" style="display: flex; flex-direction: column; gap: 16px;"></div>
 
             <div class="generic-card">
                 <h3>Wire &amp; Press Conferences</h3>
@@ -1125,6 +1100,34 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         }
     };
 
+    const FALLBACK_PRESS_DATA = [
+        {
+            img: "coach-lite.png",
+            alt: "Purdue Head Coach Miller Lite Press Conference",
+            fallback: "news-hero.png",
+            tag: "Press Conference • Purdue Football Media Room",
+            title: "Purdue Head Coach Miller Lite Press Conference",
+            body: "Coach Miller comes in very slow smiling to a round of applause by the reporters.\n\nCoach Lite: “Thank you all, but this is just the start. I know we only won a game last year, but let’s be clear—we are ranked 18th in the rankings, we have a rough roster, and I am a failed head coach. So it might be our only win,” Lite chuckled sarcastically.\n\n“North Platte has a very, VERY good football team. I know this one hurt, and I know we will be talking throughout this season about how we can make our teams better and using each other for feedback.\n\nWe were 4-10 on third downs, which isn’t good enough on offense, and defensively we held them to 24 points in regulation—which, from where we were in the first half, seems disappointing, but again, that’s a very good team. Two turnovers are unacceptable, especially how they happened today.\n\nWe will work on things throughout the week to get ready for our next opponent, Iowa. Special shoutout to our QBs—I know there has been a lot of talk about them in the offseason, and I was happy they did well tonight. I will see you all next week. BOILER UP!”"
+        },
+        {
+            img: "coach-long.png",
+            alt: "Coach Dihk Long Press Conference",
+            fallback: "news-hero.png",
+            tag: "Press Conference • Rutgers Football Media Room",
+            title: "Coach Dihk Long - Offseason Press Conference",
+            textFile: "./coach-long-presser.txt",
+            body: "“Good afternoon, everybody. Appreciate you all being here today. Before we open it up to questions, I just want to say how proud I am of the foundation our staff and our players laid over these past twelve months.”"
+        },
+        {
+            img: "coach-jennings.png",
+            alt: "Minnesota Head Football Coach Jacob Jennings Press Conference",
+            fallback: "news-hero.png",
+            tag: "Press Conference • Minnesota’s Football Complex",
+            title: "Minnesota Head Football Coach Jacob Jennings",
+            body: "“I want teams to realize one thing. I’m a southern boy who watch HBCUs go to war every Saturday. That taught me one thing, who see what a real team is made of when things get dirty. This year, we gonna see what these teams are made of.\n\nWhen you play Minnesota, it’s gonna be ugly. It’s finna be grimy, and it’s finna be dirty. You gonna earn every yard, every point, and you gonna get that football rammed down your throat. We’re gonna see who sinks or swims. This is one team.\nOne heartbeat. Be ready to see what your team’s heart looks like, cuz we’re ready to rip it out slow and painful.”"
+        }
+    ];
+
     const FALLBACK_TEAMS_DATA = {
         MCAA: [
             { name: "Saint Cloud Norsemen", short: "Saint Cloud", mascot: "Norsemen", coach: "Pete Callahan", record: "0-0", scheme: "3-4 Odd / Multiple", helmet: "saint-cloud.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "North Star flagship program competing in the MCAA." },
@@ -1162,7 +1165,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             { name: "Penn State Nittany Lions", short: "Penn State", mascot: "Nittany Lions", coach: "Sam Beck", record: "0-1", scheme: "MDSFL", helmet: "IMG_6662.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
             { name: "Purdue Boilermakers", short: "Purdue", mascot: "Boilermakers", coach: "Miller Light", record: "1-0", scheme: "MDSFL", helmet: "IMG_6661.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
             { name: "Rutgers Scarlet Knights", short: "Rutgers", mascot: "Scarlet Knights", coach: "Dihk Long", record: "1-0", scheme: "MDSFL", helmet: "IMG_6663.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
-            { name: "UCLA Bruins", short: "UCLA", "mascot": "Bruins", coach: "Don Keedyck", record: "1-0", scheme: "MDSFL", helmet: "IMG_6664.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
+            { name: "UCLA Bruins", short: "UCLA", mascot: "Bruins", coach: "Don Keedyck", record: "1-0", scheme: "MDSFL", helmet: "IMG_6664.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
             { name: "USC Trojans", short: "USC", mascot: "Trojans", coach: "John Wayne", record: "0-0", scheme: "MDSFL", helmet: "IMG_6665.png", icon: "fa-helmet-safety", color: "#f59e0b", notes: "MDSFL member program." },
             { name: "UNLV Running Rebels", short: "UNLV", mascot: "Rebels", coach: "", record: "0-0", scheme: "MDSFL", helmet: "unlv.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." },
             { name: "Washington Huskies", short: "Washington", mascot: "Huskies", coach: "Purp Hazesmoker", record: "1-0", scheme: "MDSFL", helmet: "IMG_6666.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
@@ -1229,6 +1232,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
 
     let HOME_DATA = JSON.parse(JSON.stringify(FALLBACK_HOME_DATA));
     let RANKINGS_DATA = JSON.parse(JSON.stringify(FALLBACK_RANKINGS_DATA));
+    let PRESS_DATA = JSON.parse(JSON.stringify(FALLBACK_PRESS_DATA));
     let TEAMS_DATA = JSON.parse(JSON.stringify(FALLBACK_TEAMS_DATA));
     let TROPHY_GAMES_DATA = JSON.parse(JSON.stringify(FALLBACK_TROPHY_GAMES_DATA));
     let BETTING_LINES_DATA = JSON.parse(JSON.stringify(FALLBACK_BETTING_LINES_DATA));
@@ -1359,6 +1363,41 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         }).join('');
     }
 
+    function renderPressConferences() {
+        const container = document.getElementById('press-conferences-container');
+        if (!container) return;
+
+        const list = Array.isArray(PRESS_DATA) && PRESS_DATA.length ? PRESS_DATA : FALLBACK_PRESS_DATA;
+        container.innerHTML = list.map((item, idx) => {
+            const fallbacks = Array.isArray(item.fallbacks)
+                ? item.fallbacks.join(',')
+                : (item.fallback || 'news-hero.png');
+            const bodyId = `presser-body-${idx}`;
+            return `
+                <div class="headline-card">
+                    <img src="${item.img || 'news-hero.png'}" class="headline-img" alt="${item.alt || item.title || 'Press Conference'}" data-fallbacks="${fallbacks}" onerror="handleImageFallback(this)">
+                    <div class="headline-body">
+                        <span class="headline-tag">${item.tag || 'Press Conference'}</span>
+                        <div class="headline-text">${item.title || 'Coach Press Conference'}</div>
+                        <div id="${bodyId}" class="presser-transcript">${item.body || ''}</div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        list.forEach((item, idx) => {
+            if (!item || !item.textFile) return;
+            const target = document.getElementById(`presser-body-${idx}`);
+            if (!target) return;
+            fetch(`${item.textFile}?v=${Date.now()}`)
+                .then(res => (res.ok ? res.text() : Promise.reject(new Error('HTTP ' + res.status))))
+                .then(txt => {
+                    if (txt && txt.trim()) target.textContent = txt.trim();
+                })
+                .catch(() => {});
+        });
+    }
+
     async function loadPortalJson() {
         try {
             const response = await fetch('./portal-data.json?v=' + Date.now());
@@ -1370,6 +1409,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
 
             if (data.home) HOME_DATA = data.home;
             if (data.powerRankings) RANKINGS_DATA = data.powerRankings;
+            if (Array.isArray(data.pressConferences)) PRESS_DATA = data.pressConferences;
             if (data.teams) TEAMS_DATA = data.teams;
             if (data.trophies) TROPHY_GAMES_DATA = data.trophies;
             if (data.betting) BETTING_LINES_DATA = data.betting;
@@ -1377,6 +1417,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             applyHomeHeadlines(currentLeague);
             renderHomeFeaturedMatchup(currentLeague);
             renderPowerRankings();
+            renderPressConferences();
             renderTeamsGrid(currentLeague);
             renderScheduleGames(currentLeague, currentWeek);
             renderTrophyArchives(currentLeague);
@@ -1408,23 +1449,6 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
             }
         } catch (err) {
             console.warn('Using fallback schedule data:', err);
-        }
-    }
-
-    async function loadPressConferenceText() {
-        const target = document.getElementById('presser-long-body');
-        if (!target) return;
-        try {
-            const response = await fetch('./coach-long-presser.txt?v=' + Date.now());
-            if (!response.ok) {
-                throw new Error('HTTP ' + response.status);
-            }
-            const rawText = await response.text();
-            if (rawText && rawText.trim()) {
-                target.textContent = rawText.trim();
-            }
-        } catch (err) {
-            console.warn('Using embedded press conference text:', err);
         }
     }
 
@@ -1640,6 +1664,8 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
 
         applyHomeHeadlines(league);
         renderHomeFeaturedMatchup(league);
+        renderPowerRankings();
+        renderPressConferences();
         renderTeamsGrid(league);
         renderScheduleGames(league, currentWeek);
         renderTrophyArchives(league);
@@ -1950,10 +1976,11 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         }
     }
 
-    // Initialize with fallbacks immediately, then hydrate from JSON/text files
+    // Initialize with fallbacks immediately, then hydrate from JSON files
     applyHomeHeadlines(currentLeague);
     renderHomeFeaturedMatchup(currentLeague);
     renderPowerRankings();
+    renderPressConferences();
     renderWeekPills();
     renderTeamsGrid(currentLeague);
     renderScheduleGames(currentLeague, currentWeek);
@@ -1962,7 +1989,6 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
 
     loadPortalJson();
     loadScheduleJson();
-    loadPressConferenceText();
 </script>
 
 </body>
