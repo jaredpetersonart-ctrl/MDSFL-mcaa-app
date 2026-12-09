@@ -878,7 +878,7 @@
                 </div>
 
                 <div class="headline-card">
-                    <img id="headline-img" src="idaho-maryland.png" class="headline-img" alt="Week 0" data-fallbacks="jason-becca-deep-dive.png" onerror="handleImageFallback(this)">
+                    <img id="headline-img" src="idaho-maryland.png" class="headline-img" alt="Idaho Highland vs. Maryland Week 0 matchup" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
                     <div class="headline-body">
                         <span class="headline-tag" id="headline-tag-text">MDSFL/MCAA GAME OF THE WEEK</span>
                         <div class="headline-text" id="headline-title-text">Revenge Tour Starts in Week 0</div>
@@ -1889,8 +1889,8 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
         if (!container) return;
 
         const featured = league === 'MDSFL'
-            ? { weekLabel: 'Week 0 Matchup', away: 'Idaho Highland', home: 'Maryland', status: 'TBD', score: '', recapUrl: '#recap' }
-            : { weekLabel: 'Week 0 Matchup', away: 'Menomonee', home: 'Saint Cloud', status: 'FINAL', score: '21 - 41', recapUrl: '#recap' };
+            ? { weekLabel: 'Week 0 Matchup', away: 'Idaho Highland', home: 'Maryland', status: 'TBD', score: '', recapUrl: '#schedule' }
+            : { weekLabel: 'Week 0 Matchup', away: 'Menomonee', home: 'Saint Cloud', status: 'FINAL', score: '21 - 41', recapUrl: '#more' };
 
         const awayTeam = findTeamInfo(league, featured.away);
         const homeTeam = findTeamInfo(league, featured.home);
@@ -1976,7 +1976,7 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                         <span class="team-name" id="home-team-name">${homeTeam.short}</span>
                     </div>
                 </div>
-                <a href="${featured.recapUrl}" class="recap-btn" onclick="alert('Displaying ${featured.weekLabel} Game Recap Details')">Recap</a>
+                <a href="#schedule" class="recap-btn" onclick="switchBottomNav(event, 'tab-schedule', 'bnav-schedule')">View Schedule</a>
             `;
         }
     }
@@ -1998,7 +1998,10 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                 heroImg.alt = 'MDSFL Hero Feature';
                 setImageWithFallbacks(heroImg, 'IMG_6668.png', ['mdsfl-hero.png', 'idaho-maryland.png']);
             }
-            if (headlineImg) setImageWithFallbacks(headlineImg, 'idaho-maryland.png', ['IMG_6668.png']);
+            if (headlineImg) {
+                headlineImg.alt = 'Idaho Highland vs. Maryland Week 0 matchup';
+                setImageWithFallbacks(headlineImg, 'idaho-maryland.png', ['IMG_6668.png']);
+            }
             if (headlineTag) headlineTag.textContent = 'MDSFL/MCAA GAME OF THE WEEK';
             if (headlineTitle) headlineTitle.textContent = 'Revenge Tour Starts in Week 0';
         } else {
@@ -2006,9 +2009,12 @@ One heartbeat. Be ready to see what your team&rsquo;s heart looks like, cuz we&r
                 heroImg.alt = 'MCAA Hero Feature';
                 setImageWithFallbacks(heroImg, 'mcaa-hero.png', ['IMG_6668.png']);
             }
-            if (headlineImg) setImageWithFallbacks(headlineImg, 'idaho-maryland.png', ['mcaa-hero.png', 'IMG_6668.png']);
+            if (headlineImg) {
+                headlineImg.alt = 'Josh Hagg Nebraska commitment headline';
+                setImageWithFallbacks(headlineImg, 'josh-hagg.png', ['mcaa-hero.png', 'IMG_6668.png']);
+            }
             if (headlineTag) headlineTag.textContent = 'MCAA League Wire';
-            if (headlineTitle) headlineTitle.textContent = 'The Crags are looking for sweet revenge';
+            if (headlineTitle) headlineTitle.textContent = 'Josh Hagg decides he will be furthering his career at Nebraska';
         }
 
         renderHomeFeaturedMatchup(league);
