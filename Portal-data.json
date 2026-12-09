@@ -38,6 +38,35 @@
       }
     }
   },
+    "pressConferences": [
+    {
+      "img": "coach-lite.png",
+      "alt": "Purdue Head Coach Miller Lite Press Conference",
+      "fallback": "news-hero.png",
+      "tag": "Press Conference • Purdue Football Media Room",
+      "title": "Purdue Head Coach Miller Lite Press Conference",
+      "body": "Coach Miller comes in very slow smiling to a round of applause by the reporters.\n\nCoach Lite: “Thank you all, but this is just the start. I know we only won a game last year, but let’s be clear—we are ranked 18th in the rankings, we have a rough roster, and I am a failed head coach. So it might be our only win,” Lite chuckled sarcastically.\n\n“North Platte has a very, VERY good football team. I know this one hurt, and I know we will be talking throughout this season about how we can make our teams better and using each other for feedback.\n\nWe were 4-10 on third downs, which isn’t good enough on offense, and defensively we held them to 24 points in regulation—which, from where we were in the first half, seems disappointing, but again, that’s a very good team. Two turnovers are unacceptable, especially how they happened today.\n\nWe will work on things throughout the week to get ready for our next opponent, Iowa. Special shoutout to our QBs—I know there has been a lot of talk about them in the offseason, and I was happy they did well tonight. I will see you all next week. BOILER UP!”"
+    },
+    {
+      "img": "coach-long.png",
+      "alt": "Coach Dihk Long Press Conference",
+      "fallback": "news-hero.png",
+      "tag": "Press Conference • Rutgers Football Media Room",
+      "title": "Coach Dihk Long - Offseason Press Conference",
+      "textFile": "./coach-long-presser.txt",
+      "body": "“Good afternoon, everybody. Appreciate you all being here today. Before we open it up to questions, I just want to say how proud I am of the foundation our staff and our players laid over these past twelve months.\nWhen we took over this program a year ago, we talked a lot about culture, toughness, and building things the right way… brick by brick, day by day. Going 8-5 in Year One isn't the ultimate standard here, and nobody in our building is satisfied with just making a bowl game, but it showed our guys that the blueprint works. When you go into a hostile environment like Columbus and walk out with a win against Ohio State, or when you go toe-to-toe for four quarters with the eventual National Champions in UCLA and take them right down to the wire, that builds real belief in the locker room. Those are the moments you point to in the weight room at 6:00 AM in February.\n\nNow, last year is in the rearview mirror. Nobody cares what you did in 2026 once spring ball starts. The margin for error in the Big Ten is razor-thin, and if we want to take that next step from being competitive to competing for championships, our daily habits have to elevate.\nPart of taking that next step is upgrading our roster, and we were very intentional in the transfer portal. Bringing in a guy like QB Reese at linebacker is huge for us. He’s a high-motor, physical football player with great instincts, and he fits our DNA to a tee. He’s already earned the respect of the guys in that defensive room just by how he approaches his business.\n\nAs we head into spring practice, our focus is simple: control what we can control, stack good days on top of good days, and get 1% better every time we step on the grass. Expectations on the outside are going to rise, that’s part of the deal when you start winning football games, but our internal expectations will always be higher than anything written on the outside.”"
+    },
+    {
+      "img": "coach-jennings.png",
+      "alt": "Minnesota Head Football Coach Jacob Jennings Press Conference",
+      "fallback": "news-hero.png",
+      "tag": "Press Conference • Minnesota’s Football Complex",
+      "title": "Minnesota Head Football Coach Jacob Jennings",
+      "body": "“I want teams to realize one thing. I’m a southern boy who watch HBCUs go to war every Saturday. That taught me one thing, who see what a real team is made of when things get dirty. This year, we gonna see what these teams are made of.\n\nWhen you play Minnesota, it’s gonna be ugly. It’s finna be grimy, and it’s finna be dirty. You gonna earn every yard, every point, and you gonna get that football rammed down your throat. We’re gonna see who sinks or swims. This is one team.\nOne heartbeat. Be ready to see what your team’s heart looks like, cuz we’re ready to rip it out slow and painful.”"
+      }
+    ]
+  }
+  },
   "powerRankings": {
     "MDSFL": {
       "tag": "Power Rankings • MDSFL Year 3 Preseason",
