@@ -1,4 +1,3 @@
-
 {
   "home": {
     "MDSFL": {
@@ -38,8 +37,8 @@
       }
     }
   },
-    "pressConferences": [
-          {
+  "pressConferences": [
+    {
       "img": "coach-yellowbellies.png",
       "alt": "Head Coach Eddie McDawns UM-Flathead Yellowbellies Post-Game Press Conference",
       "fallback": "news-hero.png",
@@ -88,8 +87,7 @@
       "title": "Minnesota Head Football Coach Jacob Jennings",
       "body": "“I want teams to realize one thing. I’m a southern boy who watch HBCUs go to war every Saturday. That taught me one thing, who see what a real team is made of when things get dirty. This year, we gonna see what these teams are made of.\n\nWhen you play Minnesota, it’s gonna be ugly. It’s finna be grimy, and it’s finna be dirty. You gonna earn every yard, every point, and you gonna get that football rammed down your throat. We’re gonna see who sinks or swims. This is one team.\nOne heartbeat. Be ready to see what your team’s heart looks like, cuz we’re ready to rip it out slow and painful.”"
     }
-  ]
- },
+  ],
   "powerRankings": {
     "MDSFL": {
       "tag": "Power Rankings • MDSFL Year 3 Preseason",
