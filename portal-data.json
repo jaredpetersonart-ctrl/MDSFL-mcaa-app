@@ -39,6 +39,14 @@
   },
   "pressConferences": [
     {
+      "img": "jaguar-at-hoosiers.png",
+      "alt": "Head Coach Darius Whitaker Arrow Rock Jaguars Post-Game Press Conference",
+      "fallback": "news-hero.png",
+      "tag": "Press Conference • Arrow Rock Post-Game",
+      "title": "Head Coach Darius Whitaker - Post-Game Press Conference",
+      "body": "Coach Whitaker on the 63-7 BTA from Indiana:\n\n“Not much I can really say about tonight’s game. It was a beating out there. KJ had a rough first game throwing the ball with 3 picks. Jayden Scott had a good game with 100 yards on the ground. Props to Indiana—they outplayed us in every way possible. We had some opportunities in the red zone and unfortunately couldn’t convert. The pick in the end zone was brutal to our momentum after Jayden had a huge run to get us inside the 10. Defense had a pick and a fumble, but we keep going. It’s the first game and the season is still young. We move on. PAWS UP”"
+    }, 
+    {
       "img": "coach-yellowbellies.png",
       "alt": "Head Coach Eddie McDawns UM-Flathead Yellowbellies Post-Game Press Conference",
       "fallback": "news-hero.png",
