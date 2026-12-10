@@ -358,10 +358,13 @@
       { "away": "UM-Flathead", "awayLogo": "um-flathead.png", "awayBg": "#d97706", "home": "Wisconsin", "homeLogo": "IMG_6667.png", "homeBg": "#991b1b", "spread": "UM-FLATHEAD AT WISCONSIN (21.5)", "ou": "55.5", "fullLine": true }
     ]
   },
-    "podcast": {
-    "tag": "EPISODE [1] • YEAR [3] RECAP",
-    "title": "The Deep Dive: [How Winless Flathead Shocked Wisconsin. Part One]",
-    "description": "Jason & Becca break down Week [0] upsets, press conferences, and next week's betting lines.",
-    "audioFile": "How_Winless_Flathead_Shocked_Wisconsin.m4a"
+     "podcast": {
+      "tag": "EPISODE 1 • YEAR 3 RECAP",
+      "title": "The Deep Dive: How Winless Flathead Shocked Wisconsin",
+      "description": "Jason & Becca break down Week 1 upsets, press conferences, and next week's betting lines.",
+      "audioFile": "How_Winless_Flathead_Shocked_Wisconsin.m4a"
+  }
+}
+
   }
 }
