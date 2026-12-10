@@ -2023,6 +2023,131 @@
             document.getElementById('team-modal').style.display = 'none';
         }
     }
+        async function copyNotebookBrief() {
+        let brief = `=== MDSFL & MCAA DYNASTY BRIEF (WEEK ${currentWeek}) ===\n\n`;
+
+        // 1. Featured Matchups & Headlines
+        ["MDSFL", "MCAA"].forEach(league => {
+            const home = HOME_DATA[league];
+            if (home) {
+                brief += `[${league} HEADLINE] ${home.headlineTag}: ${home.headlineTitle}\n`;
+                const m = home.featuredMatchup;
+                if (m) brief += `Featured Game (${m.weekLabel}): ${m.away} @ ${m.home} | Status: ${m.status} ${m.score}\n\n`;
+            }
+        });
+
+        // 2. Current Week Results & Next Week Preview (Deduplicated, GOTW & Trophy Aware)
+        const teamLeagueMap = getTeamLeagueMap();
+        [currentWeek, currentWeek + 1].forEach((wk, stepIdx) => {
+            if (wk > 13) return;
+            const wKey = String(wk);
+            const mdsflGames = (SCHEDULE_DATA.MDSFL && (SCHEDULE_DATA.MDSFL[wKey] || SCHEDULE_DATA.MDSFL[wk])) || [];
+            const mcaaGames = (SCHEDULE_DATA.MCAA && (SCHEDULE_DATA.MCAA[wKey] || SCHEDULE_DATA.MCAA[wk])) || [];
+            const combined = [...mdsflGames, ...mcaaGames];
+
+            if (!combined.length) return;
+            brief += stepIdx === 0
+                ? `=== WEEK ${wk} SCHEDULE & RESULTS ===\n`
+                : `=== WEEK ${wk} UPCOMING PREVIEW ===\n`;
+
+            const seen = new Set();
+            combined.forEach(g => {
+                const awayKey = (g.away || '').trim().toLowerCase();
+                const homeKey = (g.home || '').trim().toLowerCase();
+                const pairKey = `${awayKey}__${homeKey}`;
+                if (seen.has(pairKey)) return;
+                seen.add(pairKey);
+
+                const awayLg = teamLeagueMap[awayKey] || 'NON-CONF';
+                const homeLg = teamLeagueMap[homeKey] || 'NON-CONF';
+                const lgTag = awayLg === homeLg ? `[${awayLg}]` : `[${awayLg} vs ${homeLg}]`;
+                const gotwTag = g.gotw ? ` [⭐ GAME OF THE WEEK]` : '';
+                const trophy = g.trophyName ? { trophyName: g.trophyName } : findTrophyMatchup(awayLg, g.away, g.home);
+                const trophyTag = trophy ? ` [🏆 ${trophy.trophyName}]` : '';
+                const statusText = stepIdx === 0 ? `${g.status || 'TBD'} ${g.score || ''}`.trim() : (g.status || 'Scheduled');
+                const noteText = g.recapNote ? ` | Recap: ${g.recapNote}` : '';
+
+                brief += `- ${lgTag} ${g.away} @ ${g.home} | ${statusText}${gotwTag}${trophyTag}${noteText}\n`;
+            });
+            brief += "\n";
+        });
+
+        // 3. Betting Lines & Podcast Picks
+        ["MDSFL", "MCAA"].forEach(league => {
+            const lines = BETTING_LINES_DATA[league] || [];
+            if (lines.length) {
+                brief += `=== ${league} BETTING LINES & PICKS ===\n`;
+                lines.forEach((g, idx) => {
+                    const caption = g.fullLine ? g.spread : `${g.away.toUpperCase()} AT ${g.home.toUpperCase()} (${g.spread})`;
+                    const pick = activeBetPicks[`${league}-${idx}`] ? ` | Podcast Pick: ${activeBetPicks[`${league}-${idx}`]}` : '';
+                    brief += `- ${caption} | O/U: ${g.ou}${pick}\n`;
+                });
+                brief += "\n";
+            }
+        });
+
+        // 4. Team Directory, Coaches & Current Records
+        ["MCAA", "MDSFL"].forEach(league => {
+            const teams = TEAMS_DATA[league] || [];
+            if (teams.length) {
+                brief += `=== ${league} STANDINGS & COACHING DIRECTORY ===\n`;
+                teams.forEach(t => {
+                    if (t.coach && t.coach !== "TBD") {
+                        brief += `- ${t.name} (${t.record}) | HC: ${t.coach} | Notes: ${t.notes}\n`;
+                    }
+                });
+                brief += "\n";
+            }
+        });
+
+        // 5. Rivalry & Trophy Games Archive
+        ["MDSFL", "MCAA"].forEach(league => {
+            const trophies = TROPHY_GAMES_DATA[league] || [];
+            if (trophies.length) {
+                brief += `=== ${league} RIVALRY TROPHY ARCHIVE ===\n`;
+                trophies.forEach(g => {
+                    const result = g.status === "FINAL" ? `FINAL: ${g.score}` : "UPCOMING (TBD)";
+                    const note = g.recap && !g.recap.startsWith("Update ") ? ` (${g.recap})` : "";
+                    brief += `- ${g.trophyName}: ${g.leftLabel} vs ${g.rightLabel} | ${result}${note}\n`;
+                });
+                brief += "\n";
+            }
+        });
+
+        // 6. Power Rankings
+        ["MDSFL", "MCAA"].forEach(league => {
+            const rank = RANKINGS_DATA[league];
+            if (rank) {
+                brief += `=== ${rank.title || league + " Power Rankings"} ===\n`;
+                if (rank.intro) brief += `${rank.intro}\n`;
+                if (rank.items && rank.items.length) {
+                    rank.items.forEach(item => {
+                        brief += `${item.header || ""}${item.meta ? ` (${item.meta})` : ""}: ${item.body || ""}\n`;
+                    });
+                }
+                brief += "\n";
+            }
+        });
+
+        // 7. Press Conferences (including external .txt files)
+        brief += "=== OFFICIAL PRESS CONFERENCES ===\n";
+        for (const p of PRESS_DATA) {
+            let fullText = p.body;
+            if (p.textFile) {
+                try {
+                    const res = await fetch(`${p.textFile}?v=${Date.now()}`);
+                    if (res.ok) fullText = await res.text();
+                } catch (e) {
+                    console.warn("Could not load external presser file:", p.textFile);
+                }
+            }
+            brief += `--- ${p.title} (${p.tag}) ---\n${fullText}\n\n`;
+        }
+
+        navigator.clipboard.writeText(brief).then(() => {
+            alert(`Week ${currentWeek} Podcast Brief copied! Paste it into NotebookLM.`);
+        });
+    }
 
     // Initialize with fallbacks immediately, then hydrate from JSON files
     applyHomeHeadlines(currentLeague);
