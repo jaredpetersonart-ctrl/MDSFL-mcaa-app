@@ -811,15 +811,15 @@
 <div class="app-shell">
 
     <header class="header-top">
-        <a href="https://www.teepublic.com" target="_blank" class="header-icon-btn" title="Shop Official Gear">
+        <a href="https://www.teepublic.com" target="_blank" rel="noopener" class="header-icon-btn" title="Shop Official Gear">
             <i class="fa-solid fa-cart-shopping"></i>
         </a>
 
         <div class="league-toggle-container">
             <span class="toggle-label">League Standings</span>
             <div class="league-toggle">
-                <button class="toggle-btn active" id="btn-mdsfl" onclick="switchLeague('MDSFL')">MDSFL</button>
-                <button class="toggle-btn" id="btn-mcaa" onclick="switchLeague('MCAA')">MCAA</button>
+                <button type="button" class="toggle-btn active" id="btn-mdsfl" onclick="switchLeague('MDSFL')">MDSFL</button>
+                <button type="button" class="toggle-btn" id="btn-mcaa" onclick="switchLeague('MCAA')">MCAA</button>
             </div>
         </div>
 
@@ -851,7 +851,7 @@
             <div>
                 <div class="section-header">
                     <h2 class="section-title">Headlines</h2>
-                    <a href="#news" class="more-btn" onclick="switchSubTab(null, 'tab-news')">MORE <i class="fa-solid fa-chevron-right"></i></a>
+                    <a href="#news" class="more-btn" onclick="switchSubTab(event, 'tab-news')">MORE <i class="fa-solid fa-chevron-right"></i></a>
                 </div>
 
                 <div class="headline-card">
@@ -871,7 +871,7 @@
                 </div>
             </div>
 
-            <div id="power-rankings-container"></div>
+            <div id="power-rankings-container" style="display: flex; flex-direction: column; gap: 16px;"></div>
 
             <div id="press-conferences-container" style="display: flex; flex-direction: column; gap: 16px;"></div>
 
@@ -918,9 +918,9 @@
                 <p>Custom graphic showcases, uniform reveals, and game screenshot captures.</p>
             </div>
         </div>
-               
-            <div id="tab-podcast" class="view-pane">
-                <div class="headline-card">
+
+        <div id="tab-podcast" class="view-pane">
+            <div class="headline-card">
                 <img src="deep-dive.png" class="headline-img" alt="The Deep Dive Podcast" data-fallbacks="jason-becca-deep-dive.png,IMG_6668.png" onerror="handleImageFallback(this)">
                 <div class="headline-body">
                     <span class="headline-tag">Podcast &bull; Featured Show</span>
@@ -946,27 +946,14 @@
                     Your browser does not support the audio element.
                 </audio>
 
-                <button type="button" onclick="copyNotebookBrief()" class="recap-btn" style="width: 100%; margin-bottom: 10px; border-color: var(--accent-gold); color: var(--accent-gold); background: rgba(245, 158, 11, 0.12);">
+                <button id="notebook-brief-btn" type="button" onclick="copyNotebookBrief()" class="recap-btn" style="display: none; width: 100%; margin-bottom: 10px; border-color: var(--accent-gold); color: var(--accent-gold); background: rgba(245, 158, 11, 0.12);">
                     <i class="fa-solid fa-copy"></i> Copy Weekly Brief for NotebookLM
                 </button>
 
-                <a id="podcast-spotify-link" href="https://spotify.com" target="_blank" class="external-link-btn">
+                <a id="podcast-spotify-link" href="https://spotify.com" target="_blank" rel="noopener" class="external-link-btn">
                     <i class="fa-brands fa-spotify" style="color: #22c55e;"></i> Open in Spotify
                 </a>
             </div>
-        </div>
-
-      
-
-                <button type="button" onclick="copyNotebookBrief()" class="recap-btn" style="width: 100%; margin-bottom: 10px; border-color: var(--accent-gold); color: var(--accent-gold); background: rgba(245, 158, 11, 0.12);">
-                    <i class="fa-solid fa-copy"></i> Copy Weekly Brief for NotebookLM
-                </button>
-
-                <a id="podcast-spotify-link" href="https://spotify.com" target="_blank" class="external-link-btn">
-                    <i class="fa-brands fa-spotify" style="color: #22c55e;"></i> Open in Spotify
-                </a>
-            </div>
-           
         </div>
 
         <div id="tab-teams" class="view-pane">
@@ -1039,7 +1026,7 @@
 
     <div id="team-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 200; align-items: center; justify-content: center; padding: 16px;" onclick="closeTeamModal(event)">
         <div class="generic-card" style="width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; position: relative; border-color: var(--accent-blue);" onclick="event.stopPropagation()">
-            <button onclick="closeTeamModal()" style="position: absolute; top: 12px; right: 12px; background: #1e293b; color: var(--text-primary); border: 1px solid var(--bg-card-border); border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-weight: 700;">X</button>
+            <button type="button" onclick="closeTeamModal()" style="position: absolute; top: 12px; right: 12px; background: #1e293b; color: var(--text-primary); border: 1px solid var(--bg-card-border); border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-weight: 700;">X</button>
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding-right: 36px;">
                 <img id="modal-team-helmet" src="" alt="" style="width: 56px; height: 46px; object-fit: contain; flex-shrink: 0;">
                 <div>
@@ -1113,41 +1100,211 @@
         MDSFL: {
             tag: "Power Rankings • MDSFL Year 3 Preseason",
             title: "PFT’s Year 3 Preseason MDSFL Power Rankings",
-            intro: "The off-season carousel has stopped spinning, the new coaching contracts are inked, and the Year 3 ledger starts fresh at 0-0.",
-            items: []
+            intro: "The off-season carousel has stopped spinning, the new coaching contracts are inked, and the Year 3 ledger starts fresh at 0-0. Until someone actually lines up and proves otherwise on the field, last year’s regular-season numbers and coaching shakeups dictate the pecking order.",
+            items: [
+                {
+                    header: "1. Maryland Terps",
+                    meta: "Last Year: 12–0, 9–0 Conf; +341 Diff, 28.4 MOV",
+                    body: "Until someone actually beats Big Jim Tater Jr., the road to the MDSFL championship runs straight through College Park. Going undefeated while outscoring opponents by nearly four touchdowns a game earns you the top spot without debate."
+                },
+                {
+                    header: "2. UCLA Bruins",
+                    meta: "Last Year: 11–1, 8–1 Conf; +360 Diff, 30.0 MOV",
+                    body: "They led the entire conference in point differential and margin of victory, and they ended Year 2 by winning a double-overtime thriller in the Battle for LA. Are they destined to repeat as National Champs?"
+                },
+                {
+                    header: "3. USC Trojans",
+                    meta: "Last Year: 10–2, 7–2 Conf; +211 Diff, 17.6 MOV",
+                    body: "John Wayne’s group was two overtime points away from playing for the conference crown last year. With 484 points scored in the regular season, they remain the biggest threat to crash the Maryland/UCLA party at the top."
+                },
+                {
+                    header: "4. Iowa Hawkeyes",
+                    meta: "Last Year: 10–2, 7–2 Conf; +141 Diff, 11.8 MOV",
+                    body: "Bryson Steele keeps winning ten games a year by suffocating people and owning the fourth quarter. If you make a single mistake against Iowa, you’re going to lose by a touchdown."
+                },
+                {
+                    header: "5. Penn State Nittany Lions",
+                    meta: "Last Year: 8–4, 6–3 Conf; +144 Diff, 12.0 MOV",
+                    body: "Look past the 8 - 4 record Grady Cowthran’s squad had the best point differential of the four-loss logjam and closed Year 2 by hanging 59 points on Michigan State. They are primed to jump back into the top tier."
+                },
+                {
+                    header: "6. Nebraska Cornhuskers",
+                    meta: "Last Year: 8–4, 6–3 Conf; +142 Diff, 11.8 MOV",
+                    body: "Ndamaken Suh’s defense held opponents to 276 points best among the middle-tier contenders and they were right there with Iowa in the Heroes Game. Clean up a couple of close losses, and Lincoln is back in the title hunt."
+                },
+                {
+                    header: "7. Northwestern Wildcats",
+                    meta: "Last Year: 8–4, 6–3 Conf; +26 Diff, 2.2 MOV",
+                    body: "Landen Tornow squeezed eight wins out of a +26 point differential, which tells you they know how to survive tight games. The catch? Walking that tightrope two years in a row is tough business."
+                },
+                {
+                    header: "8. Indiana Hoosiers",
+                    meta: "Last Year: 7–5, 6–3 Conf; -8 Diff, -2.3 MOV",
+                    body: "Himothy Himpson went 6-3 in conference play despite getting outscored on the season as a whole. Winning ugly is a skill, though eventually the underlying numbers catch up to you."
+                },
+                {
+                    header: "9. Rutgers Scarlet Knights",
+                    meta: "Last Year: 7–5, 5–4 Conf; +90 Diff, 7.5 MOV",
+                    body: "Dihk Long’s squad actually posted a much healthier point differential (+90) than both Northwestern and Indiana, even while finishing a game behind them in the standings. They’re better than their ninth-place slot looks."
+                },
+                {
+                    header: "10. Oregon Ducks",
+                    meta: "Last Year: 7–5, 5–4 Conf; -9 Diff, -0.8 MOV",
+                    body: "Phillip Duck closed Year 2 by pitching a 56–0 shutout against Washington, which buys plenty of off-season optimism. Now they just need that version of the team to show up before Thanksgiving."
+                },
+                {
+                    header: "11. Michigan Wolverines",
+                    meta: "Last Year: 7–5, 4–5 Conf; +83 Diff, 6.9 MOV",
+                    body: "Xavier Cerebro salvaged the season by beating Ohio State in Week 13, but a 4-5 conference mark leaves plenty of work to do in Ann Arbor."
+                },
+                {
+                    header: "12. Ohio State Buckeyes",
+                    meta: "Last Year: 5–7, 3–6 Conf; +68 Diff, 5.7 MOV",
+                    body: "A positive point differential and a sub-.500 record is the definition of an underachieving season, which is why Allen Hall is now running the show in Columbus. Expect a fast bounce-back."
+                },
+                {
+                    header: "13. Michigan State Spartans",
+                    meta: "Last Year: 5–7, 2–7 Conf; -76 Diff, -6.3 MOV",
+                    body: "Alex Van Dam went 3-0 outside the conference and 2-7 inside it. Until they figure out how to beat Big Ten competition consistently, they’re stuck in the bottom third."
+                },
+                {
+                    header: "14. Minnesota Golden Gophers",
+                    meta: "Last Year: 4–8, 3–6 Conf; -176 Diff, -14.7 MOV",
+                    body: "Jacob Jenning’s squad closed Year 2 on a genuine heater, knocking off Illinois and taking the Axe from Wisconsin. Carry that momentum into September and they won’t stay down here long."
+                },
+                {
+                    header: "15. Wisconsin Badgers",
+                    meta: "Last Year: 3–9, 2–7 Conf; -162 Diff, -13.5 MOV",
+                    body: "Coach T bolted for Purdue, leaving a vacated sideline and a defense that gave up 420 points a year ago. Whoever takes over in Madison has a full rebuild on their hands."
+                },
+                {
+                    header: "16. Washington Huskies",
+                    meta: "Last Year: 3–9, 1–8 Conf; -172 Diff, -14.3 MOV",
+                    body: "Nick Bryson left for Eastern Iowa right after a 56-0 rivalry-week humiliation. Starting over with a new coach after giving up 417 points puts Seattle squarely in survival mode."
+                },
+                {
+                    header: "17. Illinois Fighting Illini",
+                    meta: "Last Year: 1–11, 1–8 Conf; -234 Diff, -19.5 MOV",
+                    body: "Jared Peterson’s group played much better down the stretch losing by a single point to Minnesota and by eight to Northwestern—than a 1-11 record suggests. Turning close moral victories into actual wins is the only item on the docket."
+                },
+                {
+                    header: "18. Purdue Boilermakers",
+                    meta: "Last Year: 1–11, 0–9 Conf; -239 Diff, -19.9 MOV",
+                    body: "Winless in the conference and dead last in point differential last season, Purdue made a splash by hiring Miller Lite away from Wisconsin. There is nowhere to go but up in West Lafayette."
+                }
+            ]
         },
         MCAA: {
             tag: "Power Rankings • MCAA Year 3 Preseason",
             title: "PFT’s Year 3 Preseason MCAA Power Rankings",
             intro: "New year, new face in the conference Eastern Iowa officially replaces Notre Sainte but the target on Idaho Highland’s back hasn't moved an inch.",
-            items: []
+            items: [
+                {
+                    header: "1. Idaho Highland Craghorns",
+                    meta: "Last Year: 12–0, 8–0 Conf; +311 Diff, 25.9 MOV",
+                    body: "Garrett McCall ran the table at 12-0, went 8-0 at home, and outscored the competition by nearly 26 points a game. Until someone knocks off the king, Idaho Highland sits unchallenged at No. 1."
+                },
+                {
+                    header: "2. Gardner State Prairie Bears",
+                    meta: "Last Year: 9–3, 6–2 Conf; +129 Diff, 10.8 MOV",
+                    body: "Anthony Hooper’s squad posted the second-best overall record (9-3) and second-best point differential (+129) in the MCAA. They are the cleanest bet to challenge Idaho Highland for the crown."
+                },
+                {
+                    header: "3. Ozark State Hellbenders",
+                    meta: "Last Year: 8–4, 6–2 Conf; +64 Diff, 5.3 MOV",
+                    body: "Marty Byrde’s offense closed the year firing on all cylinders, hanging 39 points and 425 yards on Arrow Rock. With a +64 differential and a 5-1 home mark, Ozark State enters Year 3 as a legitimate title contender."
+                },
+                {
+                    header: "4. Cheyenne Mountain Raiders",
+                    meta: "Last Year: 8–4, 7–1 Conf; +20 Diff, 1.7 MOV",
+                    body: "Jon Gruden’s Raiders went 7-1 in league play, though a +20 overall differential and 434 points allowed prove they lived dangerously every single week. If the defense tightens up, they’ll be right back in the championship mix."
+                },
+                {
+                    header: "5. Manitoba Tech Mammoth",
+                    meta: "Last Year: 7–5, 5–3 Conf; +12 Diff, 1.0 MOV",
+                    body: "Jeremy Wade’s team finished strong against UM-Flathead and went 5-1 at home. Pushing past seven wins comes down to fixing a defense that surrendered 381 points."
+                },
+                {
+                    header: "6. Saskatchewan Harvest",
+                    meta: "Last Year: 7–5, 5–3 Conf; +38 Diff, 3.2 MOV",
+                    body: "Ethan Stead’s group quietly outscored opponents by 38 points better than both Cheyenne Mountain and Manitoba Tech and took care of business at home in the finale. Don't sleep on the Harvest making a jump."
+                },
+                {
+                    header: "7. Park City Foxes",
+                    meta: "Last Year: 7–5, 4–4 Conf; +50 Diff, 4.2 MOV",
+                    body: "Minky Binge’s offense topped 400 points and took undefeated Idaho Highland down to the wire (31-28) in Week 13. If they flip a couple of coin-flip conference losses, Park City is right in the thick of it."
+                },
+                {
+                    header: "8. North Platte Express",
+                    meta: "Last Year: 6–6, 6–2 Conf; -22 Diff, -1.8 MOV",
+                    body: "Coach Baker’s squad went 0-4 outside the league and 6-2 inside it, capped off by a 355-yard rushing explosion in the finale. Survive September, and the Express can contend in conference play."
+                },
+                {
+                    header: "9. Eastern Iowa Falcons",
+                    meta: "Expansion / Replaces Notre Sainte; Last Year: 1–11, 1–7 Conf",
+                    body: "Notre Sainte and Mark Carney are gone, and Nick Bryson arrives from Washington to launch Eastern Iowa into the MCAA. Expansion teams rarely contend right away, so year one is all about establishing an identity."
+                },
+                {
+                    header: "10. Arrow Rock Jaguars",
+                    meta: "Last Year: 4–8, 2–6 Conf; -124 Diff, -10.3 MOV",
+                    body: "Darius Whitaker’s defense gave up 366 points and got run off the field in the finale. Closing that physical gap in the trenches is priority number one."
+                },
+                {
+                    header: "11. St. Cloud Norsemen",
+                    meta: "Last Year: 3–9, 3–5 Conf; -188 Diff, -15.7 MOV",
+                    body: "Pete Callahan’s group actually picked up three conference wins, even though giving up 409 points including 52 in Week 13 left them with a -188 differential."
+                },
+                {
+                    header: "12. Menomonee Wolfpack",
+                    meta: "Last Year: 3–9, 2–6 Conf; -180 Diff, -15.0 MOV",
+                    body: "Michael O’Connell’s squad struggled to keep pace on the scoreboard, allowing 427 points across twelve games. They need major defensive upgrades to climb out of the basement tier."
+                },
+                {
+                    header: "13. High Plains A&M Mustangs",
+                    meta: "Last Year: 2–10, 1–7 Conf; -213 Diff, -17.8 MOV",
+                    body: "Sawyer Delmont’s team gave up 456 points second-worst in the league and managed just one conference victory. Getting stops has to happen before anything else changes."
+                },
+                {
+                    header: "14. UM-Flathead Yellowbellies",
+                    meta: "Last Year: 0–12, 0–8 Conf; -211 Diff, -17.6 MOV",
+                    body: "UM-Flathead went 0-12 and gave up 475 points last year. Until they prove they can close out a game and get into the win column, they start at the bottom of the board."
+                }
+            ]
         }
     };
 
     const FALLBACK_PRESS_DATA = [
         {
-            "img": "coach-yellowbellies.png",
-            "alt": "Head Coach Eddie McDawns UM-Flathead Yellowbellies Post-Game Press Conference",
-            "fallback": "news-hero.png",
-            "tag": "Press Conference • UM-Flathead Football Media Room",
-            "title": "Head Coach Eddie McDawns - Post-Game Press Conference",
-            "body": "“Last year, this program went 0–12. Tonight, we’re 1–0.\n\nBut this victory means more than a number in the win column. It represents every player who stayed, every coach who believed, and every student and fan who refused to give up on Yellowbellies football.\n\nWe walked into Wisconsin as underdogs. Nobody outside our locker room expected us to win, but we didn’t travel all that way to participate. We came to compete.\n\nTay McKnight showed tremendous leadership, completing 25 of 33 passes for 300 yards and two touchdowns. Casey Anne stepped up with 108 receiving yards, and C. Taylor made his presence felt defensively with seven tackles and two interceptions.\n\nPutting up 21 points in the third quarter showed what this offense is capable of. Wisconsin fought back, but our guys refused to surrender.\n\nNow, let’s be clear. One victory doesn’t complete a rebuild. We still have work to do, mistakes to correct, and a standard to establish.\n\nTo our student body and the entire Flathead community, I want you to believe again. Be proud to wear that blue and gold. When we return home, we want that stadium rocking.\n\nNext up is Michigan State. We’ll enjoy this victory tonight, but tomorrow, we’re back to work.\n\nLast season is history. This season is opportunity.\n\nWe’re not here to meet expectations. We’re here to exceed them.\n\nTough Together. Belly Up!”"
+            img: "coach-whitaker.png",
+            alt: "Head Coach Darius Whitaker Arrow Rock Jaguars Post-Game Press Conference",
+            fallback: "news-hero.png",
+            tag: "Press Conference • Arrow Rock Post-Game",
+            title: "Head Coach Darius Whitaker - Post-Game Press Conference",
+            body: "Coach Whitaker on the 63-7 BTA from Indiana:\n\n“Not much I can really say about tonight’s game. It was a beating out there. KJ had a rough first game throwing the ball with 3 picks. Jayden Scott had a good game with 100 yards on the ground. Props to Indiana—they outplayed us in every way possible. We had some opportunities in the red zone and unfortunately couldn’t convert. The pick in the end zone was brutal to our momentum after Jayden had a huge run to get us inside the 10. Defense had a pick and a fumble, but we keep going. It’s the first game and the season is still young. We move on. PAWS UP”"
         },
         {
-            "img": "rutgers-paper.png",
-            "alt": "Head Coach Dihk Long Post-Game Press Conference",
-            "fallback": "news-hero.png",
-            "tag": "Press Conference • Rutgers Football Media Room",
-            "title": "Head Coach Dihk Long - Post-Game Press Conference",
-            "body": "“Good afternoon, everybody. First off, credit to our opponent today. They came in here physical, well-coached, and made us earn every single yard for four quarters.\n\nStarting the season 1-0 at home is always the goal, and I’m proud of how our guys battled. We talk constantly about playing one play at a time for 60 minutes, and our defense really embodied that today—holding a tough offense to seven points and winning the turnover battle was the difference in the game. Offensively, Stearn managed the game well and played efficient football, taking care of the ball when it mattered.\n\nThat said, we’ve got plenty to clean up on film tomorrow. Struggling on third down like we did today isn't up to our standard, and we know we have to stay ahead of the chains and execute better in critical situations.\n\nWe’ll enjoy this one tonight, because winning in college football is hard, and then our focus shifts immediately to a huge road test against Saskatchewan. Watching what they just did going into Happy Valley and beating Penn State tells you everything you need to know about the kind of football team we’re about to face. We’ve got to have our best week of preparation yet. With that, I’ll take a couple questions.”"
+            img: "coach-yellowbellies.png",
+            alt: "Head Coach Eddie McDawns UM-Flathead Yellowbellies Post-Game Press Conference",
+            fallback: "news-hero.png",
+            tag: "Press Conference • UM-Flathead Football Media Room",
+            title: "Head Coach Eddie McDawns - Post-Game Press Conference",
+            body: "“Last year, this program went 0–12. Tonight, we’re 1–0.\n\nBut this victory means more than a number in the win column. It represents every player who stayed, every coach who believed, and every student and fan who refused to give up on Yellowbellies football.\n\nWe walked into Wisconsin as underdogs. Nobody outside our locker room expected us to win, but we didn’t travel all that way to participate. We came to compete.\n\nTay McKnight showed tremendous leadership, completing 25 of 33 passes for 300 yards and two touchdowns. Casey Anne stepped up with 108 receiving yards, and C. Taylor made his presence felt defensively with seven tackles and two interceptions.\n\nPutting up 21 points in the third quarter showed what this offense is capable of. Wisconsin fought back, but our guys refused to surrender.\n\nNow, let’s be clear. One victory doesn’t complete a rebuild. We still have work to do, mistakes to correct, and a standard to establish.\n\nTo our student body and the entire Flathead community, I want you to believe again. Be proud to wear that blue and gold. When we return home, we want that stadium rocking.\n\nNext up is Michigan State. We’ll enjoy this victory tonight, but tomorrow, we’re back to work.\n\nLast season is history. This season is opportunity.\n\nWe’re not here to meet expectations. We’re here to exceed them.\n\nTough Together. Belly Up!”"
         },
         {
-            "img": "coach-stead.png",
-            "alt": "Coach Ethan Stead Saskatchewan Harvest Post-Game Press Conference",
-            "fallback": "news-hero.png",
-            "tag": "Press Conference • Saskatchewan Harvest Post-Game",
-            "title": "Coach Ethan Stead - Post-Game Press Conference",
-            "body": "“I said this last season, I’ll say it again—I’m not sure how many shootouts my heart and eyes can handle without exploding. Nonetheless, we came away with the win today whether we deserved to or not.\n\nOffensively, we picked up right where we left off last season. Anytime we had the ball, I had no doubt in my mind that we were going to move up and down the field. Thankfully it never stopped, other than a couple times today. There’s definitely a lot to clean up—the O-line needs to clean up. It felt as if we were constantly under duress in the pocket. Giving up three sacks in one game... we can’t expect to have continued success this season if that’s how we’re going to play.\n\nDefensively, I thought we had a couple of good drives in the first half. After that, well... we were a paper-towel dam trying to hold back the Church Hill River.\n\nFor now, we’re going to enjoy this win. It’s a long flight back home, and we have those city slickers from Jersey coming to town next week.\n\nYou reap what you sow. Go Harvest.”"
+            img: "rutgers-paper.png",
+            alt: "Head Coach Dihk Long Post-Game Press Conference",
+            fallback: "news-hero.png",
+            tag: "Press Conference • Rutgers Football Media Room",
+            title: "Head Coach Dihk Long - Post-Game Press Conference",
+            body: "“Good afternoon, everybody. First off, credit to our opponent today. They came in here physical, well-coached, and made us earn every single yard for four quarters.\n\nStarting the season 1-0 at home is always the goal, and I’m proud of how our guys battled. We talk constantly about playing one play at a time for 60 minutes, and our defense really embodied that today—holding a tough offense to seven points and winning the turnover battle was the difference in the game. Offensively, Stearn managed the game well and played efficient football, taking care of the ball when it mattered.\n\nThat said, we’ve got plenty to clean up on film tomorrow. Struggling on third down like we did today isn't up to our standard, and we know we have to stay ahead of the chains and execute better in critical situations.\n\nWe’ll enjoy this one tonight, because winning in college football is hard, and then our focus shifts immediately to a huge road test against Saskatchewan. Watching what they just did going into Happy Valley and beating Penn State tells you everything you need to know about the kind of football team we’re about to face. We’ve got to have our best week of preparation yet. With that, I’ll take a couple questions.”"
+        },
+        {
+            img: "coach-stead.png",
+            alt: "Coach Ethan Stead Saskatchewan Harvest Post-Game Press Conference",
+            fallback: "news-hero.png",
+            tag: "Press Conference • Saskatchewan Harvest Post-Game",
+            title: "Coach Ethan Stead - Post-Game Press Conference",
+            body: "“I said this last season, I’ll say it again—I’m not sure how many shootouts my heart and eyes can handle without exploding. Nonetheless, we came away with the win today whether we deserved to or not.\n\nOffensively, we picked up right where we left off last season. Anytime we had the ball, I had no doubt in my mind that we were going to move up and down the field. Thankfully it never stopped, other than a couple times today. There’s definitely a lot to clean up—the O-line needs to clean up. It felt as if we were constantly under duress in the pocket. Giving up three sacks in one game... we can’t expect to have continued success this season if that’s how we’re going to play.\n\nDefensively, I thought we had a couple of good drives in the first half. After that, well... we were a paper-towel dam trying to hold back the Church Hill River.\n\nFor now, we’re going to enjoy this win. It’s a long flight back home, and we have those city slickers from Jersey coming to town next week.\n\nYou reap what you sow. Go Harvest.”"
         },
         {
             img: "coach-miller.png",
@@ -1164,7 +1321,7 @@
             tag: "Press Conference • Rutgers Football Media Room",
             title: "Coach Dihk Long - Offseason Press Conference",
             textFile: "./coach-long-presser.txt",
-            body: "“Good afternoon, everybody. Appreciate you all being here today. Before we open it up to questions, I just want to say how proud I am of the foundation our staff and our players laid over these past twelve months.”"
+            body: "“Good afternoon, everybody. Appreciate you all being here today. Before we open it up to questions, I just want to say how proud I am of the foundation our staff and our players laid over these past twelve months.\nWhen we took over this program a year ago, we talked a lot about culture, toughness, and building things the right way… brick by brick, day by day. Going 8-5 in Year One isn't the ultimate standard here, and nobody in our building is satisfied with just making a bowl game, but it showed our guys that the blueprint works. When you go into a hostile environment like Columbus and walk out with a win against Ohio State, or when you go toe-to-toe for four quarters with the eventual National Champions in UCLA and take them right down to the wire, that builds real belief in the locker room. Those are the moments you point to in the weight room at 6:00 AM in February.\n\nNow, last year is in the rearview mirror. Nobody cares what you did in 2026 once spring ball starts. The margin for error in the Big Ten is razor-thin, and if we want to take that next step from being competitive to competing for championships, our daily habits have to elevate.\nPart of taking that next step is upgrading our roster, and we were very intentional in the transfer portal. Bringing in a guy like QB Reese at linebacker is huge for us. He’s a high-motor, physical football player with great instincts, and he fits our DNA to a tee. He’s already earned the respect of the guys in that defensive room just by how he approaches his business.\n\nAs we head into spring practice, our focus is simple: control what we can control, stack good days on top of good days, and get 1% better every time we step on the grass. Expectations on the outside are going to rise, that’s part of the deal when you start winning football games, but our internal expectations will always be higher than anything written on the outside.”"
         },
         {
             img: "coach-jennings.png",
@@ -1290,6 +1447,21 @@
     let currentLeague = 'MDSFL';
     let currentWeek = 0;
     let activeModalTeam = null;
+
+    function applyAdminAccess() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('admin') === '1') {
+            sessionStorage.setItem('dynasty_admin', '1');
+        } else if (params.get('admin') === '0') {
+            sessionStorage.removeItem('dynasty_admin');
+        }
+
+        const isAdmin = sessionStorage.getItem('dynasty_admin') === '1';
+        const briefBtn = document.getElementById('notebook-brief-btn');
+        if (briefBtn) {
+            briefBtn.style.display = isAdmin ? 'block' : 'none';
+        }
+    }
 
     function normalizeHelmetFile(file) {
         if (!file) return "";
@@ -1468,8 +1640,12 @@
                 if (data.podcast.spotifyUrl) document.getElementById('podcast-spotify-link').href = data.podcast.spotifyUrl;
                 if (data.podcast.audioFile) {
                     const player = document.getElementById('podcast-audio-player');
-                    document.getElementById('podcast-audio-src').src = data.podcast.audioFile;
-                    player.load();
+                    const sourceEl = document.getElementById('podcast-audio-src');
+                    if (sourceEl) sourceEl.src = data.podcast.audioFile;
+                    if (player) {
+                        player.src = data.podcast.audioFile;
+                        player.load();
+                    }
                 }
             }
 
@@ -1777,7 +1953,7 @@
         if (!container) return;
         let html = '';
         for (let w = 0; w <= 13; w++) {
-            html += `<button class="week-pill ${w === currentWeek ? 'active' : ''}" onclick="selectWeek(${w})">WK ${w}</button>`;
+            html += `<button type="button" class="week-pill ${w === currentWeek ? 'active' : ''}" onclick="selectWeek(${w})">WK ${w}</button>`;
         }
         container.innerHTML = html;
     }
@@ -2034,7 +2210,8 @@
             document.getElementById('team-modal').style.display = 'none';
         }
     }
-        async function copyNotebookBrief() {
+
+    async function copyNotebookBrief() {
         let brief = `=== MDSFL & MCAA DYNASTY BRIEF (WEEK ${currentWeek}) ===\n\n`;
 
         // 1. Featured Matchups & Headlines
@@ -2155,12 +2332,29 @@
             brief += `--- ${p.title} (${p.tag}) ---\n${fullText}\n\n`;
         }
 
-        navigator.clipboard.writeText(brief).then(() => {
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(brief);
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = brief;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
             alert(`Week ${currentWeek} Podcast Brief copied! Paste it into NotebookLM.`);
-        });
+        } catch (err) {
+            console.warn('Clipboard copy failed:', err);
+            alert('Could not copy automatically—please check browser clipboard permissions.');
+        }
     }
 
-    // Initialize with fallbacks immediately, then hydrate from JSON files
+    // Initialize admin toggle and fallbacks immediately, then hydrate from JSON files
+    applyAdminAccess();
     applyHomeHeadlines(currentLeague);
     renderHomeFeaturedMatchup(currentLeague);
     renderPowerRankings();
