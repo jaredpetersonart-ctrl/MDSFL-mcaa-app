@@ -1450,6 +1450,17 @@
             if (data.teams) TEAMS_DATA = data.teams;
             if (data.trophies) TROPHY_GAMES_DATA = data.trophies;
             if (data.betting) BETTING_LINES_DATA = data.betting;
+            if (data.podcast) {
+                if (data.podcast.tag) document.getElementById('podcast-ep-tag').textContent = data.podcast.tag;
+                if (data.podcast.title) document.getElementById('podcast-ep-title').textContent = data.podcast.title;
+                if (data.podcast.description) document.getElementById('podcast-ep-desc').textContent = data.podcast.description;
+                if (data.podcast.spotifyUrl) document.getElementById('podcast-spotify-link').href = data.podcast.spotifyUrl;
+                if (data.podcast.audioFile) {
+                    const player = document.getElementById('podcast-audio-player');
+                    document.getElementById('podcast-audio-src').src = data.podcast.audioFile;
+                    player.load();
+                }
+            }
 
             applyHomeHeadlines(currentLeague);
             renderHomeFeaturedMatchup(currentLeague);
