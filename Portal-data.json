@@ -357,5 +357,11 @@
       { "away": "Saint Cloud", "awayLogo": "saint-cloud.png", "awayBg": "#0284c7", "home": "Nebraska", "homeLogo": "IMG_6657.png", "homeBg": "#991b1b", "spread": "SAINT CLOUD AT NEBRASKA (14.5)", "ou": "59.5", "fullLine": true },
       { "away": "UM-Flathead", "awayLogo": "um-flathead.png", "awayBg": "#d97706", "home": "Wisconsin", "homeLogo": "IMG_6667.png", "homeBg": "#991b1b", "spread": "UM-FLATHEAD AT WISCONSIN (21.5)", "ou": "55.5", "fullLine": true }
     ]
+  },
+    "podcast": {
+    "tag": "EPISODE [1] • YEAR [3] RECAP",
+    "title": "The Deep Dive: [Catchy Headline for This Week]",
+    "description": "Jason & Becca break down Week [X] upsets, press conferences, and next week's betting lines.",
+    "audioFile": "How Winless Flathead Shocked Wisconsin.mp3"
   }
 }
