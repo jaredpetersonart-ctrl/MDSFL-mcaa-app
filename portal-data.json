@@ -313,7 +313,7 @@
       { "name": "USC Trojans", "short": "USC", "mascot": "Trojans", "coach": "John Wayne", "record": "0-0", "scheme": "MDSFL", "helmet": "IMG_6665.png", "icon": "fa-helmet-safety", "color": "#f59e0b", "notes": "MDSFL member program." },
       { "name": "UNLV Running Rebels", "short": "UNLV", "mascot": "Rebels", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "unlv.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
       { "name": "Washington Huskies", "short": "Washington", "mascot": "Huskies", "coach": "Purp Hazesmoker", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6666.png", "icon": "fa-helmet-safety", "color": "#a855f7", "notes": "MDSFL member program." },
-      { "name": "Wisconsin Badgers", "short": "Wisconsin", "mascot": "Badgers", "coach": "TBD", "record": "0-1", "scheme": "MDSFL", "helmet": "IMG_6667.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." }
+      { "name": "Wisconsin Badgers", "short": "Wisconsin", "mascot": "Badgers", "coach": "Sean Spencer", "record": "0-1", "scheme": "MDSFL", "helmet": "IMG_6667.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." }
     ]
   },
   "trophies": {
