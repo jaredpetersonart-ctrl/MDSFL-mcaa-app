@@ -348,23 +348,31 @@
       { "trophyName": "The Wasatch-Laramie Classic", "trophyImg": "wasatch-laramie.png", "leftLabel": "Raiders", "leftHelmet": "cheyenne-mountain.png", "rightLabel": "Foxes", "rightHelmet": "park-city.png", "status": "FINAL", "score": "56 - 38", "recap": "" }
     ]
   },
-  "betting": {
-    "MDSFL": [
-      { "away": "Penn State", "awayLogo": "IMG_6662.png", "awayBg": "#1e3a8a", "home": "Arrow Rock", "homeLogo": "arrow-rock.png", "homeBg": "#6b1d2f", "spread": "PENN STATE -24.5", "ou": "56.5" },
-      { "away": "Cheyenne Mountain", "awayLogo": "cheyenne-mountain.png", "awayBg": "#1e3a8a", "home": "Saint Cloud", "homeLogo": "saint-cloud.png", "homeBg": "#0284c7", "spread": "CHEYENNE MOUNTAIN -14.5", "ou": "62.5" },
-      { "away": "Ohio State", "awayLogo": "IMG_6659.png", "awayBg": "#111827", "home": "Eastern Iowa", "homeLogo": "eastern-iowa.png", "homeBg": "#eab308", "spread": "OHIO STATE -7.5", "ou": "48.5" },
-      { "away": "High Plains", "awayLogo": "high-plain.png", "awayBg": "#c2410c", "home": "Oregon", "homeLogo": "IMG_6660.png", "homeBg": "#14532d", "spread": "OREGON -3.5", "ou": "44.5" },
-      { "away": "Idaho Highland", "awayLogo": "idaho-highland.png", "awayBg": "#4a2545", "home": "UCLA", "homeLogo": "IMG_6664.png", "homeBg": "#1d4ed8", "spread": "UCLA -1.5", "ou": "72.5" },
-      { "away": "Manitoba Tech", "awayLogo": "manitoba-tech.png", "awayBg": "#1e1b4b", "home": "Illinois", "homeLogo": "IMG_6650.png", "homeBg": "#c2410c", "spread": "MANITOBA TECH -6.5", "ou": "49.5" },
-     ],
-    "MCAA": [
-      { "away": "USC", "awayLogo": "IMG_6665.png", "awayBg": "#881337", "home": "North Platte", "homeLogo": "north-platte.png", "homeBg": "#991b1b", "spread": "USC -3.5", "ou": "55.5" },
-      { "away": "Ozark State", "awayLogo": "ozark-state.png", "awayBg": "#14532d", "home": "Rutgers", "homeLogo": "IMG_6663.png", "homeBg": "#991b1b", "spread": "RUTGERS -21.5", "ou": "61.5" },
-      { "away": "Park City", "awayLogo": "park-city.png", "awayBg": "#c2410c", "home": "Menomonee", "homeLogo": "monomonee.png", "homeBg": "#0f2942", "spread": "PARK CITY -6.5", "ou": "64.5" },
-      { "away": "Rutgers", "awayLogo": "IMG_6663.png", "awayBg": "#991b1b", "home": "Saskatchewan", "homeLogo": "saskatchewan.png", "homeBg": "#14532d", "spread": "SASKATCHEWAN -2.5", "ou": "54.5" },
-      { "away": "UM-Flathead", "awayLogo": "um-flathead.png", "awayBg": "#d97706", "home": "Michigan State", "homeLogo": "IMG_6655.png", "homeBg": "#14532d", "spread": "MICHIGAN STATE -3.5, "ou": "52.5" }
-    ]
-  },
+   {
+    "betting": {
+      "MDSFL": [
+        { "away": "Penn State", "awayLogo": "IMG_6662.png", "awayBg": "#1e3a8a", "home": "Arrow Rock", "homeLogo": "arrow-rock.png", "homeBg": "#6b1d2f", "spread": "PENN STATE -24.5", "ou": "56.5" },
+        { "away": "Cheyenne Mountain", "awayLogo": "cheyenne-mountain.png", "awayBg": "#1e3a8a", "home": "Saint Cloud", "homeLogo": "saint-cloud.png", "homeBg": "#0284c7", "spread": "CHEYENNE MOUNTAIN -14.5", "ou": "62.5" },
+        { "away": "Ohio State", "awayLogo": "IMG_6659.png", "awayBg": "#111827", "home": "Eastern Iowa", "homeLogo": "eastern-iowa.png", "homeBg": "#eab308", "spread": "OHIO STATE -7.5", "ou": "48.5" },
+        { "away": "High Plains", "awayLogo": "high-plain.png", "awayBg": "#c2410c", "home": "Oregon", "homeLogo": "IMG_6660.png", "homeBg": "#14532d", "spread": "OREGON -3.5", "ou": "44.5" },
+        { "away": "Idaho Highland", "awayLogo": "idaho-highland.png", "awayBg": "#4a2545", "home": "UCLA", "homeLogo": "IMG_6664.png", "homeBg": "#1d4ed8", "spread": "UCLA -1.5", "ou": "72.5" },
+        { "away": "Manitoba Tech", "awayLogo": "manitoba-tech.png", "awayBg": "#1e1b4b", "home": "Illinois", "homeLogo": "IMG_6650.png", "homeBg": "#c2410c", "spread": "MANITOBA TECH -6.5", "ou": "49.5" }
+      ],
+      "MCAA": [
+        { "away": "USC", "awayLogo": "IMG_6665.png", "awayBg": "#881337", "home": "North Platte", "homeLogo": "north-platte.png", "homeBg": "#991b1b", "spread": "USC -3.5", "ou": "55.5" },
+        { "away": "Ozark State", "awayLogo": "ozark-state.png", "awayBg": "#14532d", "home": "Rutgers", "homeLogo": "IMG_6663.png", "homeBg": "#991b1b", "spread": "RUTGERS -21.5", "ou": "61.5" },
+        { "away": "Park City", "awayLogo": "park-city.png", "awayBg": "#c2410c", "home": "Menomonee", "homeLogo": "monomonee.png", "homeBg": "#0f2942", "spread": "PARK CITY -6.5", "ou": "64.5" },
+        { "away": "Rutgers", "awayLogo": "IMG_6663.png", "awayBg": "#991b1b", "home": "Saskatchewan", "homeLogo": "saskatchewan.png", "homeBg": "#14532d", "spread": "SASKATCHEWAN -2.5", "ou": "54.5" },
+        { "away": "UM-Flathead", "awayLogo": "um-flathead.png", "awayBg": "#d97706", "home": "Michigan State", "homeLogo": "IMG_6655.png", "homeBg": "#14532d", "spread": "MICHIGAN STATE -3.5", "ou": "52.5" }
+      ]
+    },
+  "podcast": {
+    "tag": "EPISODE 1 • YEAR 3 RECAP",
+    "title": "The Deep Dive: How Winless Flathead Shocked Wisconsin",
+    "description": "Jason & Becca break down Week 1 upsets, press conferences, and next week's betting lines.",
+    "audioFile": "How_Winless_Flathead_Shocked_Wisconsin.mp3"
+  }
+}
      "podcast": {
       "tag": "EPISODE 1 • YEAR 3 RECAP",
       "title": "The Deep Dive: How Winless Flathead Shocked Wisconsin",
