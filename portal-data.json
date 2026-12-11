@@ -363,19 +363,10 @@
       { "away": "UM-Flathead", "awayLogo": "um-flathead.png", "awayBg": "#d97706", "home": "Michigan State", "homeLogo": "IMG_6655.png", "homeBg": "#14532d", "spread": "MICHIGAN STATE -3.5", "ou": "52.5" }
     ]
   },
-     "podcast": [
-    {
-      "episode": 2,
-      "tag": "EPISODE 2 • YEAR 3 RECAP",
-      "title": "Week 0 MCAA Upsets Stun MDSFL",
-      "description": "Part 2 of Week 0 action",
-      "spotifyUrl": "https://open.spotify.com/episode/5PTTE6n4WChsmg3dhVlE3P"
-    },
-    {
-      "episode": 1,
-      "tag": "EPISODE 1 • YEAR 3 RECAP",
-      "title": "The Deep Dive: How Winless Flathead Shocked Wisconsin",
-      "description": "Jason & Becca break down Week 1 upsets, press conferences, and next week's betting lines.",
-      "audioFile": "How_Winless_Flathead_Shocked_Wisconsin.mp3"
-    }
-  ] 
+  "podcast": {
+    "tag": "EPISODE 1 • YEAR 3 RECAP",
+    "title": "The Deep Dive: How Winless Flathead Shocked Wisconsin",
+    "description": "Jason & Becca break down Week 1 upsets, press conferences, and next week's betting lines.",
+    "audioFile": "How_Winless_Flathead_Shocked_Wisconsin.mp3"
+  }
+}
