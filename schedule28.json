@@ -268,6 +268,17 @@
         "ctaUrl": "#recap"
       },
       {
+        "away": "Gardner State",
+        "home": "Notre Sainte",
+        "day": "SAT",
+        "status": "TBD",
+        "score": "",
+        "gotw": false,
+        "recapNote": "",
+        "ctaLabel": "Stream on YouTube",
+        "ctaUrl": "#recap"
+      }, 
+      {
         "away": "UM Flathead",
         "home": "Michigan State",
         "day": "SAT",
