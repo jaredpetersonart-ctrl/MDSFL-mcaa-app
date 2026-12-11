@@ -339,7 +339,6 @@
             color: #0f172a;
         }
 
-        /* Trophy / Rival Archive Card */
         .trophy-card {
             background: var(--bg-card);
             border-radius: 18px;
@@ -436,7 +435,6 @@
             color: #0f172a;
         }
 
-        /* Betting Matchup Cards */
         .betting-board-grid {
             display: flex;
             flex-direction: column;
@@ -807,7 +805,6 @@
     </style>
 </head>
 <body>
-
 <div class="app-shell">
 
     <header class="header-top">
@@ -942,7 +939,7 @@
                 <p id="podcast-ep-desc" style="margin-bottom: 12px;">Weekly recaps, dynasty power rankings, and press conference breakdowns.</p>
 
                 <audio id="podcast-audio-player" controls preload="metadata" src="How_Winless_Flathead_Shocked_Wisconsin.mp3" style="width: 100%; height: 40px; margin-bottom: 12px; border-radius: 8px;">
-                    <source id="podcast-audio-src" src="How_Winless_Flathead_Shocked_Wisconsin.mp3" type="audio/mp4">
+                    <source id="podcast-audio-src" src="How_Winless_Flathead_Shocked_Wisconsin.mp3" type="audio/mpeg">
                     Your browser does not support the audio element.
                 </audio>
 
@@ -968,7 +965,7 @@
         <div id="tab-schedule" class="view-pane">
             <div class="schedule-top-row">
                 <h2 class="section-title" id="schedule-heading">League Schedule</h2>
-                <span class="week-badge" id="schedule-week-badge">WEEK 0</span>
+                <span class="week-badge" id="schedule-week-badge">WEEK 1</span>
             </div>
 
             <div class="week-pills" id="schedule-week-pills"></div>
@@ -1448,6 +1445,13 @@
     let currentWeek = 1;
     let activeModalTeam = null;
 
+    function setTextIfPresent(id, text) {
+        const el = document.getElementById(id);
+        if (el && text !== undefined && text !== null) {
+            el.textContent = text;
+        }
+    }
+
     function applyAdminAccess() {
         const params = new URLSearchParams(window.location.search);
         if (params.get('admin') === '1') {
@@ -1618,13 +1622,35 @@
         });
     }
 
+    function parseJsonWithCleanup(rawText) {
+        try {
+            return JSON.parse(rawText);
+        } catch (_) {
+            const cleaned = rawText.replace(/,\s*([\]}])/g, '$1');
+            return JSON.parse(cleaned);
+        }
+    }
+
+    function renderAllCurrentViews(league = currentLeague, week = currentWeek) {
+        applyHomeHeadlines(league);
+        renderHomeFeaturedMatchup(league);
+        renderPowerRankings();
+        renderPressConferences();
+        renderWeekPills();
+        renderTeamsGrid(league);
+        renderScheduleGames(league, week);
+        renderTrophyArchives(league);
+        renderBettingBoard(league);
+    }
+
     async function loadPortalJson() {
         try {
             const response = await fetch('./portal-data.json?v=' + Date.now());
             if (!response.ok) {
                 throw new Error('HTTP ' + response.status);
             }
-            const data = await response.json();
+            const rawText = await response.text();
+            const data = parseJsonWithCleanup(rawText);
             if (!data || typeof data !== 'object') return;
 
             if (data.home) HOME_DATA = data.home;
@@ -1633,11 +1659,14 @@
             if (data.teams) TEAMS_DATA = data.teams;
             if (data.trophies) TROPHY_GAMES_DATA = data.trophies;
             if (data.betting) BETTING_LINES_DATA = data.betting;
-            if (data.podcast) {
-                if (data.podcast.tag) document.getElementById('podcast-ep-tag').textContent = data.podcast.tag;
-                if (data.podcast.title) document.getElementById('podcast-ep-title').textContent = data.podcast.title;
-                if (data.podcast.description) document.getElementById('podcast-ep-desc').textContent = data.podcast.description;
-                if (data.podcast.spotifyUrl) document.getElementById('podcast-spotify-link').href = data.podcast.spotifyUrl;
+            if (data.podcast && typeof data.podcast === 'object') {
+                setTextIfPresent('podcast-ep-tag', data.podcast.tag);
+                setTextIfPresent('podcast-ep-title', data.podcast.title);
+                setTextIfPresent('podcast-ep-desc', data.podcast.description);
+                const spotifyLink = document.getElementById('podcast-spotify-link');
+                if (spotifyLink && data.podcast.spotifyUrl) {
+                    spotifyLink.href = data.podcast.spotifyUrl;
+                }
                 if (data.podcast.audioFile) {
                     const player = document.getElementById('podcast-audio-player');
                     const sourceEl = document.getElementById('podcast-audio-src');
@@ -1649,16 +1678,10 @@
                 }
             }
 
-            applyHomeHeadlines(currentLeague);
-            renderHomeFeaturedMatchup(currentLeague);
-            renderPowerRankings();
-            renderPressConferences();
-            renderTeamsGrid(currentLeague);
-            renderScheduleGames(currentLeague, currentWeek);
-            renderTrophyArchives(currentLeague);
-            renderBettingBoard(currentLeague);
+            renderAllCurrentViews(currentLeague, currentWeek);
 
-            if (activeModalTeam && document.getElementById('team-modal').style.display === 'flex') {
+            const teamModal = document.getElementById('team-modal');
+            if (activeModalTeam && teamModal && teamModal.style.display === 'flex') {
                 const refreshed = findTeamInfo(activeModalTeam.league, activeModalTeam.team.name || activeModalTeam.team.short);
                 activeModalTeam.team = refreshed;
                 openTeamModal(activeModalTeam.league, (TEAMS_DATA[activeModalTeam.league] || []).indexOf(refreshed));
@@ -1674,11 +1697,13 @@
             if (!response.ok) {
                 throw new Error('HTTP ' + response.status);
             }
-            const data = await response.json();
+            const rawText = await response.text();
+            const data = parseJsonWithCleanup(rawText);
             if (data && (data.MDSFL || data.MCAA)) {
                 SCHEDULE_DATA = data;
                 renderScheduleGames(currentLeague, currentWeek);
-                if (activeModalTeam && document.getElementById('team-modal').style.display === 'flex') {
+                const teamModal = document.getElementById('team-modal');
+                if (activeModalTeam && teamModal && teamModal.style.display === 'flex') {
                     renderTeamScheduleInModal(activeModalTeam.league, activeModalTeam.team);
                 }
             }
@@ -1691,8 +1716,8 @@
         const target = (teamLabel || '').trim().toLowerCase();
         const allTeams = [...(TEAMS_DATA[league] || []), ...(TEAMS_DATA.MDSFL || []), ...(TEAMS_DATA.MCAA || [])];
         return allTeams.find(t =>
-            t.short.toLowerCase() === target ||
-            t.name.toLowerCase() === target ||
+            (t.short && t.short.toLowerCase() === target) ||
+            (t.name && t.name.toLowerCase() === target) ||
             (t.mascot && t.mascot.toLowerCase() === target)
         ) || { short: teamLabel, name: teamLabel, record: '0-0', helmet: '' };
     }
@@ -1892,19 +1917,12 @@
 
     function switchLeague(league) {
         currentLeague = league;
-        document.getElementById('btn-mdsfl').classList.toggle('active', league === 'MDSFL');
-        document.getElementById('btn-mcaa').classList.toggle('active', league === 'MCAA');
-        document.getElementById('teams-dir-title').textContent = league + ' Programs';
-        document.getElementById('archives-league-badge').textContent = league;
+        document.getElementById('btn-mdsfl')?.classList.toggle('active', league === 'MDSFL');
+        document.getElementById('btn-mcaa')?.classList.toggle('active', league === 'MCAA');
+        setTextIfPresent('teams-dir-title', league + ' Programs');
+        setTextIfPresent('archives-league-badge', league);
 
-        applyHomeHeadlines(league);
-        renderHomeFeaturedMatchup(league);
-        renderPowerRankings();
-        renderPressConferences();
-        renderTeamsGrid(league);
-        renderScheduleGames(league, currentWeek);
-        renderTrophyArchives(league);
-        renderBettingBoard(league);
+        renderAllCurrentViews(league, currentWeek);
     }
 
     function clearTopSubTabs() {
@@ -1960,7 +1978,7 @@
 
     function selectWeek(week) {
         currentWeek = week;
-        document.getElementById('schedule-week-badge').textContent = 'WEEK ' + week;
+        setTextIfPresent('schedule-week-badge', 'WEEK ' + week);
         renderWeekPills();
         renderScheduleGames(currentLeague, currentWeek);
     }
@@ -2195,26 +2213,27 @@
             helmetEl.alt = `${team.name} helmet`;
         }
 
-        document.getElementById('modal-team-league').textContent = league;
-        document.getElementById('modal-team-name').textContent = team.name;
-        document.getElementById('modal-team-coach').textContent = 'HC: ' + team.coach;
-        document.getElementById('modal-team-meta').textContent = `Record: ${team.record} • Scheme: ${team.scheme}`;
-        document.getElementById('modal-team-notes').textContent = team.notes;
+        setTextIfPresent('modal-team-league', league);
+        setTextIfPresent('modal-team-name', team.name);
+        setTextIfPresent('modal-team-coach', 'HC: ' + team.coach);
+        setTextIfPresent('modal-team-meta', `Record: ${team.record} • Scheme: ${team.scheme}`);
+        setTextIfPresent('modal-team-notes', team.notes);
 
         renderTeamScheduleInModal(league, team);
-        document.getElementById('team-modal').style.display = 'flex';
+        const modalEl = document.getElementById('team-modal');
+        if (modalEl) modalEl.style.display = 'flex';
     }
 
     function closeTeamModal(e) {
-        if (!e || e.target === document.getElementById('team-modal')) {
-            document.getElementById('team-modal').style.display = 'none';
+        const modalEl = document.getElementById('team-modal');
+        if (!e || e.target === modalEl) {
+            if (modalEl) modalEl.style.display = 'none';
         }
     }
 
     async function copyNotebookBrief() {
         let brief = `=== MDSFL & MCAA DYNASTY BRIEF (WEEK ${currentWeek}) ===\n\n`;
 
-        // 1. Featured Matchups & Headlines
         ["MDSFL", "MCAA"].forEach(league => {
             const home = HOME_DATA[league];
             if (home) {
@@ -2224,7 +2243,6 @@
             }
         });
 
-        // 2. Current Week Results & Next Week Preview (Deduplicated, GOTW & Trophy Aware)
         const teamLeagueMap = getTeamLeagueMap();
         [currentWeek, currentWeek + 1].forEach((wk, stepIdx) => {
             if (wk > 13) return;
@@ -2260,7 +2278,6 @@
             brief += "\n";
         });
 
-        // 3. Betting Lines & Podcast Picks
         ["MDSFL", "MCAA"].forEach(league => {
             const lines = BETTING_LINES_DATA[league] || [];
             if (lines.length) {
@@ -2274,7 +2291,6 @@
             }
         });
 
-        // 4. Team Directory, Coaches & Current Records
         ["MCAA", "MDSFL"].forEach(league => {
             const teams = TEAMS_DATA[league] || [];
             if (teams.length) {
@@ -2288,7 +2304,6 @@
             }
         });
 
-        // 5. Rivalry & Trophy Games Archive
         ["MDSFL", "MCAA"].forEach(league => {
             const trophies = TROPHY_GAMES_DATA[league] || [];
             if (trophies.length) {
@@ -2302,7 +2317,6 @@
             }
         });
 
-        // 6. Power Rankings
         ["MDSFL", "MCAA"].forEach(league => {
             const rank = RANKINGS_DATA[league];
             if (rank) {
@@ -2317,7 +2331,6 @@
             }
         });
 
-        // 7. Press Conferences (including external .txt files)
         brief += "=== OFFICIAL PRESS CONFERENCES ===\n";
         for (const p of PRESS_DATA) {
             let fullText = p.body;
@@ -2353,17 +2366,8 @@
         }
     }
 
-    // Initialize admin toggle and fallbacks immediately, then hydrate from JSON files
     applyAdminAccess();
-    applyHomeHeadlines(currentLeague);
-    renderHomeFeaturedMatchup(currentLeague);
-    renderPowerRankings();
-    renderPressConferences();
-    renderWeekPills();
-    renderTeamsGrid(currentLeague);
-    renderScheduleGames(currentLeague, currentWeek);
-    renderTrophyArchives(currentLeague);
-    renderBettingBoard(currentLeague);
+    renderAllCurrentViews(currentLeague, currentWeek);
 
     loadPortalJson();
     loadScheduleJson();
