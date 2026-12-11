@@ -1,2396 +1,1341 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>MDSFL &amp; MCAA - Dynasty Portal</title>
-
-    <!-- PWA & Mobile Web App Capabilities -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Dynasty Portal">
-    <meta name="theme-color" content="#0b0e14">
-
-    <!-- Google Fonts & FontAwesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        :root {
-            --bg-main: #0b0e14;
-            --bg-card: #151a23;
-            --bg-card-border: #222938;
-            --accent-blue: #38bdf8;
-            --accent-gold: #f59e0b;
-            --text-primary: #f8fafc;
-            --text-muted: #94a3b8;
-            --nav-bg: rgba(11, 14, 20, 0.95);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-user-select: none;
-            font-family: 'Inter', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        .app-shell {
-            width: 100%;
-            max-width: 480px;
-            min-height: 100vh;
-            background-color: #0d1117;
-            position: relative;
-            padding-bottom: 75px;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .header-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 16px;
-            background: var(--nav-bg);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .header-icon-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: #1a202c;
-            border: 1px solid var(--bg-card-border);
-            color: var(--text-primary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
-        }
-
-        .header-icon-btn:active {
-            transform: scale(0.92);
-        }
-
-        .live-audio-btn {
-            background: rgba(220, 38, 38, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            color: #ef4444;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            letter-spacing: 0.5px;
-        }
-
-        .live-pulse {
-            width: 8px;
-            height: 8px;
-            background-color: #ef4444;
-            border-radius: 50%;
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(1.2); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-
-        .league-toggle-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .toggle-label {
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-            margin-bottom: 3px;
-            font-weight: 600;
-        }
-
-        .league-toggle {
-            display: flex;
-            background: #12161f;
-            border-radius: 20px;
-            padding: 3px;
-            border: 1px solid var(--bg-card-border);
-        }
-
-        .toggle-btn {
-            padding: 4px 14px;
-            border-radius: 16px;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .toggle-btn.active {
-            background: #38bdf8;
-            color: #0f172a;
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
-        }
-
-        .sub-nav {
-            display: flex;
-            overflow-x: auto;
-            background: #11151d;
-            padding: 8px 12px;
-            gap: 8px;
-            border-bottom: 1px solid var(--bg-card-border);
-            scrollbar-width: none;
-        }
-
-        .sub-nav::-webkit-scrollbar {
-            display: none;
-        }
-
-        .sub-tab {
-            padding: 6px 14px;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-decoration: none;
-            white-space: nowrap;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid transparent;
-        }
-
-        .sub-tab.active {
-            color: #ffffff;
-            background: rgba(56, 189, 248, 0.12);
-            border-color: rgba(56, 189, 248, 0.3);
-        }
-
-        .content-area {
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .view-pane {
-            display: none;
-        }
-
-        .view-pane.active {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .hero-card {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid var(--bg-card-border);
-        }
-
-        .hero-image-wrap {
-            position: relative;
-            width: 100%;
-            height: 220px;
-            overflow: hidden;
-        }
-
-        .hero-image-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .matchup-card {
-            background: var(--bg-card);
-            border-radius: 16px;
-            border: 1px solid var(--bg-card-border);
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .matchup-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .matchup-teams {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 6px 0;
-        }
-
-        .team-block {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            width: 35%;
-        }
-
-        .matchup-helmet-img {
-            width: 72px;
-            height: 58px;
-            object-fit: contain;
-            display: block;
-        }
-
-        .home-helmet-img {
-            transform: scaleX(-1);
-        }
-
-        img.home-helmet-img.has-left-asset {
-            transform: none;
-        }
-
-        .team-name {
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-align: center;
-        }
-
-        .team-record {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .matchup-status {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            text-align: center;
-        }
-
-        .status-badge {
-            font-size: 0.8rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            color: var(--text-primary);
-            text-transform: uppercase;
-        }
-
-        .status-score {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: var(--text-primary);
-            letter-spacing: 0.5px;
-            margin-top: 2px;
-        }
-
-        .recap-btn {
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            color: var(--accent-blue);
-            padding: 11px 14px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-align: center;
-            text-decoration: none;
-            display: block;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .recap-btn:active {
-            background: var(--accent-blue);
-            color: #0f172a;
-        }
-
-        /* Trophy / Rival Archive Card */
-        .trophy-card {
-            background: var(--bg-card);
-            border-radius: 18px;
-            border: 1px solid var(--bg-card-border);
-            padding: 16px 14px 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .trophy-stage {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: start;
-            gap: 8px;
-        }
-
-        .trophy-team-col {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .trophy-helmet-img {
-            width: 82px;
-            height: 66px;
-            object-fit: contain;
-            display: block;
-        }
-
-        .trophy-team-name {
-            font-family: 'Teko', sans-serif;
-            font-size: 1.45rem;
-            line-height: 1;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            color: var(--text-primary);
-            text-align: center;
-        }
-
-        .trophy-center-col {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            min-width: 116px;
-        }
-
-        .trophy-img {
-            width: 82px;
-            height: 64px;
-            object-fit: contain;
-            display: block;
-            margin-bottom: 2px;
-        }
-
-        .trophy-final-label {
-            font-size: 0.76rem;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            color: #e2e8f0;
-            text-transform: uppercase;
-        }
-
-        .trophy-score {
-            font-family: 'Teko', sans-serif;
-            font-size: 2.1rem;
-            line-height: 0.95;
-            letter-spacing: 0.5px;
-            color: var(--text-primary);
-        }
-
-        .trophy-banner-btn {
-            width: 100%;
-            background: rgba(14, 74, 110, 0.45);
-            border: 1px solid rgba(56, 189, 248, 0.55);
-            color: var(--accent-blue);
-            padding: 11px 14px;
-            border-radius: 10px;
-            font-family: 'Teko', sans-serif;
-            font-size: 1.35rem;
-            line-height: 1;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .trophy-banner-btn:active {
-            background: var(--accent-blue);
-            color: #0f172a;
-        }
-
-        /* Betting Matchup Cards */
-        .betting-board-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .bet-matchup-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .bet-matchup-card {
-            width: 100%;
-            background: #0c0e12;
-            border: 2px solid #1e2530;
-            border-radius: 14px;
-            padding: 8px 8px 10px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-        }
-
-        .bet-logos-stage {
-            position: relative;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .bet-logo-panel {
-            position: relative;
-            height: 124px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-            overflow: hidden;
-            background: var(--panel-bg, #1c2432);
-        }
-
-        .bet-logo-panel img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transform: scale(1.16);
-            filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.55));
-        }
-
-        .bet-logo-panel.home-panel img {
-            transform: scaleX(-1.16) scaleY(1.16);
-        }
-
-        .bet-logo-panel.home-panel img.has-left-asset {
-            transform: scale(1.16);
-        }
-
-        .bet-ou-badge {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 3;
-            background: #0b0d11;
-            color: #ffffff;
-            border: 2px solid #ffffff;
-            border-radius: 6px;
-            padding: 3px 7px;
-            text-align: center;
-            line-height: 1.05;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
-        }
-
-        .bet-ou-label {
-            display: block;
-            font-family: 'Teko', sans-serif;
-            font-size: 0.72rem;
-            letter-spacing: 0.8px;
-            color: #cbd5e1;
-        }
-
-        .bet-ou-val {
-            display: block;
-            font-family: 'Teko', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .bet-matchup-line {
-            margin-top: 8px;
-            font-family: 'Teko', sans-serif;
-            font-size: 1.15rem;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            color: #ffffff;
-            text-align: center;
-            line-height: 1.1;
-        }
-
-        .bet-pick-bar {
-            width: 88%;
-            height: 22px;
-            background: #f1f5f9;
-            border-radius: 0 0 10px 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Teko', sans-serif;
-            font-size: 0.95rem;
-            letter-spacing: 0.5px;
-            color: #0f172a;
-            cursor: pointer;
-            user-select: none;
-            transition: background 0.15s ease, color 0.15s ease;
-        }
-
-        .bet-pick-bar.has-pick {
-            background: #38bdf8;
-            color: #061018;
-            font-weight: 700;
-        }
-
-        .schedule-top-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .week-badge {
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            color: var(--accent-blue);
-            padding: 4px 10px;
-            border-radius: 8px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        .week-pills {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding: 2px 0 4px;
-            scrollbar-width: none;
-        }
-
-        .week-pills::-webkit-scrollbar {
-            display: none;
-        }
-
-        .week-pill {
-            padding: 7px 14px;
-            border-radius: 12px;
-            background: #141923;
-            border: 1px solid var(--bg-card-border);
-            color: var(--text-muted);
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.2s ease;
-        }
-
-        .week-pill.active {
-            color: var(--text-primary);
-            background: rgba(56, 189, 248, 0.12);
-            border-color: var(--accent-blue);
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
-        }
-
-        .gotw-label {
-            text-align: center;
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 1.4px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            margin-bottom: 2px;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 4px;
-        }
-
-        .section-title {
-            font-family: 'Teko', sans-serif;
-            font-size: 1.8rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .more-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--bg-card-border);
-            color: var(--text-muted);
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .headline-card {
-            background: var(--bg-card);
-            border-radius: 16px;
-            border: 1px solid var(--bg-card-border);
-            overflow: hidden;
-        }
-
-        .headline-img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-        }
-
-        .headline-video {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            object-fit: cover;
-            display: block;
-            background: #000;
-        }
-
-        .headline-body {
-            padding: 12px;
-        }
-
-        .headline-tag {
-            font-size: 0.65rem;
-            font-weight: 700;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .headline-text {
-            font-size: 0.95rem;
-            font-weight: 700;
-            margin-top: 4px;
-            line-height: 1.3;
-        }
-
-        .presser-transcript {
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 0.84rem;
-            color: var(--text-muted);
-            line-height: 1.55;
-            white-space: pre-line;
-        }
-
-        .ranking-list {
-            margin-top: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .ranking-item {
-            padding: 10px 12px;
-            border-radius: 10px;
-            background: #11151d;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .ranking-item-header {
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            line-height: 1.3;
-        }
-
-        .ranking-item-meta {
-            font-size: 0.74rem;
-            font-weight: 600;
-            color: var(--accent-blue);
-            margin-top: 2px;
-        }
-
-        .ranking-item-body {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            line-height: 1.48;
-            margin-top: 6px;
-        }
-
-        .generic-card {
-            background: var(--bg-card);
-            border-radius: 16px;
-            border: 1px solid var(--bg-card-border);
-            padding: 16px;
-        }
-
-        .generic-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 8px;
-            color: var(--accent-blue);
-        }
-
-        .generic-card p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.4;
-        }
-
-        .external-link-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #1e293b;
-            color: var(--text-primary);
-            padding: 8px 14px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-top: 12px;
-            border: 1px solid var(--bg-card-border);
-        }
-
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            max-width: 480px;
-            height: 65px;
-            background: var(--nav-bg);
-            backdrop-filter: blur(12px);
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            z-index: 100;
-        }
-
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.68rem;
-            font-weight: 600;
-            width: 20%;
-        }
-
-        .nav-item i {
-            font-size: 1.2rem;
-        }
-
-        .nav-item.active {
-            color: var(--accent-blue);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dynasty Portal" />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>MDSFL &amp; MCAA — Dynasty Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-main: #0b0e14;
+      --bg-card: #151a23;
+      --bg-card-elevated: #1c222e;
+      --bg-nav: rgba(14, 18, 26, 0.94);
+      --border: rgba(255, 255, 255, 0.09);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-gold: #f59e0b;
+      --accent-green: #22c55e;
+      --accent-red: #ef4444;
+      --font-display: 'Teko', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px 10px;
+      background: var(--bg-main);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .league-switcher {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .league-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .league-btn.active {
+      background: var(--accent);
+      color: #061018;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--accent-gold);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .admin-pill.visible {
+      display: inline-flex;
+    }
+
+    /* Top Sub-Nav */
+    .sub-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: var(--bg-main);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sub-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sub-tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-main);
+      border-color: var(--text-primary);
+    }
+
+    /* Main Content */
+    .content-area {
+      flex: 1;
+      padding: 16px;
+    }
+
+    .view-pane {
+      display: none;
+    }
+
+    .view-pane.active {
+      display: block;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .hero-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      margin-bottom: 16px;
+    }
+
+    .hero-img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-caption {
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(21, 26, 35, 0.92), var(--bg-card));
+    }
+
+    .tag-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .headline-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .matchup-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background: var(--bg-card-elevated);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #061018;
+      border-color: var(--accent);
+    }
+
+    .btn-gold {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent-gold);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    /* Press Conferences & Rankings */
+    .presser-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .presser-img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .presser-body-text {
+      white-space: pre-line;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .ranking-item {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ranking-item:first-child {
+      border-top: none;
+    }
+
+    .ranking-header {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .ranking-meta {
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      margin: 3px 0 6px;
+    }
+
+    .ranking-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Photos Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .photo-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .photo-tile img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-tile-caption {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Teams Grid */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .team-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .team-helmet {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: var(--bg-card-elevated);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .team-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+    }
+
+    .team-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Schedule & Week Pills */
+    .week-scroller {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .week-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .week-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .week-pill.active {
+      background: var(--accent);
+      color: #061018;
+      border-color: var(--accent);
+    }
+
+    .game-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .game-matchup {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .game-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .status-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-secondary);
+    }
+
+    .status-pill.final {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent-green);
+    }
+
+    /* Betting Board */
+    .bet-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .bet-teams {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .bet-side {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .bet-logo-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .bet-logo-wrap img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    .bet-lines {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Trophies */
+    .trophy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .trophy-helmets {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0;
+    }
+
+    .trophy-helmet-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .trophy-helmet-box img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 50;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .nav-item i {
+      font-size: 1.05rem;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    /* Team Modal */
+    #team-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--accent);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
 </head>
 <body>
-
-<div class="app-shell">
-
+  <div class="app-shell">
     <header class="header-top">
-        <a href="https://www.teepublic.com" target="_blank" rel="noopener" class="header-icon-btn" title="Shop Official Gear">
-            <i class="fa-solid fa-cart-shopping"></i>
-        </a>
-
-        <div class="league-toggle-container">
-            <span class="toggle-label">League Standings</span>
-            <div class="league-toggle">
-                <button type="button" class="toggle-btn active" id="btn-mdsfl" onclick="switchLeague('MDSFL')">MDSFL</button>
-                <button type="button" class="toggle-btn" id="btn-mcaa" onclick="switchLeague('MCAA')">MCAA</button>
-            </div>
+      <div class="brand-block">
+        <div class="brand-title">Dynasty Portal</div>
+        <div class="league-switcher" role="group" aria-label="League Switcher">
+          <button type="button" class="league-btn active" id="btn-league-MDSFL" onclick="setLeague('MDSFL')">MDSFL</button>
+          <button type="button" class="league-btn" id="btn-league-MCAA" onclick="setLeague('MCAA')">MCAA</button>
         </div>
-
-        <a href="https://www.youtube.com/@Midwestdivisionfootball" target="_blank" rel="noopener" class="live-audio-btn">
-            <span class="live-pulse"></span>
-            LIVE STREAM
-        </a>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="admin-pill" id="admin-brief-btn" onclick="copyNotebookBrief()">
+          <i class="fa-solid fa-clipboard-check"></i> Copy Weekly Brief
+        </button>
+      </div>
     </header>
 
-    <nav class="sub-nav">
-        <a href="#home" class="sub-tab active" data-pane="tab-home" onclick="switchSubTab(event, 'tab-home')">Home</a>
-        <a href="#news" class="sub-tab" data-pane="tab-news" onclick="switchSubTab(event, 'tab-news')">News</a>
-        <a href="#videos" class="sub-tab" data-pane="tab-videos" onclick="switchSubTab(event, 'tab-videos')">Videos</a>
-        <a href="#photos" class="sub-tab" data-pane="tab-photos" onclick="switchSubTab(event, 'tab-photos')">Photos</a>
-        <a href="#podcast" class="sub-tab" data-pane="tab-podcast" onclick="switchSubTab(event, 'tab-podcast')">Podcast</a>
+    <nav class="sub-nav" aria-label="Section Navigation">
+      <button type="button" class="sub-tab-btn active" id="sub-home" onclick="switchSubTab('tab-home', 'sub-home')">Home</button>
+      <button type="button" class="sub-tab-btn" id="sub-news" onclick="switchSubTab('tab-news', 'sub-news')">News</button>
+      <button type="button" class="sub-tab-btn" id="sub-videos" onclick="switchSubTab('tab-videos', 'sub-videos')">Videos</button>
+      <button type="button" class="sub-tab-btn" id="sub-photos" onclick="switchSubTab('tab-photos', 'sub-photos')">Photos</button>
+      <button type="button" class="sub-tab-btn" id="sub-podcast" onclick="switchSubTab('tab-podcast', 'sub-podcast')">Podcast</button>
     </nav>
 
     <main class="content-area">
-
-        <div id="tab-home" class="view-pane active">
-            <div class="hero-card">
-                <div class="hero-image-wrap">
-                    <img id="hero-img" src="IMG_6668.png" alt="MDSFL Hero Feature" data-fallbacks="mdsfl-hero.png,idaho-maryland.png" onerror="handleImageFallback(this)">
-                </div>
+      <!-- HOME -->
+      <section id="tab-home" class="view-pane active">
+        <div class="hero-banner">
+          <img id="home-hero-img" class="hero-img" src="./IMG_6668.png" alt="MDSFL Hero Feature" onerror="handleImgFallback(this)" />
+          <div class="hero-caption">
+            <span class="tag-badge" id="home-headline-tag">MDSFL/MCAA GAME OF THE WEEK</span>
+            <h1 class="headline-title" id="home-headline-title">Revenge Tour Starts in Week 0</h1>
+            <img id="home-headline-img" class="hero-img" style="max-height: 210px; margin: 10px 0; border-radius: 10px;" src="./idaho-maryland.png" alt="Featured Matchup" onerror="handleImgFallback(this)" />
+            <div class="matchup-strip">
+              <div>
+                <div style="font-size: 0.76rem; color: var(--text-secondary); text-transform: uppercase;" id="home-matchup-week">Week 0 Matchup</div>
+                <div style="font-weight: 700; font-size: 1rem;" id="home-matchup-teams">Idaho Highland @ Maryland</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span class="status-pill" id="home-matchup-status">TBD</span>
+                <a class="btn btn-primary" id="home-matchup-link" href="#schedule">View</a>
+              </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div id="home-featured-matchup" class="matchup-card"></div>
-
-            <div>
-                <div class="section-header">
-                    <h2 class="section-title">Headlines</h2>
-                    <a href="#news" class="more-btn" onclick="switchSubTab(event, 'tab-news')">MORE <i class="fa-solid fa-chevron-right"></i></a>
-                </div>
-
-                <div class="headline-card">
-                    <img id="headline-img" src="idaho-maryland.png" class="headline-img" alt="Idaho Highland vs. Maryland Week 0 matchup" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
-                    <div class="headline-body">
-                        <span class="headline-tag" id="headline-tag-text">MDSFL/MCAA GAME OF THE WEEK</span>
-                        <div class="headline-text" id="headline-title-text">Revenge Tour Starts in Week 0</div>
-                    </div>
-                </div>
-            </div>
+      <!-- NEWS -->
+      <section id="tab-news" class="view-pane">
+        <div class="section-header">
+          <h2 class="section-title">Press Conferences &amp; Rankings</h2>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <label style="font-size: 0.82rem; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 5px;">
+              Week:
+              <select id="presser-week-filter" onchange="renderPressConferences()" style="background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px;">
+                <option value="all">All Weeks</option>
+                <option value="0" selected>Week 0</option>
+                <option value="1">Week 1</option>
+                <option value="2">Week 2</option>
+                <option value="3">Week 3</option>
+              </select>
+            </label>
+            <label style="font-size: 0.82rem; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 5px; cursor: pointer;">
+              <input type="checkbox" id="presser-hide-covered" checked onchange="renderPressConferences()" />
+              Hide Covered
+            </label>
+            <button type="button" class="btn btn-gold" onclick="copyNotebookBrief()">
+              <i class="fa-solid fa-file-lines"></i> Copy Weekly Brief
+            </button>
+          </div>
         </div>
 
-        <div id="tab-news" class="view-pane">
-            <div class="hero-card">
-                <div class="hero-image-wrap">
-                    <img id="news-hero-img" src="news-hero.png" alt="MDSFL Network News Feature" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
-                </div>
-            </div>
+        <div id="press-conferences-list"></div>
 
-            <div id="power-rankings-container" style="display: flex; flex-direction: column; gap: 16px;"></div>
-
-            <div id="press-conferences-container" style="display: flex; flex-direction: column; gap: 16px;"></div>
-
-            <div class="generic-card">
-                <h3>Wire &amp; Press Conferences</h3>
-                <p>Official statements, coach interviews, and weekly league wire communications.</p>
-            </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="tag-badge" id="rankings-tag">Power Rankings</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.65rem; text-transform: uppercase; margin-bottom: 6px;" id="rankings-title">Preseason Power Rankings</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55;" id="rankings-intro"></p>
+          </div>
+          <div id="power-rankings-list"></div>
         </div>
+      </section>
 
-        <div id="tab-videos" class="view-pane">
-            <div class="headline-card">
-                <video src="purdue-presser.mp4" class="headline-video" controls playsinline preload="metadata"></video>
-                <div class="headline-body">
-                    <span class="headline-tag">Press Conference &bull; Purdue Boilermakers</span>
-                    <div class="headline-text">Purdue Press Conference Clip</div>
-                </div>
-            </div>
-
-            <div class="generic-card">
-                <h3>Highlight Clips</h3>
-                <p>Watch condensed games, top plays of the week, and user submission reels.</p>
-            </div>
+      <!-- VIDEOS -->
+      <section id="tab-videos" class="view-pane">
+        <div class="section-header">
+          <h2 class="section-title">Broadcasts &amp; Highlights</h2>
         </div>
-       
-        <div id="tab-photos" class="view-pane">
-            <div class="headline-card">
-                <img src="spencer-ware.png" class="headline-img" alt="Spencer Ware Attempt" data-fallbacks="spencer-ware.png,IMG_6668.png" onerror="handleImageFallback(this)">
-                <div class="headline-body">
-                    <span class="headline-tag">Game Capture &bull; Who fills Spencer's Shoes?</span>
-                    <div class="headline-text">Big Shoes To Fill</div>
-                </div>
-            </div>
-
-        <div id="tab-photos" class="view-pane">
-            <div class="headline-card">
-                <img src="fieldgoal-attempt.png" class="headline-img" alt="Field Goal Attempt" data-fallbacks="coach-mcdawns.png,IMG_6668.png" onerror="handleImageFallback(this)">
-                <div class="headline-body">
-                    <span class="headline-tag">Game Capture &bull; Special Teams</span>
-                    <div class="headline-text">Field Goal Attempt</div>
-                </div>
-            </div>
-
-            <div class="headline-card">
-                <img src="coach-mcdawns.png" class="headline-img" alt="New UM-Flathead Head Coach Eddie McDawns" data-fallbacks="mcaa-hero.png,IMG_6668.png" onerror="handleImageFallback(this)">
-                <div class="headline-body">
-                    <span class="headline-tag">MCAA Coaching Wire &bull; UM-Flathead</span>
-                    <div class="headline-text">Eddie McDawns takes over as new head coach at UM-Flathead</div>
-                </div>
-            </div>
-
-            <div class="generic-card">
-                <h3>Photo Galleries</h3>
-                <p>Custom graphic showcases, uniform reveals, and game screenshot captures.</p>
-            </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="tag-badge">Live &amp; VOD Archive</span>
+            <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">Game Streams &amp; Recaps</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55;">
+              Check the Schedule tab for game-by-game Twitch and YouTube stream links for each weekly slate.
+            </p>
+          </div>
         </div>
+      </section>
 
-        <div id="tab-podcast" class="view-pane">
-            <div class="headline-card">
-                <img src="deep-dive.png" class="headline-img" alt="The Deep Dive Podcast" data-fallbacks="jason-becca-deep-dive.png,IMG_6668.png" onerror="handleImageFallback(this)">
-                <div class="headline-body">
-                    <span class="headline-tag">Podcast &bull; Featured Show</span>
-                    <div class="headline-text">The Deep Dive</div>
-                </div>
-            </div>
-
-            <div class="headline-card">
-                <img src="jason-becca-deep-dive.png" class="headline-img" alt="Jason and Becca on The Deep Dive" data-fallbacks="deep-dive.png,IMG_6668.png" onerror="handleImageFallback(this)">
-                <div class="headline-body">
-                    <span class="headline-tag">Podcast &bull; Studio Breakdown</span>
-                    <div class="headline-text">Jason &amp; Becca on The Deep Dive</div>
-                </div>
-            </div>
-
-            <div class="generic-card">
-                <span class="headline-tag" id="podcast-ep-tag" style="color: var(--accent-gold);">LATEST EPISODE &bull; YEAR 3</span>
-                <h3 id="podcast-ep-title" style="margin-top: 4px;">The Deep Dive with Jason &amp; Becca</h3>
-                <p id="podcast-ep-desc" style="margin-bottom: 12px;">Weekly recaps, dynasty power rankings, and press conference breakdowns.</p>
-
-                <audio id="podcast-audio-player" controls preload="metadata" src="How_Winless_Flathead_Shocked_Wisconsin.mp3" style="width: 100%; height: 40px; margin-bottom: 12px; border-radius: 8px;">
-                    <source id="podcast-audio-src" src="How_Winless_Flathead_Shocked_Wisconsin.mp3" type="audio/mp4">
-                    Your browser does not support the audio element.
-                </audio>
-
-                <button id="notebook-brief-btn" type="button" onclick="copyNotebookBrief()" class="recap-btn" style="display: none; width: 100%; margin-bottom: 10px; border-color: var(--accent-gold); color: var(--accent-gold); background: rgba(245, 158, 11, 0.12);">
-                    <i class="fa-solid fa-copy"></i> Copy Weekly Brief for NotebookLM
-                </button>
-
-                <a id="podcast-spotify-link" href="https://spotify.com" target="_blank" rel="noopener" class="external-link-btn">
-                    <i class="fa-brands fa-spotify" style="color: #22c55e;"></i> Open in Spotify
-                </a>
-            </div>
+      <!-- PHOTOS -->
+      <section id="tab-photos" class="view-pane">
+        <div class="section-header">
+          <h2 class="section-title">Helmet &amp; Sideline Gallery</h2>
         </div>
+        <div class="photo-grid" id="photos-gallery-grid"></div>
+      </section>
 
-        <div id="tab-teams" class="view-pane">
-            <div class="section-header">
-                <h2 class="section-title" id="teams-dir-title">MDSFL Programs</h2>
-                <span id="teams-dir-count" style="font-size: 0.75rem; color: var(--accent-blue); font-weight: 700;">18 TEAMS</span>
-            </div>
-
-            <div id="teams-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;"></div>
+      <!-- PODCAST -->
+      <section id="tab-podcast" class="view-pane">
+        <div class="section-header">
+          <h2 class="section-title">The Deep Dive Podcast</h2>
         </div>
-
-        <div id="tab-schedule" class="view-pane">
-            <div class="schedule-top-row">
-                <h2 class="section-title" id="schedule-heading">League Schedule</h2>
-                <span class="week-badge" id="schedule-week-badge">WEEK 0</span>
-            </div>
-
-            <div class="week-pills" id="schedule-week-pills"></div>
-
-            <div id="schedule-games-list" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        <div class="card">
+          <div class="card-body">
+            <span class="tag-badge" id="podcast-tag">EPISODE 1 • YEAR 3 RECAP</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.75rem; text-transform: uppercase; margin-bottom: 6px;" id="podcast-title">The Deep Dive: How Winless Flathead Shocked Wisconsin</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px;" id="podcast-desc">Jason &amp; Becca break down Week 1 upsets, press conferences, and next week's betting lines.</p>
+            <audio id="podcast-audio" controls preload="none" style="width: 100%; border-radius: 8px;">
+              <source id="podcast-audio-src" src="./How_Winless_Flathead_Shocked_Wisconsin.mp3" type="audio/mpeg" />
+              Your browser does not support the audio element.
+            </audio>
+          </div>
         </div>
+      </section>
 
-        <div id="tab-betting" class="view-pane">
-            <div class="generic-card">
-                <h3>Prop Betting &amp; Lines</h3>
-                <p>Weekly game lines, over/under totals, and tap a pick bar below any card to toggle your pick.</p>
-            </div>
-
-            <div id="betting-board-list" class="betting-board-grid"></div>
+      <!-- TEAMS -->
+      <section id="tab-teams" class="view-pane">
+        <div class="section-header">
+          <h2 class="section-title" id="teams-heading">Teams</h2>
         </div>
+        <div class="teams-grid" id="teams-grid"></div>
+      </section>
 
-        <div id="tab-more" class="view-pane">
-            <div class="section-header">
-                <h2 class="section-title" id="archives-heading">League History &amp; Archives</h2>
-                <span id="archives-league-badge" class="week-badge">MDSFL</span>
-            </div>
-
-            <div id="trophy-archives-list" style="display: flex; flex-direction: column; gap: 14px;"></div>
-
-            <div class="generic-card">
-                <h3>Past Champions &amp; League Records</h3>
-                <p>Season titleholders, award winners, rulebook records, and dynasty archives.</p>
-            </div>
+      <!-- SCHEDULE -->
+      <section id="tab-schedule" class="view-pane">
+        <div class="section-header">
+          <h2 class="section-title" id="schedule-heading">Schedule</h2>
         </div>
+        <div class="week-scroller" id="schedule-week-pills"></div>
+        <div id="schedule-games-list"></div>
+      </section>
 
+      <!-- BETTING -->
+      <section id="tab-betting" class="view-pane">
+        <div class="section-header">
+          <h2 class="section-title" id="betting-heading">Betting Lines</h2>
+        </div>
+        <div id="betting-board-list"></div>
+      </section>
+
+      <!-- MORE (TROPHIES & ARCHIVES) -->
+      <section id="tab-more" class="view-pane">
+        <div class="section-header">
+          <h2 class="section-title" id="trophies-heading">Rivalry Trophies</h2>
+        </div>
+        <div id="trophy-archives-list"></div>
+      </section>
     </main>
 
-    <nav class="bottom-nav">
-        <a href="#home" class="nav-item active" id="bnav-home" onclick="switchBottomNav(event, 'tab-home', 'bnav-home')">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-        </a>
-        <a href="#teams" class="nav-item" id="bnav-teams" onclick="switchBottomNav(event, 'tab-teams', 'bnav-teams')">
-            <i class="fa-solid fa-users"></i>
-            <span>Team</span>
-        </a>
-        <a href="#schedule" class="nav-item" id="bnav-schedule" onclick="switchBottomNav(event, 'tab-schedule', 'bnav-schedule')">
-            <i class="fa-solid fa-calendar-days"></i>
-            <span>Schedule</span>
-        </a>
-        <a href="#betting" class="nav-item" id="bnav-betting" onclick="switchBottomNav(event, 'tab-betting', 'bnav-betting')">
-            <i class="fa-solid fa-ticket"></i>
-            <span>Betting</span>
-        </a>
-        <a href="#more" class="nav-item" id="bnav-more" onclick="switchBottomNav(event, 'tab-more', 'bnav-more')">
-            <i class="fa-solid fa-ellipsis"></i>
-            <span>More</span>
-        </a>
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <a href="#home" class="nav-item active" id="bnav-home" onclick="switchBottomNav(event, 'tab-home', 'bnav-home')">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+      <a href="#teams" class="nav-item" id="bnav-teams" onclick="switchBottomNav(event, 'tab-teams', 'bnav-teams')">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Team</span>
+      </a>
+      <a href="#schedule" class="nav-item" id="bnav-schedule" onclick="switchBottomNav(event, 'tab-schedule', 'bnav-schedule')">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Schedule</span>
+      </a>
+      <a href="#betting" class="nav-item" id="bnav-betting" onclick="switchBottomNav(event, 'tab-betting', 'bnav-betting')">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Betting</span>
+      </a>
+      <a href="#more" class="nav-item" id="bnav-more" onclick="switchBottomNav(event, 'tab-more', 'bnav-more')">
+        <i class="fa-solid fa-trophy"></i>
+        <span>More</span>
+      </a>
     </nav>
 
-    <div id="team-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 200; align-items: center; justify-content: center; padding: 16px;" onclick="closeTeamModal(event)">
-        <div class="generic-card" style="width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; position: relative; border-color: var(--accent-blue);" onclick="event.stopPropagation()">
-            <button type="button" onclick="closeTeamModal()" style="position: absolute; top: 12px; right: 12px; background: #1e293b; color: var(--text-primary); border: 1px solid var(--bg-card-border); border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-weight: 700;">X</button>
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding-right: 36px;">
-                <img id="modal-team-helmet" src="" alt="" style="width: 56px; height: 46px; object-fit: contain; flex-shrink: 0;">
-                <div>
-                    <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-gold); font-weight: 700;" id="modal-team-league">MCAA</div>
-                    <h3 id="modal-team-name" style="font-size: 1.35rem; margin-top: 2px; margin-bottom: 0;">Team Name</h3>
-                </div>
-            </div>
-            <p id="modal-team-coach" style="color: var(--text-primary); font-weight: 600; margin-bottom: 6px;">HC: TBD</p>
-            <p id="modal-team-meta" style="margin-bottom: 8px;">Record: 0-0 &bull; Scheme: Pro Style</p>
-            <p id="modal-team-notes">Dynasty program profile and weekly scouting notes.</p>
-
-            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--bg-card-border);">
-                <div style="font-size: 0.72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-blue); margin-bottom: 8px;">
-                    Full Season Schedule (WK 0–13)
-                </div>
-                <div id="modal-team-schedule" style="display: flex; flex-direction: column; gap: 6px;"></div>
-            </div>
-        </div>
+    <div id="team-modal" onclick="closeTeamModal(event)">
+      <div class="modal-panel" id="team-modal-content" onclick="event.stopPropagation()"></div>
     </div>
 
-</div>
+    <div class="toast" id="portal-toast"></div>
+  </div>
 
-<script>
-    const LEFT_FACING_HELMETS = new Set([
-        "IMG_6657.png",
-        "IMG_6658.png",
-        "IMG_6661.png",
-        "IMG_6666.png",
-        "IMG_6664.png",
-        "IMG_6663.png",
-        "IMG_6653.png",
-        "saint-cloud.png",
-        "um-flathead.png"
-    ]);
-
-    const HIDDEN_TEAM_TAB_NAMES = new Set([
-        "notre dame",
-        "iowa state",
-        "boise state",
-        "north dakota state",
-        "unlv",
-        "missouri"
-    ]);
-
-    const FALLBACK_HOME_DATA = {
-        MDSFL: {
-            heroImg: "IMG_6668.png",
-            heroAlt: "MDSFL Hero Feature",
-            heroFallbacks: ["mdsfl-hero.png", "idaho-maryland.png"],
-            headlineImg: "idaho-maryland.png",
-            headlineAlt: "Idaho Highland vs. Maryland Week 0 matchup",
-            headlineFallbacks: ["IMG_6668.png"],
-            headlineTag: "MDSFL/MCAA GAME OF THE WEEK",
-            headlineTitle: "Revenge Tour Starts in Week 0",
-            featuredMatchup: { weekLabel: "Week 0 Matchup", away: "Idaho Highland", home: "Maryland", status: "FINAL OT", score: "23-26", recapUrl: "#schedule" }
+  <script>
+    const PORTAL_STATE = {
+      league: 'MDSFL',
+      week: '0',
+      activeTab: 'tab-home',
+      isAdmin: new URLSearchParams(window.location.search).get('admin') === '1',
+      data: {
+        home: {
+          MDSFL: {
+            heroImg: 'IMG_6668.png',
+            heroAlt: 'MDSFL Hero Feature',
+            heroFallbacks: ['mdsfl-hero.png', 'idaho-maryland.png'],
+            headlineImg: 'idaho-maryland.png',
+            headlineAlt: 'Idaho Highland vs. Maryland Week 0 matchup',
+            headlineFallbacks: ['IMG_6668.png'],
+            headlineTag: 'MDSFL/MCAA GAME OF THE WEEK',
+            headlineTitle: 'Revenge Tour Starts in Week 0',
+            featuredMatchup: {
+              weekLabel: 'Week 0 Matchup',
+              away: 'Idaho Highland',
+              home: 'Maryland',
+              status: 'TBD',
+              score: '',
+              recapUrl: '#schedule'
+            }
+          },
+          MCAA: {
+            heroImg: 'mcaa-hero.png',
+            heroAlt: 'MCAA Hero Feature',
+            heroFallbacks: ['IMG_6668.png'],
+            headlineImg: 'idaho-maryland.png',
+            headlineAlt: 'MCAA Headline',
+            headlineFallbacks: ['mcaa-hero.png', 'IMG_6668.png'],
+            headlineTag: 'MCAA/MDSFL GAME OF THE WEEK',
+            headlineTitle: 'The Crags Are Looking For Sweet Revenge',
+            featuredMatchup: {
+              weekLabel: 'Week 0 Matchup',
+              away: 'Menomonee',
+              home: 'Saint Cloud',
+              status: 'FINAL',
+              score: '21 - 41',
+              recapUrl: '#more'
+            }
+          }
         },
-        MCAA: {
-            heroImg: "mcaa-hero.png",
-            heroAlt: "MCAA Hero Feature",
-            heroFallbacks: ["IMG_6668.png"],
-            headlineImg: "idaho-maryland.png",
-            headlineAlt: "MCAA Headline",
-            headlineFallbacks: ["mcaa-hero.png", "IMG_6668.png"],
-            headlineTag: "MCAA/MDSFL GAME OF THE WEEK",
-            headlineTitle: "The Crags Are Looking For Sweet Revenge",
-            featuredMatchup: { weekLabel: "Week 0 Matchup", away: "Menomonee", home: "Saint Cloud", status: "FINAL", score: "21 - 41", recapUrl: "#more" }
+        pressConferences: [],
+        powerRankings: {
+          MDSFL: { tag: 'Power Rankings • MDSFL', title: 'MDSFL Power Rankings', intro: '', items: [] },
+          MCAA: { tag: 'Power Rankings • MCAA', title: 'MCAA Power Rankings', intro: '', items: [] }
+        },
+        teams: { MDSFL: [], MCAA: [] },
+        trophies: { MDSFL: [], MCAA: [] },
+        betting: { MDSFL: [], MCAA: [] },
+        podcast: {
+          tag: 'EPISODE 1 • YEAR 3 RECAP',
+          title: 'The Deep Dive: How Winless Flathead Shocked Wisconsin',
+          description: "Jason & Becca break down Week 1 upsets, press conferences, and next week's betting lines.",
+          audioFile: 'How_Winless_Flathead_Shocked_Wisconsin.mp3'
         }
+      },
+      schedule: { MDSFL: {}, MCAA: {} }
     };
 
-    const FALLBACK_RANKINGS_DATA = {
-        MDSFL: {
-            tag: "Power Rankings • MDSFL Year 3 Preseason",
-            title: "PFT’s Year 3 Preseason MDSFL Power Rankings",
-            intro: "The off-season carousel has stopped spinning, the new coaching contracts are inked, and the Year 3 ledger starts fresh at 0-0. Until someone actually lines up and proves otherwise on the field, last year’s regular-season numbers and coaching shakeups dictate the pecking order.",
-            items: [
-                {
-                    header: "1. Maryland Terps",
-                    meta: "Last Year: 12–0, 9–0 Conf; +341 Diff, 28.4 MOV",
-                    body: "Until someone actually beats Big Jim Tater Jr., the road to the MDSFL championship runs straight through College Park. Going undefeated while outscoring opponents by nearly four touchdowns a game earns you the top spot without debate."
-                },
-                {
-                    header: "2. UCLA Bruins",
-                    meta: "Last Year: 11–1, 8–1 Conf; +360 Diff, 30.0 MOV",
-                    body: "They led the entire conference in point differential and margin of victory, and they ended Year 2 by winning a double-overtime thriller in the Battle for LA. Are they destined to repeat as National Champs?"
-                },
-                {
-                    header: "3. USC Trojans",
-                    meta: "Last Year: 10–2, 7–2 Conf; +211 Diff, 17.6 MOV",
-                    body: "John Wayne’s group was two overtime points away from playing for the conference crown last year. With 484 points scored in the regular season, they remain the biggest threat to crash the Maryland/UCLA party at the top."
-                },
-                {
-                    header: "4. Iowa Hawkeyes",
-                    meta: "Last Year: 10–2, 7–2 Conf; +141 Diff, 11.8 MOV",
-                    body: "Bryson Steele keeps winning ten games a year by suffocating people and owning the fourth quarter. If you make a single mistake against Iowa, you’re going to lose by a touchdown."
-                },
-                {
-                    header: "5. Penn State Nittany Lions",
-                    meta: "Last Year: 8–4, 6–3 Conf; +144 Diff, 12.0 MOV",
-                    body: "Look past the 8 - 4 record Grady Cowthran’s squad had the best point differential of the four-loss logjam and closed Year 2 by hanging 59 points on Michigan State. They are primed to jump back into the top tier."
-                },
-                {
-                    header: "6. Nebraska Cornhuskers",
-                    meta: "Last Year: 8–4, 6–3 Conf; +142 Diff, 11.8 MOV",
-                    body: "Ndamaken Suh’s defense held opponents to 276 points best among the middle-tier contenders and they were right there with Iowa in the Heroes Game. Clean up a couple of close losses, and Lincoln is back in the title hunt."
-                },
-                {
-                    header: "7. Northwestern Wildcats",
-                    meta: "Last Year: 8–4, 6–3 Conf; +26 Diff, 2.2 MOV",
-                    body: "Landen Tornow squeezed eight wins out of a +26 point differential, which tells you they know how to survive tight games. The catch? Walking that tightrope two years in a row is tough business."
-                },
-                {
-                    header: "8. Indiana Hoosiers",
-                    meta: "Last Year: 7–5, 6–3 Conf; -8 Diff, -2.3 MOV",
-                    body: "Himothy Himpson went 6-3 in conference play despite getting outscored on the season as a whole. Winning ugly is a skill, though eventually the underlying numbers catch up to you."
-                },
-                {
-                    header: "9. Rutgers Scarlet Knights",
-                    meta: "Last Year: 7–5, 5–4 Conf; +90 Diff, 7.5 MOV",
-                    body: "Dihk Long’s squad actually posted a much healthier point differential (+90) than both Northwestern and Indiana, even while finishing a game behind them in the standings. They’re better than their ninth-place slot looks."
-                },
-                {
-                    header: "10. Oregon Ducks",
-                    meta: "Last Year: 7–5, 5–4 Conf; -9 Diff, -0.8 MOV",
-                    body: "Phillip Duck closed Year 2 by pitching a 56–0 shutout against Washington, which buys plenty of off-season optimism. Now they just need that version of the team to show up before Thanksgiving."
-                },
-                {
-                    header: "11. Michigan Wolverines",
-                    meta: "Last Year: 7–5, 4–5 Conf; +83 Diff, 6.9 MOV",
-                    body: "Xavier Cerebro salvaged the season by beating Ohio State in Week 13, but a 4-5 conference mark leaves plenty of work to do in Ann Arbor."
-                },
-                {
-                    header: "12. Ohio State Buckeyes",
-                    meta: "Last Year: 5–7, 3–6 Conf; +68 Diff, 5.7 MOV",
-                    body: "A positive point differential and a sub-.500 record is the definition of an underachieving season, which is why Allen Hall is now running the show in Columbus. Expect a fast bounce-back."
-                },
-                {
-                    header: "13. Michigan State Spartans",
-                    meta: "Last Year: 5–7, 2–7 Conf; -76 Diff, -6.3 MOV",
-                    body: "Alex Van Dam went 3-0 outside the conference and 2-7 inside it. Until they figure out how to beat Big Ten competition consistently, they’re stuck in the bottom third."
-                },
-                {
-                    header: "14. Minnesota Golden Gophers",
-                    meta: "Last Year: 4–8, 3–6 Conf; -176 Diff, -14.7 MOV",
-                    body: "Jacob Jenning’s squad closed Year 2 on a genuine heater, knocking off Illinois and taking the Axe from Wisconsin. Carry that momentum into September and they won’t stay down here long."
-                },
-                {
-                    header: "15. Wisconsin Badgers",
-                    meta: "Last Year: 3–9, 2–7 Conf; -162 Diff, -13.5 MOV",
-                    body: "Coach T bolted for Purdue, leaving a vacated sideline and a defense that gave up 420 points a year ago. Whoever takes over in Madison has a full rebuild on their hands."
-                },
-                {
-                    header: "16. Washington Huskies",
-                    meta: "Last Year: 3–9, 1–8 Conf; -172 Diff, -14.3 MOV",
-                    body: "Nick Bryson left for Eastern Iowa right after a 56-0 rivalry-week humiliation. Starting over with a new coach after giving up 417 points puts Seattle squarely in survival mode."
-                },
-                {
-                    header: "17. Illinois Fighting Illini",
-                    meta: "Last Year: 1–11, 1–8 Conf; -234 Diff, -19.5 MOV",
-                    body: "Jared Peterson’s group played much better down the stretch losing by a single point to Minnesota and by eight to Northwestern—than a 1-11 record suggests. Turning close moral victories into actual wins is the only item on the docket."
-                },
-                {
-                    header: "18. Purdue Boilermakers",
-                    meta: "Last Year: 1–11, 0–9 Conf; -239 Diff, -19.9 MOV",
-                    body: "Winless in the conference and dead last in point differential last season, Purdue made a splash by hiring Miller Lite away from Wisconsin. There is nowhere to go but up in West Lafayette."
-                }
-            ]
-        },
-        MCAA: {
-            tag: "Power Rankings • MCAA Year 3 Preseason",
-            title: "PFT’s Year 3 Preseason MCAA Power Rankings",
-            intro: "New year, new face in the conference Eastern Iowa officially replaces Notre Sainte but the target on Idaho Highland’s back hasn't moved an inch.",
-            items: [
-                {
-                    header: "1. Idaho Highland Craghorns",
-                    meta: "Last Year: 12–0, 8–0 Conf; +311 Diff, 25.9 MOV",
-                    body: "Garrett McCall ran the table at 12-0, went 8-0 at home, and outscored the competition by nearly 26 points a game. Until someone knocks off the king, Idaho Highland sits unchallenged at No. 1."
-                },
-                {
-                    header: "2. Gardner State Prairie Bears",
-                    meta: "Last Year: 9–3, 6–2 Conf; +129 Diff, 10.8 MOV",
-                    body: "Anthony Hooper’s squad posted the second-best overall record (9-3) and second-best point differential (+129) in the MCAA. They are the cleanest bet to challenge Idaho Highland for the crown."
-                },
-                {
-                    header: "3. Ozark State Hellbenders",
-                    meta: "Last Year: 8–4, 6–2 Conf; +64 Diff, 5.3 MOV",
-                    body: "Marty Byrde’s offense closed the year firing on all cylinders, hanging 39 points and 425 yards on Arrow Rock. With a +64 differential and a 5-1 home mark, Ozark State enters Year 3 as a legitimate title contender."
-                },
-                {
-                    header: "4. Cheyenne Mountain Raiders",
-                    meta: "Last Year: 8–4, 7–1 Conf; +20 Diff, 1.7 MOV",
-                    body: "Jon Gruden’s Raiders went 7-1 in league play, though a +20 overall differential and 434 points allowed prove they lived dangerously every single week. If the defense tightens up, they’ll be right back in the championship mix."
-                },
-                {
-                    header: "5. Manitoba Tech Mammoth",
-                    meta: "Last Year: 7–5, 5–3 Conf; +12 Diff, 1.0 MOV",
-                    body: "Jeremy Wade’s team finished strong against UM-Flathead and went 5-1 at home. Pushing past seven wins comes down to fixing a defense that surrendered 381 points."
-                },
-                {
-                    header: "6. Saskatchewan Harvest",
-                    meta: "Last Year: 7–5, 5–3 Conf; +38 Diff, 3.2 MOV",
-                    body: "Ethan Stead’s group quietly outscored opponents by 38 points better than both Cheyenne Mountain and Manitoba Tech and took care of business at home in the finale. Don't sleep on the Harvest making a jump."
-                },
-                {
-                    header: "7. Park City Foxes",
-                    meta: "Last Year: 7–5, 4–4 Conf; +50 Diff, 4.2 MOV",
-                    body: "Minky Binge’s offense topped 400 points and took undefeated Idaho Highland down to the wire (31-28) in Week 13. If they flip a couple of coin-flip conference losses, Park City is right in the thick of it."
-                },
-                {
-                    header: "8. North Platte Express",
-                    meta: "Last Year: 6–6, 6–2 Conf; -22 Diff, -1.8 MOV",
-                    body: "Coach Baker’s squad went 0-4 outside the league and 6-2 inside it, capped off by a 355-yard rushing explosion in the finale. Survive September, and the Express can contend in conference play."
-                },
-                {
-                    header: "9. Eastern Iowa Falcons",
-                    meta: "Expansion / Replaces Notre Sainte; Last Year: 1–11, 1–7 Conf",
-                    body: "Notre Sainte and Mark Carney are gone, and Nick Bryson arrives from Washington to launch Eastern Iowa into the MCAA. Expansion teams rarely contend right away, so year one is all about establishing an identity."
-                },
-                {
-                    header: "10. Arrow Rock Jaguars",
-                    meta: "Last Year: 4–8, 2–6 Conf; -124 Diff, -10.3 MOV",
-                    body: "Darius Whitaker’s defense gave up 366 points and got run off the field in the finale. Closing that physical gap in the trenches is priority number one."
-                },
-                {
-                    header: "11. St. Cloud Norsemen",
-                    meta: "Last Year: 3–9, 3–5 Conf; -188 Diff, -15.7 MOV",
-                    body: "Pete Callahan’s group actually picked up three conference wins, even though giving up 409 points including 52 in Week 13 left them with a -188 differential."
-                },
-                {
-                    header: "12. Menomonee Wolfpack",
-                    meta: "Last Year: 3–9, 2–6 Conf; -180 Diff, -15.0 MOV",
-                    body: "Michael O’Connell’s squad struggled to keep pace on the scoreboard, allowing 427 points across twelve games. They need major defensive upgrades to climb out of the basement tier."
-                },
-                {
-                    header: "13. High Plains A&M Mustangs",
-                    meta: "Last Year: 2–10, 1–7 Conf; -213 Diff, -17.8 MOV",
-                    body: "Sawyer Delmont’s team gave up 456 points second-worst in the league and managed just one conference victory. Getting stops has to happen before anything else changes."
-                },
-                {
-                    header: "14. UM-Flathead Yellowbellies",
-                    meta: "Last Year: 0–12, 0–8 Conf; -211 Diff, -17.6 MOV",
-                    body: "UM-Flathead went 0-12 and gave up 475 points last year. Until they prove they can close out a game and get into the win column, they start at the bottom of the board."
-                }
-            ]
+    function showToast(msg) {
+      const el = document.getElementById('portal-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function handleImgFallback(imgEl) {
+      const fallbacks = (imgEl.dataset.fallbacks || '').split(',').filter(Boolean);
+      const next = fallbacks.shift();
+      imgEl.dataset.fallbacks = fallbacks.join(',');
+      if (next) {
+        imgEl.src = './' + next;
+      } else {
+        imgEl.style.display = 'none';
+      }
+    }
+
+    function setLeague(league) {
+      PORTAL_STATE.league = league;
+      document.getElementById('btn-league-MDSFL')?.classList.toggle('active', league === 'MDSFL');
+      document.getElementById('btn-league-MCAA')?.classList.toggle('active', league === 'MCAA');
+      renderAll();
+    }
+
+    function activateView(tabId) {
+      PORTAL_STATE.activeTab = tabId;
+      document.querySelectorAll('.view-pane').forEach((pane) => {
+        pane.classList.toggle('active', pane.id === tabId);
+      });
+    }
+
+    function switchSubTab(tabId, btnId) {
+      document.querySelectorAll('.sub-tab-btn').forEach((b) => b.classList.remove('active'));
+      document.getElementById(btnId)?.classList.add('active');
+      document.querySelectorAll('.nav-item').forEach((n) => n.classList.remove('active'));
+      activateView(tabId);
+    }
+
+    function switchBottomNav(event, tabId, navId) {
+      if (event) event.preventDefault();
+      document.querySelectorAll('.nav-item').forEach((n) => n.classList.remove('active'));
+      document.getElementById(navId)?.classList.add('active');
+      document.querySelectorAll('.sub-tab-btn').forEach((b) => b.classList.remove('active'));
+      activateView(tabId);
+    }
+
+    function renderHome() {
+      const homeCfg = PORTAL_STATE.data.home?.[PORTAL_STATE.league] || PORTAL_STATE.data.home?.MDSFL;
+      if (!homeCfg) return;
+
+      const heroImg = document.getElementById('home-hero-img');
+      if (heroImg && homeCfg.heroImg) {
+        heroImg.style.display = '';
+        heroImg.dataset.fallbacks = (homeCfg.heroFallbacks || []).join(',');
+        heroImg.alt = homeCfg.heroAlt || 'Featured Hero';
+        heroImg.src = './' + homeCfg.heroImg;
+      }
+
+      const hlImg = document.getElementById('home-headline-img');
+      if (hlImg && homeCfg.headlineImg) {
+        hlImg.style.display = '';
+        hlImg.dataset.fallbacks = (homeCfg.headlineFallbacks || []).join(',');
+        hlImg.alt = homeCfg.headlineAlt || 'Headline';
+        hlImg.src = './' + homeCfg.headlineImg;
+      }
+
+      document.getElementById('home-headline-tag').textContent = homeCfg.headlineTag || '';
+      document.getElementById('home-headline-title').textContent = homeCfg.headlineTitle || '';
+
+      const m = homeCfg.featuredMatchup || {};
+      document.getElementById('home-matchup-week').textContent = m.weekLabel || '';
+      const scoreText = m.score ? ` (${m.score})` : '';
+      document.getElementById('home-matchup-teams').textContent = `${m.away || ''} @ ${m.home || ''}${scoreText}`;
+      const statusEl = document.getElementById('home-matchup-status');
+      statusEl.textContent = m.status || 'TBD';
+      statusEl.classList.toggle('final', (m.status || '').toUpperCase() === 'FINAL');
+    }
+
+    async function resolvePresserBody(item) {
+      if (item.textFile) {
+        try {
+          const res = await fetch(`${item.textFile}?v=${Date.now()}`);
+          if (res.ok) {
+            const txt = await res.text();
+            if (txt && txt.trim()) return txt.trim();
+          }
+        } catch (_) {
+          // Fall back to embedded body text
         }
-    };
-
-    const FALLBACK_PRESS_DATA = [
-        {
-            img: "jaguars-at-hoosiers.png",
-            alt: "Head Coach Darius Whitaker Arrow Rock Jaguars Post-Game Press Conference",
-            fallback: "news-hero.png",
-            week: 0,
-            covered: false,
-            tag: "Press Conference • Arrow Rock Post-Game",
-            title: "Head Coach Darius Whitaker - Post-Game Press Conference",
-            body: "Coach Whitaker on the 63-7 BTA from Indiana:\n\n“Not much I can really say about tonight’s game. It was a beating out there. KJ had a rough first game throwing the ball with 3 picks. Jayden Scott had a good game with 100 yards on the ground. Props to Indiana—they outplayed us in every way possible. We had some opportunities in the red zone and unfortunately couldn’t convert. The pick in the end zone was brutal to our momentum after Jayden had a huge run to get us inside the 10. Defense had a pick and a fumble, but we keep going. It’s the first game and the season is still young. We move on. PAWS UP”"
-        },
-        {
-            img: "coach-yellowbellies.png",
-            alt: "Head Coach Eddie McDawns UM-Flathead Yellowbellies Post-Game Press Conference",
-            fallback: "news-hero.png",
-            week: 0,
-            covered: true,
-            tag: "Press Conference • UM-Flathead Football Media Room",
-            title: "Head Coach Eddie McDawns - Post-Game Press Conference",
-            body: "“Last year, this program went 0–12. Tonight, we’re 1–0.\n\nBut this victory means more than a number in the win column. It represents every player who stayed, every coach who believed, and every student and fan who refused to give up on Yellowbellies football.\n\nWe walked into Wisconsin as underdogs. Nobody outside our locker room expected us to win, but we didn’t travel all that way to participate. We came to compete.\n\nTay McKnight showed tremendous leadership, completing 25 of 33 passes for 300 yards and two touchdowns. Casey Anne stepped up with 108 receiving yards, and C. Taylor made his presence felt defensively with seven tackles and two interceptions.\n\nPutting up 21 points in the third quarter showed what this offense is capable of. Wisconsin fought back, but our guys refused to surrender.\n\nNow, let’s be clear. One victory doesn’t complete a rebuild. We still have work to do, mistakes to correct, and a standard to establish.\n\nTo our student body and the entire Flathead community, I want you to believe again. Be proud to wear that blue and gold. When we return home, we want that stadium rocking.\n\nNext up is Michigan State. We’ll enjoy this victory tonight, but tomorrow, we’re back to work.\n\nLast season is history. This season is opportunity.\n\nWe’re not here to meet expectations. We’re here to exceed them.\n\nTough Together. Belly Up!”"
-        },
-        {
-            img: "rutgers-paper.png",
-            alt: "Head Coach Dihk Long Post-Game Press Conference",
-            fallback: "news-hero.png",
-            week: 0,
-            covered: true,
-            tag: "Press Conference • Rutgers Football Media Room",
-            title: "Head Coach Dihk Long - Post-Game Press Conference",
-            body: "“Good afternoon, everybody. First off, credit to our opponent today. They came in here physical, well-coached, and made us earn every single yard for four quarters.\n\nStarting the season 1-0 at home is always the goal, and I’m proud of how our guys battled. We talk constantly about playing one play at a time for 60 minutes, and our defense really embodied that today—holding a tough offense to seven points and winning the turnover battle was the difference in the game. Offensively, Stearn managed the game well and played efficient football, taking care of the ball when it mattered.\n\nThat said, we’ve got plenty to clean up on film tomorrow. Struggling on third down like we did today isn't up to our standard, and we know we have to stay ahead of the chains and execute better in critical situations.\n\nWe’ll enjoy this one tonight, because winning in college football is hard, and then our focus shifts immediately to a huge road test against Saskatchewan. Watching what they just did going into Happy Valley and beating Penn State tells you everything you need to know about the kind of football team we’re about to face. We’ve got to have our best week of preparation yet. With that, I’ll take a couple questions.”"
-        },
-        {
-            img: "coach-stead.png",
-            alt: "Coach Ethan Stead Saskatchewan Harvest Post-Game Press Conference",
-            fallback: "news-hero.png",
-            week: 0,
-            covered: true,
-            tag: "Press Conference • Saskatchewan Harvest Post-Game",
-            title: "Coach Ethan Stead - Post-Game Press Conference",
-            body: "“I said this last season, I’ll say it again—I’m not sure how many shootouts my heart and eyes can handle without exploding. Nonetheless, we came away with the win today whether we deserved to or not.\n\nOffensively, we picked up right where we left off last season. Anytime we had the ball, I had no doubt in my mind that we were going to move up and down the field. Thankfully it never stopped, other than a couple times today. There’s definitely a lot to clean up—the O-line needs to clean up. It felt as if we were constantly under duress in the pocket. Giving up three sacks in one game... we can’t expect to have continued success this season if that’s how we’re going to play.\n\nDefensively, I thought we had a couple of good drives in the first half. After that, well... we were a paper-towel dam trying to hold back the Church Hill River.\n\nFor now, we’re going to enjoy this win. It’s a long flight back home, and we have those city slickers from Jersey coming to town next week.\n\nYou reap what you sow. Go Harvest.”"
-        },
-        {
-            img: "coach-miller.png",
-            alt: "Purdue Head Coach Miller Lite Press Conference",
-            fallback: "news-hero.png",
-            week: 0,
-            covered: true,
-            tag: "Press Conference • Purdue Football Media Room",
-            title: "Purdue Head Coach Miller Lite Press Conference",
-            body: "Coach Miller comes in very slow smiling to a round of applause by the reporters.\n\nCoach Lite: “Thank you all, but this is just the start. I know we only won a game last year, but let’s be clear—we are ranked 18th in the rankings, we have a rough roster, and I am a failed head coach. So it might be our only win,” Lite chuckled sarcastically.\n\n“North Platte has a very, VERY good football team. I know this one hurt, and I know we will be talking throughout this season about how we can make our teams better and using each other for feedback.\n\nWe were 4-10 on third downs, which isn’t good enough on offense, and defensively we held them to 24 points in regulation—which, from where we were in the first half, seems disappointing, but again, that’s a very good team. Two turnovers are unacceptable, especially how they happened today.\n\nWe will work on things throughout the week to get ready for our next opponent, Iowa. Special shoutout to our QBs—I know there has been a lot of talk about them in the offseason, and I was happy they did well tonight. I will see you all next week. BOILER UP!”"
-        },
-        {
-            img: "coach-long.png",
-            alt: "Coach Dihk Long Press Conference",
-            fallback: "news-hero.png",
-            week: 0,
-            covered: true,
-            tag: "Press Conference • Rutgers Football Media Room",
-            title: "Coach Dihk Long - Offseason Press Conference",
-            textFile: "./coach-long-presser.txt",
-            body: "“Good afternoon, everybody. Appreciate you all being here today. Before we open it up to questions, I just want to say how proud I am of the foundation our staff and our players laid over these past twelve months.\nWhen we took over this program a year ago, we talked a lot about culture, toughness, and building things the right way… brick by brick, day by day. Going 8-5 in Year One isn't the ultimate standard here, and nobody in our building is satisfied with just making a bowl game, but it showed our guys that the blueprint works. When you go into a hostile environment like Columbus and walk out with a win against Ohio State, or when you go toe-to-toe for four quarters with the eventual National Champions in UCLA and take them right down to the wire, that builds real belief in the locker room. Those are the moments you point to in the weight room at 6:00 AM in February.\n\nNow, last year is in the rearview mirror. Nobody cares what you did in 2026 once spring ball starts. The margin for error in the Big Ten is razor-thin, and if we want to take that next step from being competitive to competing for championships, our daily habits have to elevate.\nPart of taking that next step is upgrading our roster, and we were very intentional in the transfer portal. Bringing in a guy like QB Reese at linebacker is huge for us. He’s a high-motor, physical football player with great instincts, and he fits our DNA to a tee. He’s already earned the respect of the guys in that defensive room just by how he approaches his business.\n\nAs we head into spring practice, our focus is simple: control what we can control, stack good days on top of good days, and get 1% better every time we step on the grass. Expectations on the outside are going to rise, that’s part of the deal when you start winning football games, but our internal expectations will always be higher than anything written on the outside.”"
-        },
-        {
-            img: "coach-jennings.png",
-            alt: "Minnesota Head Football Coach Jacob Jennings Press Conference",
-            fallback: "news-hero.png",
-            week: 0,
-            covered: true,
-            tag: "Press Conference • Minnesota’s Football Complex",
-            title: "Minnesota Head Football Coach Jacob Jennings",
-            body: "“I want teams to realize one thing. I’m a southern boy who watch HBCUs go to war every Saturday. That taught me one thing, who see what a real team is made of when things get dirty. This year, we gonna see what these teams are made of.\n\nWhen you play Minnesota, it’s gonna be ugly. It’s finna be grimy, and it’s finna be dirty. You gonna earn every yard, every point, and you gonna get that football rammed down your throat. We’re gonna see who sinks or swims. This is one team.\nOne heartbeat. Be ready to see what your team’s heart looks like, cuz we’re ready to rip it out slow and painful.”"
-        }
-    ];
-
-    const FALLBACK_TEAMS_DATA = {
-        MCAA: [
-            { name: "Saint Cloud Norsemen", short: "Saint Cloud", mascot: "Norsemen", coach: "Pete Callahan", record: "0-1", scheme: "3-4 Odd / Multiple", helmet: "saint-cloud.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "North Star flagship program competing in the MCAA." },
-            { name: "Menomonee Wolfpack", short: "Menomonee", mascot: "Wolfpack", coach: "Michael O\u2019Connell", record: "0-1", scheme: "Balanced Attack", helmet: "menomonee.png", icon: "fa-helmet-safety", color: "#4ade80", notes: "Physical divisional rival in Week 3 action." },
-            { name: "Idaho Highland Craghorns", short: "Idaho Highland", mascot: "Craghorns", coach: "Garrett McCall", record: "0-1", scheme: "MCAA", helmet: "idaho-highland.png", icon: "fa-helmet-safety", color: "#f59e0b", notes: "MCAA member program." },
-            { name: "Cheyenne Mountain Raiders", short: "Cheyenne Mountain", mascot: "Raiders", coach: "Jon Gruden", record: "0-1", scheme: "MCAA", helmet: "cheyenne-mountain.png", icon: "fa-helmet-safety", color: "#f59e0b", notes: "MCAA member program." },
-            { name: "Gardner State Prairie Bears", short: "Gardner State", mascot: "Prairie Bears", coach: "Tron Jones", record: "1-0", scheme: "MCAA", helmet: "gardner-state.png", icon: "fa-helmet-safety", color: "#22c55e", notes: "MCAA member program." },
-            { name: "North Platte Express", short: "North Platte", mascot: "Express", coach: "Billy Baker", record: "0-1", scheme: "MCAA", helmet: "north-platte.png", icon: "fa-helmet-safety", color: "#f8fafc", notes: "MCAA member program." },
-            { name: "Ozark State Hellbenders", short: "Ozark State", mascot: "Hellbenders", coach: "Marty Byrde", record: "0-1", scheme: "MCAA", helmet: "ozark-state.png", icon: "fa-helmet-safety", color: "#4ade80", notes: "MCAA member program." },
-            { name: "Saskatchewan Harvest", short: "Saskatchewan", mascot: "Harvest", coach: "Ethan Stead", record: "1-0", scheme: "MCAA", helmet: "saskatchewan.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MCAA member program." },
-            { name: "Park City Foxes", short: "Park City", mascot: "Foxes", coach: "Minky Binge", record: "0-1", scheme: "MCAA", helmet: "park-city.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MCAA member program." },
-            { name: "Manitoba Tech Mammoth", short: "Manitoba Tech", mascot: "Mammoth", coach: "Jeremy Wade", record: "0-1", scheme: "MCAA", helmet: "manitoba-tech.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MCAA member program." },
-            { name: "Arrow Rock", short: "Arrow Rock", mascot: "Jaguars", coach: "Darius Whitaker", record: "0-1", scheme: "MCAA", helmet: "arrow-rock.png", icon: "fa-helmet-safety", color: "#94a3b8", notes: "MCAA member program." },
-            { name: "Eastern Iowa", short: "Eastern Iowa", mascot: "Falcons", coach: "Nick Bryson", record: "0-1", scheme: "MCAA", helmet: "eastern-iowa.png", icon: "fa-helmet-safety", color: "#94a3b8", notes: "MCAA member program." },
-            { name: "High Plains A&M Mustangs", short: "High Plains", mascot: "Mustangs", coach: "Duke Cormier", record: "1-0", scheme: "MCAA", helmet: "high-plain.png", icon: "fa-helmet-safety", color: "#94a3b8", notes: "MCAA member program." },
-            { name: "UM Flathead", short: "UM Flathead", mascot: "Yellowbellies", coach: "Eddie McDawns", record: "1-0", scheme: "MCAA", helmet: "um-flathead.png", icon: "fa-helmet-safety", color: "#94a3b8", notes: "MCAA member program." }
-        ],
-        MDSFL: [
-            { name: "Boise State Broncos", short: "Boise State", mascot: "Broncos", coach: "", record: "0-0", scheme: "MDSFL", helmet: "boise-state.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." },
-            { name: "Illinois Fighting Illini", short: "Illinois", mascot: "Fighting Illini", coach: "Jared Peterson", record: "0-1", scheme: "MDSFL", helmet: "IMG_6650.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." },
-            { name: "Indiana Hoosiers", short: "Indiana", mascot: "Hoosiers", coach: "Himtohy Himpson", record: "1-0", scheme: "MDSFL", helmet: "IMG_6651.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
-            { name: "Iowa Hawkeyes", short: "Iowa", mascot: "Hawkeyes", coach: "Bryson Steele", record: "1-0", scheme: "MDSFL", helmet: "IMG_6652.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
-            { name: "Iowa State Cyclones", short: "Iowa State", mascot: "Cyclones", coach: "", record: "0-0", scheme: "MDSFL", helmet: "iowa-state.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." },
-            { name: "Maryland Terrapins", short: "Maryland", mascot: "Terrapins", coach: "Big Jim Tater Jr", record: "1-0", scheme: "MDSFL", helmet: "IMG_6653.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
-            { name: "Michigan Wolverines", short: "Michigan", mascot: "Wolverines", coach: "Xavier Cerebo", record: "0-1", scheme: "MDSFL", helmet: "IMG_6654.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
-            { name: "Michigan State Spartans", short: "Michigan State", mascot: "Spartans", coach: "Alex Van Dam", record: "0-0", scheme: "MDSFL", helmet: "IMG_6655.png", icon: "fa-helmet-safety", color: "#22c55e", notes: "MDSFL member program." },
-            { name: "Minnesota Golden Gophers", short: "Minnesota", mascot: "Golden Gophers", coach: "Jacob Jennings", record: "1-0", scheme: "MDSFL", helmet: "IMG_6656.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
-            { name: "Missouri Tigers", short: "Missouri", mascot: "Tigers", coach: "", record: "0-0", scheme: "MDSFL", helmet: "mizzou.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." },
-            { name: "North Dakota State Bison", short: "North Dakota State", mascot: "Bison", coach: "", record: "0-0", scheme: "MDSFL", helmet: "ndsu.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." },
-            { name: "Notre Dame Fighting Irish", short: "Notre Dame", mascot: "Irish", coach: "", record: "0-0", scheme: "MDSFL", helmet: "notre-dame.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." },
-            { name: "Nebraska Cornhuskers", short: "Nebraska", mascot: "Cornhuskers", coach: "Ndamaken Suh", record: "1-0", scheme: "MDSFL", helmet: "IMG_6657.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
-            { name: "Northwestern Wildcats", short: "Northwestern", mascot: "Wildcats", coach: "Landen Tornow", record: "1-0", scheme: "MDSFL", helmet: "IMG_6658.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
-            { name: "Ohio State Buckeyes", short: "Ohio State", mascot: "Buckeyes", coach: "Allan Paul", record: "0-0", scheme: "MDSFL", helmet: "IMG_6659.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
-            { name: "Oregon Ducks", short: "Oregon", mascot: "Ducks", coach: "Phillip K. Duck", record: "0-0", scheme: "MDSFL", helmet: "IMG_6660.png", icon: "fa-helmet-safety", color: "#4ade80", notes: "MDSFL member program." },
-            { name: "Penn State Nittany Lions", short: "Penn State", mascot: "Nittany Lions", coach: "Sam Beck", record: "0-1", scheme: "MDSFL", helmet: "IMG_6662.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
-            { name: "Purdue Boilermakers", short: "Purdue", mascot: "Boilermakers", coach: "Miller Light", record: "1-0", scheme: "MDSFL", helmet: "IMG_6661.png", icon: "fa-helmet-safety", color: "#eab308", notes: "MDSFL member program." },
-            { name: "Rutgers Scarlet Knights", short: "Rutgers", mascot: "Scarlet Knights", coach: "Dihk Long", record: "1-0", scheme: "MDSFL", helmet: "IMG_6663.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." },
-            { name: "UCLA Bruins", short: "UCLA", mascot: "Bruins", coach: "Don Keedyck", record: "1-0", scheme: "MDSFL", helmet: "IMG_6664.png", icon: "fa-helmet-safety", color: "#38bdf8", notes: "MDSFL member program." },
-            { name: "USC Trojans", short: "USC", mascot: "Trojans", coach: "John Wayne", record: "0-0", scheme: "MDSFL", helmet: "IMG_6665.png", icon: "fa-helmet-safety", color: "#f59e0b", notes: "MDSFL member program." },
-            { name: "UNLV Running Rebels", short: "UNLV", mascot: "Rebels", coach: "", record: "0-0", scheme: "MDSFL", helmet: "unlv.png", icon: "fa-helmet-safety", color: "#f97316", notes: "MDSFL member program." },
-            { name: "Washington Huskies", short: "Washington", mascot: "Huskies", coach: "Purp Hazesmoker", record: "1-0", scheme: "MDSFL", helmet: "IMG_6666.png", icon: "fa-helmet-safety", color: "#a855f7", notes: "MDSFL member program." },
-            { name: "Wisconsin Badgers", short: "Wisconsin", mascot: "Badgers", coach: "Sean Spencer", record: "0-1", scheme: "MDSFL", helmet: "IMG_6667.png", icon: "fa-helmet-safety", color: "#ef4444", notes: "MDSFL member program." }
-        ]
-    };
-
-    const FALLBACK_TROPHY_GAMES_DATA = {
-        MDSFL: [
-            { trophyName: "Hawkeye State Trophy", trophyImg: "hawkeye-state.png", leftLabel: "EASTERN IOWA", leftHelmet: "eastern-iowa.png", rightLabel: "IOWA", rightHelmet: "IMG_6652.png", status: "TBD", score: "", recap: "In-state battle between Eastern Iowa and Iowa." },
-            { trophyName: "Floyd of Rosedale", trophyImg: "floyd-of-rosedale.png", leftLabel: "IOWA", leftHelmet: "IMG_6652.png", rightLabel: "MINNESOTA", rightHelmet: "IMG_6656.png", status: "FINAL", score: "52 - 13", recap: "Iowa dominated the Floyd of Rosedale matchup 52-13." },
-            { trophyName: "Illibuck Trophy", trophyImg: "illibuck.png", leftLabel: "ILLINOIS", leftHelmet: "IMG_6650.png", rightLabel: "OHIO STATE", rightHelmet: "IMG_6659.png", status: "TBD", score: "", recap: "Update Illibuck Trophy result when ready." },
-            { trophyName: "Land of Lincoln Trophy", trophyImg: "land-of-lincoln.png", leftLabel: "ILLINOIS", leftHelmet: "IMG_6650.png", rightLabel: "NORTHWESTERN", rightHelmet: "IMG_6658.png", status: "FINAL", score: "26 - 34", recap: "Update Land of Lincoln Trophy result when ready." },
-            { trophyName: "Purdue Cannon", trophyImg: "purdue-cannon.png", leftLabel: "ILLINOIS", leftHelmet: "IMG_6650.png", rightLabel: "PURDUE", rightHelmet: "IMG_6661.png", status: "FINAL", score: "31 - 29", recap: "Update Purdue Cannon result when ready." },
-            { trophyName: "Old Oaken Bucket", trophyImg: "old-oaken-bucket.png", leftLabel: "INDIANA", leftHelmet: "IMG_6651.png", rightLabel: "PURDUE", rightHelmet: "IMG_6661.png", status: "FINAL", score: "38 - 25", recap: "Update Old Oaken Bucket result when ready." },
-            { trophyName: "Old Brass Spittoon", trophyImg: "old-brass-spittoon.png", leftLabel: "INDIANA", leftHelmet: "IMG_6651.png", rightLabel: "MICHIGAN ST", rightHelmet: "IMG_6655.png", status: "FINAL", score: "49 - 31", recap: "Update Old Brass Spittoon result when ready." },
-            { trophyName: "Paul Bunyan Trophy", trophyImg: "paul-bunyan.png", leftLabel: "MICHIGAN", leftHelmet: "IMG_6654.png", rightLabel: "MICHIGAN ST", rightHelmet: "IMG_6655.png", status: "FINAL", score: "28 - 7", recap: "Update Paul Bunyan Trophy result when ready." },
-            { trophyName: "Land Grant Trophy", trophyImg: "land-grant.png", leftLabel: "MICHIGAN ST", leftHelmet: "IMG_6655.png", rightLabel: "PENN STATE", rightHelmet: "IMG_6662.png", status: "FINAL", score: "17 - 59", recap: "Update Land Grant Trophy result when ready." },
-            { trophyName: "Little Brown Jug", trophyImg: "little-brown-jug.png", leftLabel: "MICHIGAN", leftHelmet: "IMG_6654.png", rightLabel: "MINNESOTA", rightHelmet: "IMG_6656.png", status: "TBD", score: "", recap: "Update Little Brown Jug result when ready." },
-            { trophyName: "$5 Bits of Broken Chair", trophyImg: "broken-chair.png", leftLabel: "NEBRASKA", leftHelmet: "IMG_6657.png", rightLabel: "MINNESOTA", rightHelmet: "IMG_6656.png", status: "FINAL", score: "41 - 3", recap: "Update $5 Bits of Broken Chair result when ready." },
-            { trophyName: "Paul Bunyan's Axe", trophyImg: "bunnys-axe.png", leftLabel: "MINNESOTA", leftHelmet: "IMG_6656.png", rightLabel: "WISCONSIN", rightHelmet: "IMG_6667.png", status: "FINAL", score: "27 - 14", recap: "Update Paul Bunyan's Axe result when ready." },
-            { trophyName: "Heartland Trophy", trophyImg: "heartland-trophy.png", leftLabel: "IOWA", leftHelmet: "IMG_6652.png", rightLabel: "WISCONSIN", rightHelmet: "IMG_6667.png", status: "FINAL", score: "38 - 32", recap: "Update Heartland Trophy result when ready." },
-            { trophyName: "Freedom Trophy", trophyImg: "freedom-trophy.png", leftLabel: "NEBRASKA", leftHelmet: "IMG_6657.png", rightLabel: "WISCONSIN", rightHelmet: "IMG_6667.png", status: "FINAL", score: "38 - 17", recap: "Update Freedom Trophy result when ready." },
-            { trophyName: "Heroes Trophy", trophyImg: "heroes-trophy.png", leftLabel: "IOWA", leftHelmet: "IMG_6652.png", rightLabel: "NEBRASKA", rightHelmet: "IMG_6657.png", status: "FINAL", score: "31 - 24", recap: "Update Heroes Trophy result when ready." },
-            { trophyName: "Governor's Bell Trophy", trophyImg: "governors-victory-bell.png", leftLabel: "PENN STATE", leftHelmet: "IMG_6662.png", rightLabel: "MINNESOTA", rightHelmet: "IMG_6656.png", status: "TBD", score: "", recap: "Update Governor's Bell Trophy result when ready." },
-            { trophyName: "Victory Bell", trophyImg: "victory-bell.png", leftLabel: "USC", leftHelmet: "IMG_6665.png", rightLabel: "UCLA", rightHelmet: "IMG_6664.png", status: "FINAL", score: "51 - 53", recap: "Update Victory Bell result when ready." }
-        ],
-        MCAA: [
-            { trophyName: "The Great River Classic", trophyImg: "great-river.png", leftLabel: "SAINT CLOUD", leftHelmet: "saint-cloud.png", rightLabel: "MENOMONEE", rightHelmet: "menomonee.png", status: "FINAL", score: "21 - 41", recap: "MCAA divisional trophy archive." },
-            { trophyName: "The Summit Cup", trophyImg: "summit-cup.png", leftLabel: "Craghorns", leftHelmet: "idaho-highland.png", rightLabel: "Yellowbellies", rightHelmet: "um-flathead.png", status: "FINAL", score: "31 - 13", recap: "" },
-            { trophyName: "The I-80 Iron Classic", trophyImg: "iron-horse.png", leftLabel: "High Plain A&M", leftHelmet: "high-plain.png", rightLabel: "North Platte", rightHelmet: "north-platte.png", status: "FINAL", score: "13 - 28", recap: "" },
-            { trophyName: "The Arrow and Stone Classic", trophyImg: "arrow-stone.png", leftLabel: "Jaguars", leftHelmet: "arrow-rock.png", rightLabel: "Hellbenders", rightHelmet: "ozark-state.png", status: "FINAL", score: "14 - 39", recap: "" },
-            { trophyName: "The Prairie Dominion Classic", trophyImg: "dominion-grain.png", leftLabel: "Harvest", leftHelmet: "saskatchewan.png", rightLabel: "Mammoth", rightHelmet: "manitoba-tech.png", status: "FINAL", score: "27 - 38", recap: "" },
-            { trophyName: "The Tallgrass Classic", trophyImg: "tallgrass-classic.png", leftLabel: "Falcons", leftHelmet: "eastern-iowa.png", rightLabel: "Prairie Bears", rightHelmet: "gardner-state.png", status: "TBD", score: "", recap: "" },
-            { trophyName: "The Wasatch-Laramie Classic", trophyImg: "wasatch-laramie.png", leftLabel: "Raiders", leftHelmet: "cheyenne-mountain.png", rightLabel: "Foxes", rightHelmet: "park-city.png", status: "FINAL", score: "56 - 38", recap: "" }
-        ]
-    };
-
-    const FALLBACK_BETTING_LINES_DATA = {
-        MDSFL: [
-            { away: "Arrow Rock", awayLogo: "arrow-rock.png", awayBg: "#6b1d2f", home: "Indiana", homeLogo: "IMG_6651.png", homeBg: "#7f1d1d", spread: "INDIANA -21.5", ou: "48.5" },
-            { away: "Cheyenne Mountain", awayLogo: "cheyenne-mountain.png", awayBg: "#1e3a8a", home: "Northwestern", homeLogo: "IMG_6658.png", homeBg: "#4c1d95", spread: "NORTHWESTERN -20.5", ou: "59.5" },
-            { away: "Eastern Iowa", awayLogo: "eastern-iowa.png", awayBg: "#eab308", home: "Iowa", homeLogo: "IMG_6652.png", homeBg: "#eab308", spread: "IOWA -28.5", ou: "58.5" },
-            { away: "Gardner State", awayLogo: "gardner-state.png", awayBg: "#14532d", home: "Michigan", homeLogo: "IMG_6654.png", homeBg: "#12264a", spread: "MICHIGAN -14.5", ou: "57.5" },
-            { away: "High Plains", awayLogo: "high-plain.png", awayBg: "#c2410c", home: "Illinois", homeLogo: "IMG_6650.png", homeBg: "#c2410c", spread: "ILLINOIS -3.5", ou: "44.5" },
-            { away: "Idaho Highland", awayLogo: "idaho-highland.png", awayBg: "#4a2545", home: "Maryland", homeLogo: "IMG_6653.png", homeBg: "#991b1b", spread: "MARYLAND -3.5", ou: "46.5" },
-            { away: "Manitoba Tech", awayLogo: "manitoba-tech.png", awayBg: "#1e1b4b", home: "Washington", homeLogo: "IMG_6666.png", homeBg: "#4c1d95", spread: "WASHINGTON -7.5", ou: "51.5" },
-            { away: "Menomonee", awayLogo: "menomonee.png", awayBg: "#0f2942", home: "Minnesota", homeLogo: "IMG_6656.png", homeBg: "#5c161e", spread: "MINNESOTA -24.5", ou: "58.0" }
-        ],
-        MCAA: [
-            { away: "North Platte", awayLogo: "north-platte.png", awayBg: "#991b1b", home: "Purdue", homeLogo: "IMG_6661.png", homeBg: "#111827", spread: "NORTH PLATTE (-7.5) AT PURDUE", ou: "45.5", fullLine: true },
-            { away: "Ozark State", awayLogo: "ozark-state.png", awayBg: "#14532d", home: "Rutgers", homeLogo: "IMG_6663.png", homeBg: "#991b1b", spread: "RUTGERS -21.5", ou: "61.5" },
-            { away: "Park City", awayLogo: "park-city.png", awayBg: "#c2410c", home: "UCLA", homeLogo: "IMG_6664.png", homeBg: "#1d4ed8", spread: "PARK CITY (-21.5) AT UCLA (-21.5)", ou: "48.5", fullLine: true },
-            { away: "Saskatchewan", awayLogo: "saskatchewan.png", awayBg: "#14532d", home: "Penn State", homeLogo: "IMG_6662.png", homeBg: "#1e3a8a", spread: "PENN STATE -10.5", ou: "50.5" },
-            { away: "Saint Cloud", awayLogo: "saint-cloud.png", awayBg: "#0284c7", home: "Nebraska", homeLogo: "IMG_6657.png", homeBg: "#991b1b", spread: "SAINT CLOUD AT NEBRASKA (14.5)", ou: "59.5", fullLine: true },
-            { away: "UM-Flathead", awayLogo: "um-flathead.png", awayBg: "#d97706", home: "Wisconsin", homeLogo: "IMG_6667.png", homeBg: "#991b1b", spread: "UM-FLATHEAD AT WISCONSIN (21.5)", ou: "55.5", fullLine: true }
-        ]
-    };
-
-    const FALLBACK_SCHEDULE_DATA = {
-        MDSFL: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: [], 11: [], 12: [], 13: [] },
-        MCAA: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: [], 11: [], 12: [], 13: [] }
-    };
-
-    let HOME_DATA = JSON.parse(JSON.stringify(FALLBACK_HOME_DATA));
-    let RANKINGS_DATA = JSON.parse(JSON.stringify(FALLBACK_RANKINGS_DATA));
-    let PRESS_DATA = JSON.parse(JSON.stringify(FALLBACK_PRESS_DATA));
-    let TEAMS_DATA = JSON.parse(JSON.stringify(FALLBACK_TEAMS_DATA));
-    let TROPHY_GAMES_DATA = JSON.parse(JSON.stringify(FALLBACK_TROPHY_GAMES_DATA));
-    let BETTING_LINES_DATA = JSON.parse(JSON.stringify(FALLBACK_BETTING_LINES_DATA));
-    let SCHEDULE_DATA = JSON.parse(JSON.stringify(FALLBACK_SCHEDULE_DATA));
-
-    const activeBetPicks = {};
-    let currentLeague = 'MDSFL';
-    let currentWeek = 0;
-    let activeModalTeam = null;
-
-    function applyAdminAccess() {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('admin') === '1') {
-            sessionStorage.setItem('dynasty_admin', '1');
-        } else if (params.get('admin') === '0') {
-            sessionStorage.removeItem('dynasty_admin');
-        }
-
-        const isAdmin = sessionStorage.getItem('dynasty_admin') === '1';
-        const briefBtn = document.getElementById('notebook-brief-btn');
-        if (briefBtn) {
-            briefBtn.style.display = isAdmin ? 'block' : 'none';
-        }
+      }
+      return item.body || '';
     }
 
-    function normalizeHelmetFile(file) {
-        if (!file) return "";
-        return String(file).trim().split("?")[0];
+    function getFilteredPressConferences() {
+      const weekFilter = document.getElementById('presser-week-filter')?.value || 'all';
+      const hideCovered = Boolean(document.getElementById('presser-hide-covered')?.checked);
+      const list = PORTAL_STATE.data.pressConferences || [];
+
+      return list.filter((item) => {
+        const matchesWeek = weekFilter === 'all' || String(item.week ?? '0') === String(weekFilter);
+        const matchesCovered = !hideCovered || !Boolean(item.covered);
+        return matchesWeek && matchesCovered;
+      });
     }
 
-    function hasLeftAsset(helmetFile) {
-        const clean = normalizeHelmetFile(helmetFile);
-        if (!clean) return false;
-        if (clean.endsWith("-left.png")) return true;
-        return LEFT_FACING_HELMETS.has(clean);
+    async function renderPressConferences() {
+      const container = document.getElementById('press-conferences-list');
+      if (!container) return;
+
+      const filtered = getFilteredPressConferences();
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card"><div class="card-body" style="color: var(--text-secondary);">No press conferences match the current filter.</div></div>`;
+        return;
+      }
+
+      const cards = await Promise.all(filtered.map(async (item) => {
+        const bodyText = await resolvePresserBody(item);
+        const fb = item.fallback ? `./${item.fallback}` : '';
+        return `
+          <article class="presser-card">
+            ${item.img ? `<img class="presser-img" src="./${item.img}" alt="${item.alt || item.title || 'Press Conference'}" data-fallbacks="${item.fallback || ''}" onerror="handleImgFallback(this)" />` : ''}
+            <div class="card-body">
+              <span class="tag-badge">${item.tag || 'Press Conference'}${item.week !== undefined ? ` • WK ${item.week}` : ''}</span>
+              <h3 style="font-size: 1.08rem; font-weight: 700;">${item.title || ''}</h3>
+              <div class="presser-body-text">${bodyText}</div>
+            </div>
+          </article>
+        `;
+      }));
+
+      container.innerHTML = cards.join('');
     }
 
-    function getLeftFacingSrc(helmetFile) {
-        const clean = normalizeHelmetFile(helmetFile);
-        if (!clean) return "";
-        if (clean.endsWith("-left.png")) return clean;
-        return clean.replace(/(\.[^.]+)$/, "-left$1");
-    }
-
-    function renderHomeHelmetImg(helmetFile, altText, extraClass = "") {
-        const clean = normalizeHelmetFile(helmetFile);
-        if (!clean) return "";
-        const useLeft = hasLeftAsset(clean);
-        const src = useLeft ? getLeftFacingSrc(clean) : clean;
-        const mirrorFallback = clean.endsWith("-left.png")
-            ? clean.replace(/-left(\.[^.]+)$/, "$1")
-            : clean;
-        const leftClass = useLeft ? "has-left-asset" : "";
-        return `<img src="${src}" alt="${altText}" class="${extraClass} home-helmet-img ${leftClass}" data-mirror-fallback="${mirrorFallback}" onerror="handleLeftHelmetFallback(this)">`;
-    }
-
-    function handleLeftHelmetFallback(imgEl) {
-        if (!imgEl) return;
-        const fallback = imgEl.dataset.mirrorFallback;
-        imgEl.classList.remove("has-left-asset");
-
-        if (!imgEl.dataset.triedBaseFallback && fallback) {
-            imgEl.dataset.triedBaseFallback = "1";
-            imgEl.src = fallback;
-            return;
-        }
-
-        imgEl.onerror = null;
-        imgEl.src = "IMG_6668.png";
-    }
-
-    function isHiddenFromTeamTab(team) {
-        if (!team) return false;
-        return [team.name, team.short, team.mascot]
-            .filter(Boolean)
-            .some(label => HIDDEN_TEAM_TAB_NAMES.has(String(label).trim().toLowerCase()));
-    }
-
-    function setImageWithFallbacks(imgEl, primarySrc, fallbacks = []) {
-        if (!imgEl) return;
-        const list = Array.isArray(fallbacks) ? fallbacks : String(fallbacks || '').split(',');
-        imgEl.dataset.fallbacks = list.map(s => String(s).trim()).filter(Boolean).join(',');
-        imgEl.src = primarySrc;
-    }
-
-    function handleImageFallback(imgEl) {
-        if (!imgEl || !imgEl.dataset.fallbacks) return;
-        const list = imgEl.dataset.fallbacks.split(',').map(s => s.trim()).filter(Boolean);
-        if (list.length === 0) {
-            imgEl.onerror = null;
-            return;
-        }
-        const nextSrc = list.shift();
-        imgEl.dataset.fallbacks = list.join(',');
-        imgEl.src = nextSrc;
-    }
-
-    function applyHomeHeadlines(league) {
-        const cfg = (HOME_DATA && HOME_DATA[league]) || FALLBACK_HOME_DATA[league] || FALLBACK_HOME_DATA.MDSFL;
-        const heroImg = document.getElementById('hero-img');
-        const headlineImg = document.getElementById('headline-img');
-        const headlineTag = document.getElementById('headline-tag-text');
-        const headlineTitle = document.getElementById('headline-title-text');
-
-        if (heroImg && cfg.heroImg) {
-            heroImg.alt = cfg.heroAlt || `${league} Hero Feature`;
-            setImageWithFallbacks(heroImg, cfg.heroImg, cfg.heroFallbacks || ['IMG_6668.png']);
-        }
-        if (headlineImg && cfg.headlineImg) {
-            headlineImg.alt = cfg.headlineAlt || `${league} Headline`;
-            setImageWithFallbacks(headlineImg, cfg.headlineImg, cfg.headlineFallbacks || ['IMG_6668.png']);
-        }
-        if (headlineTag) headlineTag.textContent = cfg.headlineTag || `${league} GAME OF THE WEEK`;
-        if (headlineTitle) headlineTitle.textContent = cfg.headlineTitle || `${league} Weekly Headline`;
+    function copyNotebookBrief() {
+      const filtered = getFilteredPressConferences();
+      const brief = filtered.map((p) => `### ${p.title || 'Press Conference'} (${p.tag || ''})\n${p.body || ''}`).join('\n\n---\n\n');
+      navigator.clipboard?.writeText(brief || 'No press conferences to export.');
+      showToast(`Copied ${filtered.length} press brief(s)`);
     }
 
     function renderPowerRankings() {
-        const container = document.getElementById('power-rankings-container');
-        if (!container) return;
+      const block = PORTAL_STATE.data.powerRankings?.[PORTAL_STATE.league];
+      if (!block) return;
+      document.getElementById('rankings-tag').textContent = block.tag || 'Power Rankings';
+      document.getElementById('rankings-title').textContent = block.title || 'Power Rankings';
+      document.getElementById('rankings-intro').textContent = block.intro || '';
 
-        const leagues = ['MDSFL', 'MCAA'];
-        container.innerHTML = leagues.map(lg => {
-            const block = (RANKINGS_DATA && RANKINGS_DATA[lg]) || FALLBACK_RANKINGS_DATA[lg];
-            if (!block) return '';
-            const itemsHtml = (block.items || []).map(item => `
-                <div class="ranking-item">
-                    <div class="ranking-item-header">${item.header || ''}</div>
-                    ${item.meta ? `<div class="ranking-item-meta">${item.meta}</div>` : ''}
-                    ${item.body ? `<div class="ranking-item-body">${item.body}</div>` : ''}
-                </div>
-            `).join('');
-
-            return `
-                <div class="headline-card">
-                    <div class="headline-body">
-                        <span class="headline-tag">${block.tag || `Power Rankings • ${lg}`}</span>
-                        <div class="headline-text">${block.title || `${lg} Power Rankings`}</div>
-                        ${block.intro ? `<div class="presser-transcript">${block.intro}</div>` : ''}
-                        <div class="ranking-list">${itemsHtml}</div>
-                    </div>
-                </div>
-            `;
-        }).join('');
+      const listEl = document.getElementById('power-rankings-list');
+      const items = block.items || [];
+      listEl.innerHTML = items.map((it) => `
+        <div class="ranking-item">
+          <div class="ranking-header">${it.header || ''}</div>
+          <div class="ranking-meta">${it.meta || ''}</div>
+          <div class="ranking-desc">${it.body || ''}</div>
+        </div>
+      `).join('');
     }
 
-    function renderPressConferences() {
-        const container = document.getElementById('press-conferences-container');
-        if (!container) return;
-
-        const list = Array.isArray(PRESS_DATA) && PRESS_DATA.length ? PRESS_DATA : FALLBACK_PRESS_DATA;
-        container.innerHTML = list.map((item, idx) => {
-            const fallbacks = Array.isArray(item.fallbacks)
-                ? item.fallbacks.join(',')
-                : (item.fallback || 'news-hero.png');
-            const bodyId = `presser-body-${idx}`;
-            return `
-                <div class="headline-card">
-                    <img src="${item.img || 'news-hero.png'}" class="headline-img" alt="${item.alt || item.title || 'Press Conference'}" data-fallbacks="${fallbacks}" onerror="handleImageFallback(this)">
-                    <div class="headline-body">
-                        <span class="headline-tag">${item.tag || 'Press Conference'}</span>
-                        <div class="headline-text">${item.title || 'Coach Press Conference'}</div>
-                        <div id="${bodyId}" class="presser-transcript">${item.body || ''}</div>
-                    </div>
-                </div>
-            `;
-        }).join('');
-
-        list.forEach((item, idx) => {
-            if (!item || !item.textFile) return;
-            const target = document.getElementById(`presser-body-${idx}`);
-            if (!target) return;
-            fetch(`${item.textFile}?v=${Date.now()}`)
-                .then(res => (res.ok ? res.text() : Promise.reject(new Error('HTTP ' + res.status))))
-                .then(txt => {
-                    if (txt && txt.trim()) target.textContent = txt.trim();
-                })
-                .catch(() => {});
-        });
-    }
-
-    async function loadPortalJson() {
-        try {
-            const response = await fetch('./portal-data.json?v=' + Date.now());
-            if (!response.ok) {
-                throw new Error('HTTP ' + response.status);
-            }
-            const data = await response.json();
-            if (!data || typeof data !== 'object') return;
-
-            if (data.home) HOME_DATA = data.home;
-            if (data.powerRankings) RANKINGS_DATA = data.powerRankings;
-            if (Array.isArray(data.pressConferences)) PRESS_DATA = data.pressConferences;
-            if (data.teams) TEAMS_DATA = data.teams;
-            if (data.trophies) TROPHY_GAMES_DATA = data.trophies;
-            if (data.betting) BETTING_LINES_DATA = data.betting;
-            if (data.podcast) {
-            if (data.podcast.tag) document.getElementById('podcast-ep-tag').textContent = data.podcast.tag;
-            if (data.podcast.title) document.getElementById('podcast-ep-title').textContent = data.podcast.title;
-            if (data.podcast.description) document.getElementById('podcast-ep-desc').textContent = data.podcast.description;
-            if (data.podcast.spotifyUrl) document.getElementById('podcast-spotify-link').href = data.podcast.spotifyUrl;
-            if (data.podcast.audioFile) {
-                const player = document.getElementById('podcast-audio-player');
-                const sourceEl = document.getElementById('podcast-audio-src');
-                if (sourceEl) sourceEl.src = data.podcast.audioFile;
-                if (player) {
-                    player.src = data.podcast.audioFile;
-                    player.load();
-                    }
-                }
-            }
-
-            applyHomeHeadlines(currentLeague);
-            renderHomeFeaturedMatchup(currentLeague);
-            renderPowerRankings();
-            renderPressConferences();
-            renderTeamsGrid(currentLeague);
-            renderScheduleGames(currentLeague, currentWeek);
-            renderTrophyArchives(currentLeague);
-            renderBettingBoard(currentLeague);
-
-            if (activeModalTeam && document.getElementById('team-modal').style.display === 'flex') {
-                const refreshed = findTeamInfo(activeModalTeam.league, activeModalTeam.team.name || activeModalTeam.team.short);
-                activeModalTeam.team = refreshed;
-                openTeamModal(activeModalTeam.league, (TEAMS_DATA[activeModalTeam.league] || []).indexOf(refreshed));
-            }
-        } catch (err) {
-            console.warn('Using fallback portal data:', err);
+    function renderPhotos() {
+      const grid = document.getElementById('photos-gallery-grid');
+      if (!grid) return;
+      const teams = [...(PORTAL_STATE.data.teams?.MDSFL || []), ...(PORTAL_STATE.data.teams?.MCAA || [])];
+      const uniqueHelmets = [];
+      const seen = new Set();
+      for (const t of teams) {
+        if (t.helmet && !seen.has(t.helmet)) {
+          seen.add(t.helmet);
+          uniqueHelmets.push({ src: t.helmet, label: t.name });
         }
+      }
+      grid.innerHTML = uniqueHelmets.map((item) => `
+        <div class="photo-tile">
+          <img src="./${item.src}" alt="${item.label}" onerror="this.closest('.photo-tile').style.display='none'" />
+          <div class="photo-tile-caption">${item.label}</div>
+        </div>
+      `).join('');
     }
 
-    async function loadScheduleJson() {
-        try {
-            const response = await fetch('./schedule28.json?v=' + Date.now());
-            if (!response.ok) {
-                throw new Error('HTTP ' + response.status);
-            }
-            const data = await response.json();
-            if (data && (data.MDSFL || data.MCAA)) {
-                SCHEDULE_DATA = data;
-                renderScheduleGames(currentLeague, currentWeek);
-                if (activeModalTeam && document.getElementById('team-modal').style.display === 'flex') {
-                    renderTeamScheduleInModal(activeModalTeam.league, activeModalTeam.team);
-                }
-            }
-        } catch (err) {
-            console.warn('Using fallback schedule data:', err);
-        }
+    function renderPodcast() {
+      const pod = PORTAL_STATE.data.podcast;
+      if (!pod) return;
+      document.getElementById('podcast-tag').textContent = pod.tag || '';
+      document.getElementById('podcast-title').textContent = pod.title || '';
+      document.getElementById('podcast-desc').textContent = pod.description || '';
+      const srcEl = document.getElementById('podcast-audio-src');
+      const audioEl = document.getElementById('podcast-audio');
+      if (srcEl && pod.audioFile && !srcEl.src.endsWith(pod.audioFile)) {
+        srcEl.src = './' + pod.audioFile;
+        audioEl?.load();
+      }
     }
 
-    function findTeamInfo(league, teamLabel) {
-        const target = (teamLabel || '').trim().toLowerCase();
-        const allTeams = [...(TEAMS_DATA[league] || []), ...(TEAMS_DATA.MDSFL || []), ...(TEAMS_DATA.MCAA || [])];
-        return allTeams.find(t =>
-            t.short.toLowerCase() === target ||
-            t.name.toLowerCase() === target ||
-            (t.mascot && t.mascot.toLowerCase() === target)
-        ) || { short: teamLabel, name: teamLabel, record: '0-0', helmet: '' };
-    }
+    function renderTeamsGrid() {
+      const league = PORTAL_STATE.league;
+      const heading = document.getElementById('teams-heading');
+      const grid = document.getElementById('teams-grid');
+      if (heading) heading.textContent = `${league} Teams`;
+      if (!grid) return;
 
-    function getTeamLeagueMap() {
-        const map = {};
-        Object.entries(TEAMS_DATA).forEach(([lg, list]) => {
-            (list || []).forEach(t => {
-                if (t.short) map[t.short.trim().toLowerCase()] = lg;
-                if (t.name) map[t.name.trim().toLowerCase()] = lg;
-                if (t.mascot) map[t.mascot.trim().toLowerCase()] = lg;
-            });
-        });
-        return map;
-    }
-
-    function matchesTeamLabel(label, team) {
-        const target = (label || '').trim().toLowerCase();
-        if (!target || !team) return false;
-        return [team.short, team.name, team.mascot]
-            .filter(Boolean)
-            .some(val => val.trim().toLowerCase() === target);
-    }
-
-    function getTeamFullSchedule(league, team) {
-        const rows = [];
-
-        for (let w = 0; w <= 13; w++) {
-            const wKey = String(w);
-            const mdsflWeek = (SCHEDULE_DATA.MDSFL && (SCHEDULE_DATA.MDSFL[wKey] || SCHEDULE_DATA.MDSFL[w])) || [];
-            const mcaaWeek = (SCHEDULE_DATA.MCAA && (SCHEDULE_DATA.MCAA[wKey] || SCHEDULE_DATA.MCAA[w])) || [];
-            const combinedWeek = [...mdsflWeek, ...mcaaWeek];
-
-            const game = combinedWeek.find(g => matchesTeamLabel(g.away, team) || matchesTeamLabel(g.home, team));
-
-            if (!game) {
-                rows.push({ week: w, text: 'BYE / Open', status: '' });
-                continue;
-            }
-
-            const isHome = matchesTeamLabel(game.home, team);
-            const oppName = isHome ? game.away : game.home;
-            const oppInfo = findTeamInfo(league, oppName);
-            const prefix = isHome ? 'vs' : '@';
-            const scorePart = game.score ? ` (${game.score})` : '';
-            const statusPart = game.status && game.status !== 'TBD' ? ` • ${game.status}` : '';
-
-            rows.push({
-                week: w,
-                text: `${prefix} ${oppInfo.short || oppName}${scorePart}${statusPart}`,
-                status: game.status || 'TBD'
-            });
-        }
-
-        return rows;
-    }
-
-    function findTrophyMatchup(league, awayTeamName, homeTeamName) {
-        const list = [
-            ...(TROPHY_GAMES_DATA[league] || []),
-            ...(TROPHY_GAMES_DATA.MDSFL || []),
-            ...(TROPHY_GAMES_DATA.MCAA || [])
-        ];
-        const awayInfo = findTeamInfo(league, awayTeamName);
-        const homeInfo = findTeamInfo(league, homeTeamName);
-
-        const a = (awayTeamName || '').trim().toLowerCase();
-        const h = (homeTeamName || '').trim().toLowerCase();
-        const isHawkeyeStatePair =
-            (a.includes('eastern iowa') && h === 'iowa') ||
-            (a === 'iowa' && h.includes('eastern iowa'));
-
-        if (isHawkeyeStatePair) {
-            return {
-                trophyName: "Hawkeye State Trophy",
-                trophyImg: "hawkeye-state.png",
-                leftLabel: "EASTERN IOWA",
-                leftHelmet: "eastern-iowa.png",
-                rightLabel: "IOWA",
-                rightHelmet: "IMG_6652.png",
-                status: "TBD",
-                score: "",
-                recap: "In-state battle between Eastern Iowa and Iowa."
-            };
-        }
-
-        return list.find(item => {
-            const helmetsMatch = awayInfo.helmet && homeInfo.helmet && (
-                (item.leftHelmet === awayInfo.helmet && item.rightHelmet === homeInfo.helmet) ||
-                (item.leftHelmet === homeInfo.helmet && item.rightHelmet === awayInfo.helmet)
-            );
-
-            const l = (item.leftLabel || '').trim().toLowerCase();
-            const r = (item.rightLabel || '').trim().toLowerCase();
-            const namesMatch = (l === a && r === h) || (l === h && r === a);
-
-            return helmetsMatch || namesMatch;
-        }) || null;
-    }
-
-    function renderHomeFeaturedMatchup(league) {
-        const container = document.getElementById('home-featured-matchup');
-        if (!container) return;
-
-        const homeCfg = (HOME_DATA && HOME_DATA[league] && HOME_DATA[league].featuredMatchup)
-            || (FALLBACK_HOME_DATA[league] && FALLBACK_HOME_DATA[league].featuredMatchup)
-            || { weekLabel: 'Week 0 Matchup', away: 'Idaho Highland', home: 'Maryland', status: 'TBD', score: '', recapUrl: '#schedule' };
-
-        const awayTeam = findTeamInfo(league, homeCfg.away);
-        const homeTeam = findTeamInfo(league, homeCfg.home);
-        const trophyGame = findTrophyMatchup(league, homeCfg.away, homeCfg.home);
-
-        if (trophyGame) {
-            const leagueList = TROPHY_GAMES_DATA[league] || [];
-            let trophyIdx = leagueList.indexOf(trophyGame);
-            let trophyLeague = league;
-            if (trophyIdx === -1) {
-                const otherLeague = league === 'MDSFL' ? 'MCAA' : 'MDSFL';
-                const otherIdx = (TROPHY_GAMES_DATA[otherLeague] || []).indexOf(trophyGame);
-                if (otherIdx !== -1) {
-                    trophyIdx = otherIdx;
-                    trophyLeague = otherLeague;
-                }
-            }
-
-            const displayScore = homeCfg.score || trophyGame.score;
-            const awayHelmetHtml = awayTeam.helmet
-                ? `<img src="${awayTeam.helmet}" alt="${awayTeam.name} helmet" class="trophy-helmet-img">`
-                : '';
-            const homeHelmetHtml = homeTeam.helmet
-                ? renderHomeHelmetImg(homeTeam.helmet, `${homeTeam.name} helmet`, "trophy-helmet-img")
-                : '';
-
-            container.innerHTML = `
-                <div class="matchup-header">
-                    <span>${homeCfg.weekLabel} &bull; Rivalry Game</span>
-                    <i class="fa-solid fa-trophy" style="color: var(--accent-gold);"></i>
-                </div>
-                <div class="trophy-stage">
-                    <div class="trophy-team-col">
-                        ${awayHelmetHtml}
-                        <span class="trophy-team-name">${awayTeam.short}</span>
-                    </div>
-
-                    <div class="trophy-center-col">
-                        <img src="${trophyGame.trophyImg}" alt="${trophyGame.trophyName}" class="trophy-img" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
-                        <span class="trophy-final-label">${homeCfg.status || trophyGame.status}</span>
-                        ${displayScore ? `<span class="trophy-score">${displayScore}</span>` : ''}
-                    </div>
-
-                    <div class="trophy-team-col">
-                        ${homeHelmetHtml}
-                        <span class="trophy-team-name">${homeTeam.short}</span>
-                    </div>
-                </div>
-                <button type="button" class="trophy-banner-btn" onclick="openTrophyDetails('${trophyLeague}', ${trophyIdx})">
-                    ${trophyGame.trophyName}
-                </button>
-            `;
-        } else {
-            const awayHelmetHtml = awayTeam.helmet
-                ? `<img src="${awayTeam.helmet}" alt="${awayTeam.name} helmet" class="matchup-helmet-img">`
-                : '';
-            const homeHelmetHtml = homeTeam.helmet
-                ? renderHomeHelmetImg(homeTeam.helmet, `${homeTeam.name} helmet`, "matchup-helmet-img")
-                : '';
-
-            container.innerHTML = `
-                <div class="matchup-header">
-                    <span id="current-week-label">${homeCfg.weekLabel}</span>
-                    <i class="fa-solid fa-football"></i>
-                </div>
-                <div class="matchup-teams">
-                    <div class="team-block">
-                        <div id="away-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
-                            ${awayHelmetHtml}
-                        </div>
-                        <span class="team-name" id="away-team-name">${awayTeam.short}</span>
-                    </div>
-
-                    <div class="matchup-status">
-                        <span class="status-badge">${homeCfg.status}</span>
-                        ${homeCfg.score ? `<span class="status-score">${homeCfg.score}</span>` : ''}
-                    </div>
-
-                    <div class="team-block">
-                        <div id="home-team-logo" style="min-height: 56px; display: flex; align-items: center; justify-content: center;">
-                            ${homeHelmetHtml}
-                        </div>
-                        <span class="team-name" id="home-team-name">${homeTeam.short}</span>
-                    </div>
-                </div>
-                <a href="${homeCfg.recapUrl || '#schedule'}" class="recap-btn" onclick="switchBottomNav(event, 'tab-schedule', 'bnav-schedule')">View Schedule</a>
-            `;
-        }
-    }
-
-    function switchLeague(league) {
-        currentLeague = league;
-        document.getElementById('btn-mdsfl').classList.toggle('active', league === 'MDSFL');
-        document.getElementById('btn-mcaa').classList.toggle('active', league === 'MCAA');
-        document.getElementById('teams-dir-title').textContent = league + ' Programs';
-        document.getElementById('archives-league-badge').textContent = league;
-
-        applyHomeHeadlines(league);
-        renderHomeFeaturedMatchup(league);
-        renderPowerRankings();
-        renderPressConferences();
-        renderTeamsGrid(league);
-        renderScheduleGames(league, currentWeek);
-        renderTrophyArchives(league);
-        renderBettingBoard(league);
-    }
-
-    function clearTopSubTabs() {
-        document.querySelectorAll('.sub-tab').forEach(tab => {
-            tab.classList.remove('active');
-        });
-    }
-
-    function switchSubTab(e, paneId) {
-        if (e) e.preventDefault();
-        document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
-        const target = document.getElementById(paneId);
-        if (target) target.classList.add('active');
-
-        clearTopSubTabs();
-        document.querySelectorAll('.sub-tab').forEach(tab => {
-            if (tab.dataset.pane === paneId || (tab.getAttribute('onclick') || '').includes(paneId)) {
-                tab.classList.add('active');
-            }
-        });
-
-        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-        const homeNav = document.getElementById('bnav-home');
-        if (homeNav) homeNav.classList.add('active');
-    }
-
-    function switchBottomNav(e, paneId, navId) {
-        if (e) e.preventDefault();
-        clearTopSubTabs();
-
-        document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
-        const target = document.getElementById(paneId);
-        if (target) target.classList.add('active');
-
-        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-        const navEl = document.getElementById(navId);
-        if (navEl) navEl.classList.add('active');
-
-        if (paneId === 'tab-betting') {
-            renderBettingBoard(currentLeague);
-        }
-    }
-
-    function renderWeekPills() {
-        const container = document.getElementById('schedule-week-pills');
-        if (!container) return;
-        let html = '';
-        for (let w = 0; w <= 13; w++) {
-            html += `<button type="button" class="week-pill ${w === currentWeek ? 'active' : ''}" onclick="selectWeek(${w})">WK ${w}</button>`;
-        }
-        container.innerHTML = html;
-    }
-
-    function selectWeek(week) {
-        currentWeek = week;
-        document.getElementById('schedule-week-badge').textContent = 'WEEK ' + week;
-        renderWeekPills();
-        renderScheduleGames(currentLeague, currentWeek);
-    }
-
-    function renderScheduleGames(league, week) {
-        const container = document.getElementById('schedule-games-list');
-        if (!container) return;
-
-        const wKey = String(week);
-        const mdsflGames = (SCHEDULE_DATA.MDSFL && (SCHEDULE_DATA.MDSFL[wKey] || SCHEDULE_DATA.MDSFL[week])) || [];
-        const mcaaGames = (SCHEDULE_DATA.MCAA && (SCHEDULE_DATA.MCAA[wKey] || SCHEDULE_DATA.MCAA[week])) || [];
-        const teamLeagueMap = getTeamLeagueMap();
-
-        const seen = new Set();
-        const allWeekGames = [];
-        [...mdsflGames, ...mcaaGames].forEach(g => {
-            const awayKey = (g.away || '').trim().toLowerCase();
-            const homeKey = (g.home || '').trim().toLowerCase();
-            const pairKey = `${awayKey}__${homeKey}`;
-            if (seen.has(pairKey)) return;
-            seen.add(pairKey);
-
-            const awayLg = teamLeagueMap[awayKey];
-            const homeLg = teamLeagueMap[homeKey];
-
-            const isDirectList = (league === 'MDSFL' && mdsflGames.includes(g)) || (league === 'MCAA' && mcaaGames.includes(g));
-            if (isDirectList || awayLg === league || homeLg === league) {
-                allWeekGames.push(g);
-            }
-        });
-
-        if (!allWeekGames.length) {
-            container.innerHTML = `
-                <div class="generic-card" style="text-align: center; padding: 28px 18px;">
-                    <h3>Week ${week} Slate TBD</h3>
-                    <p>Matchups for ${league} Week ${week} have not been posted yet.</p>
-                </div>
-            `;
-            return;
-        }
-
-        container.innerHTML = allWeekGames.map(g => {
-            const awayTeam = findTeamInfo(league, g.away);
-            const homeTeam = findTeamInfo(league, g.home);
-            const awayHelmetFile = normalizeHelmetFile(g.awayHelmet || awayTeam.helmet);
-            const homeHelmetFile = normalizeHelmetFile(g.homeHelmet || homeTeam.helmet);
-            const awayImg = awayHelmetFile ? `<img src="${awayHelmetFile}" alt="${awayTeam.name}" class="matchup-helmet-img">` : '';
-            const homeImg = renderHomeHelmetImg(homeHelmetFile, homeTeam.name, "matchup-helmet-img");
-            const matchedTrophy = g.trophyImg
-                ? { trophyImg: g.trophyImg, trophyName: g.trophyName || 'Trophy Game' }
-                : findTrophyMatchup(league, g.away, g.home);
-            const trophyCenterHtml = matchedTrophy
-                ? `<img src="${matchedTrophy.trophyImg}" alt="${matchedTrophy.trophyName}" title="${matchedTrophy.trophyName}" style="width: 54px; height: 42px; object-fit: contain; margin-bottom: 2px;" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">`
-                : '';
-            const gotwLabel = g.gotw ? `<div class="gotw-label">GAME OF THE WEEK</div>` : '';
-            const ctaText = g.ctaLabel || (g.status === 'FINAL' ? 'Recap' : 'Stream on Twitch');
-            const ctaHref = g.ctaUrl || '#';
-            const noteHtml = g.recapNote ? `<p style="font-size: 0.78rem; color: var(--text-muted);">${g.recapNote}</p>` : '';
-
-            return `
-                <div class="matchup-card">
-                    ${gotwLabel}
-                    <div class="matchup-header">
-                        <span>WEEK ${week} &bull; ${g.day || 'SAT'}</span>
-                        <i class="fa-solid fa-football"></i>
-                    </div>
-                    <div class="matchup-teams">
-                        <div class="team-block">
-                            ${awayImg}
-                            <span class="team-name">${awayTeam.short}</span>
-                            <span class="team-record">(${awayTeam.record || '0-0'})</span>
-                        </div>
-                        <div class="matchup-status">
-                            ${trophyCenterHtml}
-                            <span class="status-badge">${g.status || 'TBD'}</span>
-                            ${g.score ? `<span class="status-score">${g.score}</span>` : ''}
-                        </div>
-                        <div class="team-block">
-                            ${homeImg}
-                            <span class="team-name">${homeTeam.short}</span>
-                            <span class="team-record">(${homeTeam.record || '0-0'})</span>
-                        </div>
-                    </div>
-                    ${noteHtml}
-                    <a href="${ctaHref}" target="_blank" rel="noopener" class="recap-btn">${ctaText}</a>
-                </div>
-            `;
-        }).join('');
-    }
-
-    function renderBettingBoard(league) {
-        const container = document.getElementById('betting-board-list');
-        if (!container) return;
-
-        const games = BETTING_LINES_DATA[league] || [];
-        container.innerHTML = games.map((g, idx) => {
-            const key = `${league}-${idx}`;
-            const picked = activeBetPicks[key] || '';
-            const captionText = g.fullLine
-                ? g.spread
-                : `${g.away.toUpperCase()} AT ${g.home.toUpperCase()} (${g.spread})`;
-
-            const homeClean = normalizeHelmetFile(g.homeLogo);
-            const homeHasLeft = hasLeftAsset(homeClean);
-            const homeSrc = homeHasLeft ? getLeftFacingSrc(homeClean) : homeClean;
-            const homeFallback = homeClean.endsWith("-left.png")
-                ? homeClean.replace(/-left(\.[^.]+)$/, "$1")
-                : homeClean;
-
-            return `
-                <div class="bet-matchup-wrapper">
-                    <div class="bet-matchup-card">
-                        <div class="bet-logos-stage">
-                            <div class="bet-logo-panel" style="--panel-bg: ${g.awayBg};">
-                                <img src="${g.awayLogo}" alt="${g.away}" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
-                            </div>
-                            <div class="bet-ou-badge">
-                                <span class="bet-ou-label">O/U</span>
-                                <span class="bet-ou-val">${g.ou}</span>
-                            </div>
-                            <div class="bet-logo-panel home-panel" style="--panel-bg: ${g.homeBg};">
-                                <img src="${homeSrc}" alt="${g.home}" class="${homeHasLeft ? 'has-left-asset' : ''}" data-mirror-fallback="${homeFallback}" onerror="handleLeftHelmetFallback(this)">
-                            </div>
-                        </div>
-                        <div class="bet-matchup-line">${captionText}</div>
-                    </div>
-                    <div class="bet-pick-bar ${picked ? 'has-pick' : ''}" onclick="cycleBetPick('${key}', '${g.away}', '${g.home}', '${g.ou}', '${league}')">
-                        ${picked ? `PICK: ${picked}` : ''}
-                    </div>
-                </div>
-            `;
-        }).join('');
-    }
-
-    function cycleBetPick(key, away, home, ou, league) {
-        const options = ['', away.toUpperCase(), `O/U ${ou}`, home.toUpperCase()];
-        const currentIdx = options.indexOf(activeBetPicks[key] || '');
-        activeBetPicks[key] = options[(currentIdx + 1) % options.length];
-        renderBettingBoard(league);
-    }
-
-    function renderTrophyArchives(league) {
-        const container = document.getElementById('trophy-archives-list');
-        if (!container) return;
-        const list = TROPHY_GAMES_DATA[league] || [];
-
-        if (!list.length) {
-            container.innerHTML = `
-                <div class="generic-card">
-                    <h3>No Trophy Games Listed</h3>
-                    <p>Rivalry and trophy game archives for ${league} will appear here.</p>
-                </div>
-            `;
-            return;
-        }
-
-        container.innerHTML = list.map((item, idx) => `
-            <div class="trophy-card">
-                <div class="trophy-stage">
-                    <div class="trophy-team-col">
-                        <img src="${item.leftHelmet}" alt="${item.leftLabel} helmet" class="trophy-helmet-img">
-                        <span class="trophy-team-name">${item.leftLabel}</span>
-                    </div>
-
-                    <div class="trophy-center-col">
-                        <img src="${item.trophyImg}" alt="${item.trophyName}" class="trophy-img" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
-                        <span class="trophy-final-label">${item.status || 'FINAL'}</span>
-                        <span class="trophy-score">${item.score}</span>
-                    </div>
-
-                    <div class="trophy-team-col">
-                        ${renderHomeHelmetImg(item.rightHelmet, `${item.rightLabel} helmet`, "trophy-helmet-img")}
-                        <span class="trophy-team-name">${item.rightLabel}</span>
-                    </div>
-                </div>
-
-                <button type="button" class="trophy-banner-btn" onclick="openTrophyDetails('${league}', ${idx})">
-                    ${item.trophyName}
-                </button>
+      const teams = PORTAL_STATE.data.teams?.[league] || [];
+      grid.innerHTML = teams.map((team, idx) => `
+        <div class="team-card" style="border-left-color: ${team.color || 'var(--accent)'};" onclick="openTeamModal('${league}', ${idx})">
+          <div class="team-top">
+            <img class="team-helmet" src="./${team.helmet || ''}" alt="${team.name}" onerror="this.style.display='none'" />
+            <div>
+              <div class="team-name">${team.name}</div>
+              <div class="team-sub">Record: ${team.record || '0-0'}${team.coach ? ` • ${team.coach}` : ''}</div>
             </div>
-        `).join('');
-    }
-
-    function openTrophyDetails(league, idx) {
-        const game = (TROPHY_GAMES_DATA[league] || [])[idx];
-        if (!game) return;
-        alert(`${game.trophyName}: ${game.leftLabel} vs ${game.rightLabel} (${game.score}) — ${game.recap}`);
-    }
-
-    function renderTeamsGrid(league) {
-        const container = document.getElementById('teams-grid');
-        if (!container) return;
-        const allTeams = TEAMS_DATA[league] || [];
-        const visibleEntries = allTeams
-            .map((team, idx) => ({ team, idx }))
-            .filter(({ team }) => !isHiddenFromTeamTab(team));
-
-        const countEl = document.getElementById('teams-dir-count');
-        if (countEl) countEl.textContent = visibleEntries.length + ' TEAMS';
-
-        container.innerHTML = visibleEntries.map(({ team: t, idx }) => `
-            <div class="generic-card" style="padding: 12px; text-align: center; cursor: pointer;" onclick="openTeamModal('${league}', ${idx})">
-                <img src="${t.helmet}" alt="${t.name}" style="width: 56px; height: 46px; object-fit: contain; margin: 0 auto 6px; display: block;">
-                <div style="font-weight: 700; font-size: 0.85rem;">${t.short}</div>
-                <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">${t.record} &bull; ${t.coach}</div>
-            </div>
-        `).join('');
-    }
-
-    function renderTeamScheduleInModal(league, team) {
-        const scheduleEl = document.getElementById('modal-team-schedule');
-        if (!scheduleEl || !team) return;
-
-        const rows = getTeamFullSchedule(league, team);
-        scheduleEl.innerHTML = rows.map(r => `
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 8px; background: #11151d; border: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem;">
-                <span style="font-weight: 700; color: var(--accent-gold);">WK ${r.week}</span>
-                <span style="color: ${r.text === 'BYE / Open' ? 'var(--text-muted)' : 'var(--text-primary)'}; font-weight: 600;">${r.text}</span>
-            </div>
-        `).join('');
+          </div>
+          <div class="team-sub">${team.notes || ''}</div>
+        </div>
+      `).join('');
     }
 
     function openTeamModal(league, idx) {
-        const team = (TEAMS_DATA[league] || [])[idx];
-        if (!team) return;
-
-        activeModalTeam = { league, team };
-
-        const helmetEl = document.getElementById('modal-team-helmet');
-        if (helmetEl) {
-            helmetEl.src = team.helmet || 'IMG_6668.png';
-            helmetEl.alt = `${team.name} helmet`;
-        }
-
-        document.getElementById('modal-team-league').textContent = league;
-        document.getElementById('modal-team-name').textContent = team.name;
-        document.getElementById('modal-team-coach').textContent = 'HC: ' + team.coach;
-        document.getElementById('modal-team-meta').textContent = `Record: ${team.record} • Scheme: ${team.scheme}`;
-        document.getElementById('modal-team-notes').textContent = team.notes;
-
-        renderTeamScheduleInModal(league, team);
-        document.getElementById('team-modal').style.display = 'flex';
+      const team = PORTAL_STATE.data.teams?.[league]?.[idx];
+      if (!team) return;
+      const modal = document.getElementById('team-modal');
+      const panel = document.getElementById('team-modal-content');
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-family:var(--font-display); font-size:1.7rem; text-transform:uppercase;">${team.name}</h3>
+          <button type="button" class="btn" onclick="document.getElementById('team-modal').style.display='none'">Close</button>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:8px;"><strong>Coach:</strong> ${team.coach || 'TBD'} • <strong>Record:</strong> ${team.record || '0-0'}</p>
+        <p style="font-size:0.9rem; color:var(--text-secondary);">${team.notes || ''}</p>
+      `;
+      modal.style.display = 'flex';
     }
 
-    function closeTeamModal(e) {
-        if (!e || e.target === document.getElementById('team-modal')) {
-            document.getElementById('team-modal').style.display = 'none';
-        }
+    function closeTeamModal(event) {
+      if (event.target.id === 'team-modal') {
+        event.currentTarget.style.display = 'none';
+      }
     }
 
-    async function copyNotebookBrief() {
-        let brief = `=== MDSFL & MCAA DYNASTY BRIEF (WEEK ${currentWeek}) ===\n\n`;
-
-        // 1. Featured Matchups & Headlines
-        ["MDSFL", "MCAA"].forEach(league => {
-            const home = HOME_DATA[league];
-            if (home) {
-                brief += `[${league} HEADLINE] ${home.headlineTag}: ${home.headlineTitle}\n`;
-                const m = home.featuredMatchup;
-                if (m) brief += `Featured Game (${m.weekLabel}): ${m.away} @ ${m.home} | Status: ${m.status} ${m.score}\n\n`;
-            }
-        });
-
-        // 2. Current Week Results & Next Week Preview (Deduplicated, GOTW & Trophy Aware)
-        const teamLeagueMap = getTeamLeagueMap();
-        [currentWeek, currentWeek + 1].forEach((wk, stepIdx) => {
-            if (wk > 13) return;
-            const wKey = String(wk);
-            const mdsflGames = (SCHEDULE_DATA.MDSFL && (SCHEDULE_DATA.MDSFL[wKey] || SCHEDULE_DATA.MDSFL[wk])) || [];
-            const mcaaGames = (SCHEDULE_DATA.MCAA && (SCHEDULE_DATA.MCAA[wKey] || SCHEDULE_DATA.MCAA[wk])) || [];
-            const combined = [...mdsflGames, ...mcaaGames];
-
-            if (!combined.length) return;
-            brief += stepIdx === 0
-                ? `=== WEEK ${wk} SCHEDULE & RESULTS ===\n`
-                : `=== WEEK ${wk} UPCOMING PREVIEW ===\n`;
-
-            const seen = new Set();
-            combined.forEach(g => {
-                const awayKey = (g.away || '').trim().toLowerCase();
-                const homeKey = (g.home || '').trim().toLowerCase();
-                const pairKey = `${awayKey}__${homeKey}`;
-                if (seen.has(pairKey)) return;
-                seen.add(pairKey);
-
-                const awayLg = teamLeagueMap[awayKey] || 'NON-CONF';
-                const homeLg = teamLeagueMap[homeKey] || 'NON-CONF';
-                const lgTag = awayLg === homeLg ? `[${awayLg}]` : `[${awayLg} vs ${homeLg}]`;
-                const gotwTag = g.gotw ? ` [⭐ GAME OF THE WEEK]` : '';
-                const trophy = g.trophyName ? { trophyName: g.trophyName } : findTrophyMatchup(awayLg, g.away, g.home);
-                const trophyTag = trophy ? ` [🏆 ${trophy.trophyName}]` : '';
-                const statusText = stepIdx === 0 ? `${g.status || 'TBD'} ${g.score || ''}`.trim() : (g.status || 'Scheduled');
-                const noteText = g.recapNote ? ` | Recap: ${g.recapNote}` : '';
-
-                brief += `- ${lgTag} ${g.away} @ ${g.home} | ${statusText}${gotwTag}${trophyTag}${noteText}\n`;
-            });
-            brief += "\n";
-        });
-
-        // 3. Betting Lines & Podcast Picks
-        ["MDSFL", "MCAA"].forEach(league => {
-            const lines = BETTING_LINES_DATA[league] || [];
-            if (lines.length) {
-                brief += `=== ${league} BETTING LINES & PICKS ===\n`;
-                lines.forEach((g, idx) => {
-                    const caption = g.fullLine ? g.spread : `${g.away.toUpperCase()} AT ${g.home.toUpperCase()} (${g.spread})`;
-                    const pick = activeBetPicks[`${league}-${idx}`] ? ` | Podcast Pick: ${activeBetPicks[`${league}-${idx}`]}` : '';
-                    brief += `- ${caption} | O/U: ${g.ou}${pick}\n`;
-                });
-                brief += "\n";
-            }
-        });
-
-        // 4. Team Directory, Coaches & Current Records
-        ["MCAA", "MDSFL"].forEach(league => {
-            const teams = TEAMS_DATA[league] || [];
-            if (teams.length) {
-                brief += `=== ${league} STANDINGS & COACHING DIRECTORY ===\n`;
-                teams.forEach(t => {
-                    if (t.coach && t.coach !== "TBD") {
-                        brief += `- ${t.name} (${t.record}) | HC: ${t.coach} | Notes: ${t.notes}\n`;
-                    }
-                });
-                brief += "\n";
-            }
-        });
-
-        // 5. Rivalry & Trophy Games Archive
-        ["MDSFL", "MCAA"].forEach(league => {
-            const trophies = TROPHY_GAMES_DATA[league] || [];
-            if (trophies.length) {
-                brief += `=== ${league} RIVALRY TROPHY ARCHIVE ===\n`;
-                trophies.forEach(g => {
-                    const result = g.status === "FINAL" ? `FINAL: ${g.score}` : "UPCOMING (TBD)";
-                    const note = g.recap && !g.recap.startsWith("Update ") ? ` (${g.recap})` : "";
-                    brief += `- ${g.trophyName}: ${g.leftLabel} vs ${g.rightLabel} | ${result}${note}\n`;
-                });
-                brief += "\n";
-            }
-        });
-
-        // 6. Power Rankings
-        ["MDSFL", "MCAA"].forEach(league => {
-            const rank = RANKINGS_DATA[league];
-            if (rank) {
-                brief += `=== ${rank.title || league + " Power Rankings"} ===\n`;
-                if (rank.intro) brief += `${rank.intro}\n`;
-                if (rank.items && rank.items.length) {
-                    rank.items.forEach(item => {
-                        brief += `${item.header || ""}${item.meta ? ` (${item.meta})` : ""}: ${item.body || ""}\n`;
-                    });
-                }
-                brief += "\n";
-            }
-        });
-
-        // 7. Press Conferences (including external .txt files)
-        brief += "=== OFFICIAL PRESS CONFERENCES ===\n";
-        for (const p of PRESS_DATA) {
-            let fullText = p.body;
-            if (p.textFile) {
-                try {
-                    const res = await fetch(`${p.textFile}?v=${Date.now()}`);
-                    if (res.ok) fullText = await res.text();
-                } catch (e) {
-                    console.warn("Could not load external presser file:", p.textFile);
-                }
-            }
-            brief += `--- ${p.title} (${p.tag}) ---\n${fullText}\n\n`;
-        }
-
-        try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(brief);
-            } else {
-                const ta = document.createElement('textarea');
-                ta.value = brief;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.focus();
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-            }
-            alert(`Week ${currentWeek} Podcast Brief copied! Paste it into NotebookLM.`);
-        } catch (err) {
-            console.warn('Clipboard copy failed:', err);
-            alert('Could not copy automatically—please check browser clipboard permissions.');
-        }
+    function renderScheduleWeeks() {
+      const scroller = document.getElementById('schedule-week-pills');
+      if (!scroller) return;
+      const weeks = Array.from({ length: 14 }, (_, i) => String(i));
+      scroller.innerHTML = weeks.map((wk) => `
+        <button type="button" class="week-pill ${String(PORTAL_STATE.week) === wk ? 'active' : ''}" onclick="selectWeek('${wk}')">
+          WK ${wk}
+        </button>
+      `).join('');
     }
 
-    // Initialize admin toggle and fallbacks immediately, then hydrate from JSON files
-    applyAdminAccess();
-    applyHomeHeadlines(currentLeague);
-    renderHomeFeaturedMatchup(currentLeague);
-    renderPowerRankings();
-    renderPressConferences();
-    renderWeekPills();
-    renderTeamsGrid(currentLeague);
-    renderScheduleGames(currentLeague, currentWeek);
-    renderTrophyArchives(currentLeague);
-    renderBettingBoard(currentLeague);
+    function selectWeek(wk) {
+      PORTAL_STATE.week = String(wk);
+      renderScheduleWeeks();
+      renderScheduleGames();
+    }
 
-    loadPortalJson();
-    loadScheduleJson();
-</script>
+    function renderScheduleGames() {
+      const league = PORTAL_STATE.league;
+      const wk = String(PORTAL_STATE.week);
+      document.getElementById('schedule-heading').textContent = `${league} — Week ${wk} Schedule`;
+      const listEl = document.getElementById('schedule-games-list');
+      if (!listEl) return;
 
+      const games = PORTAL_STATE.schedule?.[league]?.[wk] || [];
+      if (!games.length) {
+        listEl.innerHTML = `<div class="card"><div class="card-body" style="color: var(--text-secondary);">No games scheduled for ${league} Week ${wk}.</div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = games.map((g) => {
+        const isFinal = (g.status || '').toUpperCase() === 'FINAL';
+        return `
+          <div class="game-row">
+            <div>
+              <div class="game-matchup">${g.away} @ ${g.home}${g.gotw ? ' <span class="tag-badge" style="margin:0 0 0 6px;">GOTW</span>' : ''}</div>
+              <div class="game-meta">${g.day || 'SAT'}${g.score ? ` • Score: ${g.score}` : ''}${g.recapNote ? ` • ${g.recapNote}` : ''}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="status-pill ${isFinal ? 'final' : ''}">${g.status || 'TBD'}</span>
+              ${g.ctaLabel ? `<a class="btn" href="${g.ctaUrl || '#recap'}">${g.ctaLabel}</a>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBettingBoard() {
+      const league = PORTAL_STATE.league;
+      document.getElementById('betting-heading').textContent = `${league} Betting Lines`;
+      const container = document.getElementById('betting-board-list');
+      if (!container) return;
+
+      const lines = PORTAL_STATE.data.betting?.[league] || [];
+      if (!lines.length) {
+        container.innerHTML = `<div class="card"><div class="card-body" style="color: var(--text-secondary);">No betting lines posted for ${league}.</div></div>`;
+        return;
+      }
+
+      container.innerHTML = lines.map((b) => `
+        <div class="bet-card">
+          <div class="bet-teams">
+            <div class="bet-side">
+              <div class="bet-logo-wrap" style="background:${b.awayBg || '#1c222e'};">
+                <img src="./${b.awayLogo || ''}" alt="${b.away}" onerror="this.style.display='none'" />
+              </div>
+              <span style="font-weight:700;">${b.away}</span>
+            </div>
+            <span style="color:var(--text-muted); font-size:0.8rem; font-weight:700;">@</span>
+            <div class="bet-side" style="justify-content:flex-end; text-align:right;">
+              <span style="font-weight:700;">${b.home}</span>
+              <div class="bet-logo-wrap" style="background:${b.homeBg || '#1c222e'};">
+                <img src="./${b.homeLogo || ''}" alt="${b.home}" onerror="this.style.display='none'" />
+              </div>
+            </div>
+          </div>
+          <div class="bet-lines">
+            <span><strong>Line:</strong> ${b.spread || 'PK'}</span>
+            <span><strong>O/U:</strong> ${b.ou || '-'}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTrophyArchives() {
+      const league = PORTAL_STATE.league;
+      document.getElementById('trophies-heading').textContent = `${league} Rivalry Trophies`;
+      const container = document.getElementById('trophy-archives-list');
+      if (!container) return;
+
+      const trophies = PORTAL_STATE.data.trophies?.[league] || [];
+      if (!trophies.length) {
+        container.innerHTML = `<div class="card"><div class="card-body" style="color: var(--text-secondary);">No trophies listed for ${league}.</div></div>`;
+        return;
+      }
+
+      container.innerHTML = trophies.map((tr) => {
+        const isFinal = (tr.status || '').toUpperCase() === 'FINAL';
+        return `
+          <div class="trophy-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:1rem;">${tr.trophyName}</strong>
+              <span class="status-pill ${isFinal ? 'final' : ''}">${tr.status || 'TBD'}${tr.score ? ` • ${tr.score}` : ''}</span>
+            </div>
+            <div class="trophy-helmets">
+              <div class="trophy-helmet-box">
+                <img src="./${tr.leftHelmet || ''}" alt="${tr.leftLabel}" onerror="this.style.display='none'" />
+                <span>${tr.leftLabel || ''}</span>
+              </div>
+              <div class="trophy-helmet-box">
+                <span>${tr.rightLabel || ''}</span>
+                <img src="./${tr.rightHelmet || ''}" alt="${tr.rightLabel}" onerror="this.style.display='none'" />
+              </div>
+            </div>
+            ${tr.recap ? `<p style="font-size:0.85rem; color:var(--text-secondary);">${tr.recap}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderHome();
+      renderPressConferences();
+      renderPowerRankings();
+      renderPhotos();
+      renderPodcast();
+      renderTeamsGrid();
+      renderScheduleWeeks();
+      renderScheduleGames();
+      renderBettingBoard();
+      renderTrophyArchives();
+    }
+
+    async function loadPortalJson() {
+      try {
+        const res = await fetch(`./portal-data.json?v=${Date.now()}`);
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json && typeof json === 'object') {
+          PORTAL_STATE.data = { ...PORTAL_STATE.data, ...json };
+        }
+      } catch (err) {
+        console.warn('Could not load portal-data.json:', err);
+      }
+    }
+
+    async function loadScheduleJson() {
+      try {
+        const res = await fetch(`./schedule28.json?v=${Date.now()}`);
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json && typeof json === 'object') {
+          PORTAL_STATE.schedule = json;
+        }
+      } catch (err) {
+        console.warn('Could not load schedule28.json:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (PORTAL_STATE.isAdmin) {
+        document.getElementById('admin-brief-btn')?.classList.add('visible');
+      }
+      renderAll();
+      await Promise.all([loadPortalJson(), loadScheduleJson()]);
+      renderAll();
+    });
+  </script>
 </body>
 </html>
