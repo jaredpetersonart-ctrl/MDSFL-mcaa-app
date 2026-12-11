@@ -1097,632 +1097,182 @@
     };
 
     const FALLBACK_RANKINGS_DATA = {
-      "MDSFL": {
-          "tag": "Power Rankings • MDSFL Year 3 Week 1",
-          "title": "PFT’s Week 1 MDSFL Power Rankings",
-          "intro": "Week 0 is in the books, the first batch of real Year 3 data is on the board, and nobody gets a free pass based on last year’s numbers anymore. Some contenders flexed their muscles right out of the gate; others reminded us why preseason projections only take you so far.",
-          "items": [
+        MDSFL: {
+            tag: "Power Rankings • MDSFL Year 3 Preseason",
+            title: "PFT’s Year 3 Preseason MDSFL Power Rankings",
+            intro: "The off-season carousel has stopped spinning, the new coaching contracts are inked, and the Year 3 ledger starts fresh at 0-0. Until someone actually lines up and proves otherwise on the field, last year’s regular-season numbers and coaching shakeups dictate the pecking order.",
+            items: [
                 {
-                  "header": "1. Maryland Terps (1–0)",
-                  "meta": "Week 0: W 26–23 (OT) vs. Idaho Highland",
-                  "body": "Big Jim Tater Jr. survived an overtime dogfight against Idaho Highland (26–23 OT) in the Week 0 Game of the Week. A win is a win—especially in overtime—but escaping by three points keeps the rest of the top tier breathing down College Park’s neck."
+                    header: "1. Maryland Terps",
+                    meta: "Last Year: 12–0, 9–0 Conf; +341 Diff, 28.4 MOV",
+                    body: "Until someone actually beats Big Jim Tater Jr., the road to the MDSFL championship runs straight through College Park. Going undefeated while outscoring opponents by nearly four touchdowns a game earns you the top spot without debate."
                 },
                 {
-                  "header": "2. UCLA Bruins (1–0)",
-                  "meta": "Week 0: W 65–32 vs. Park City",
-                  "body": "If there was a Week 0 statement, this was it. UCLA hung 65 points and racked up 731 total yards (577 passing, 6 passing TDs) against Park City, showing zero signs of slowing down offensively to open Year 3."
+                    header: "2. UCLA Bruins",
+                    meta: "Last Year: 11–1, 8–1 Conf; +360 Diff, 30.0 MOV",
+                    body: "They led the entire conference in point differential and margin of victory, and they ended Year 2 by winning a double-overtime thriller in the Battle for LA. Are they destined to repeat as National Champs?"
                 },
                 {
-                  "header": "3. Nebraska Cornhuskers (1–0)",
-                  "meta": "Week 0: W 62–7 vs. St. Cloud",
-                  "body": "Nebraska dismantled St. Cloud 62–7 behind 408 total yards (216 rushing, 4 rushing TDs, 192 passing, 3 passing TDs) while holding the Norsemen to just 47 yards of offense. That is how you open a season in Lincoln."
+                    header: "3. USC Trojans",
+                    meta: "Last Year: 10–2, 7–2 Conf; +211 Diff, 17.6 MOV",
+                    body: "John Wayne’s group was two overtime points away from playing for the conference crown last year. With 484 points scored in the regular season, they remain the biggest threat to crash the Maryland/UCLA party at the top."
                 },
                 {
-                  "header": "4. Indiana Hoosiers (1–0)",
-                  "meta": "Week 0: W 63–7 vs. Arrow Rock",
-                  "body": "Himothy Himpson’s squad looked explosive in a 63–7 rout of Arrow Rock, piling up 565 total yards (377 passing, 188 rushing) and cruising from the opening whistle."
+                    header: "4. Iowa Hawkeyes",
+                    meta: "Last Year: 10–2, 7–2 Conf; +141 Diff, 11.8 MOV",
+                    body: "Bryson Steele keeps winning ten games a year by suffocating people and owning the fourth quarter. If you make a single mistake against Iowa, you’re going to lose by a touchdown."
                 },
                 {
-                  "header": "5. Iowa Hawkeyes (1–0)",
-                  "meta": "Week 0: W 36–3 vs. Eastern Iowa",
-                  "body": "Bryson Steele handled business in a 36–3 win over Eastern Iowa, putting up 385 total yards while suffocating the Falcons to 195 yards and just three points. Classic Iowa control."
+                    header: "5. Penn State Nittany Lions",
+                    meta: "Last Year: 8–4, 6–3 Conf; +144 Diff, 12.0 MOV",
+                    body: "Look past the 8 - 4 record Grady Cowthran’s squad had the best point differential of the four-loss logjam and closed Year 2 by hanging 59 points on Michigan State. They are primed to jump back into the top tier."
                 },
                 {
-                  "header": "6. Rutgers Scarlet Knights (1–0)",
-                  "meta": "Week 0: W 27–7 vs. Ozark State",
-                  "body": "Dihk Long’s group held Ozark State to 220 total yards and seven points in a 27–7 win, leaning on 225 passing yards and balanced execution to start 1–0."
+                    header: "6. Nebraska Cornhuskers",
+                    meta: "Last Year: 8–4, 6–3 Conf; +142 Diff, 11.8 MOV",
+                    body: "Ndamaken Suh’s defense held opponents to 276 points best among the middle-tier contenders and they were right there with Iowa in the Heroes Game. Clean up a couple of close losses, and Lincoln is back in the title hunt."
                 },
                 {
-                  "header": "7. Northwestern Wildcats (1–0)",
-                  "meta": "Week 0: W 48–30 vs. Cheyenne Mountain",
-                  "body": "Landen Tornow’s offense came out swinging in a 48–30 win over Cheyenne Mountain, proving once again that Northwestern can win high-scoring affairs when needed."
+                    header: "7. Northwestern Wildcats",
+                    meta: "Last Year: 8–4, 6–3 Conf; +26 Diff, 2.2 MOV",
+                    body: "Landen Tornow squeezed eight wins out of a +26 point differential, which tells you they know how to survive tight games. The catch? Walking that tightrope two years in a row is tough business."
                 },
                 {
-                  "header": "8. Minnesota Golden Gophers (1–0)",
-                  "meta": "Week 0: W 35–31 vs. Menomonee",
-                  "body": "Minnesota held off Menomonee 35–31 in a tight opener, carrying over that late-season grit into a 1–0 start."
+                    header: "8. Indiana Hoosiers",
+                    meta: "Last Year: 7–5, 6–3 Conf; -8 Diff, -2.3 MOV",
+                    body: "Himothy Himpson went 6-3 in conference play despite getting outscored on the season as a whole. Winning ugly is a skill, though eventually the underlying numbers catch up to you."
                 },
                 {
-                  "header": "9. Purdue Boilermakers (1–0)",
-                  "meta": "Week 0: W 30–27 (OT) vs. North Platte",
-                  "body": "Purdue survived an overtime battle against North Platte (30–27) behind 191 passing yards and four passing touchdowns, immediately matching last year’s entire win total in Week 0."
+                    header: "9. Rutgers Scarlet Knights",
+                    meta: "Last Year: 7–5, 5–4 Conf; +90 Diff, 7.5 MOV",
+                    body: "Dihk Long’s squad actually posted a much healthier point differential (+90) than both Northwestern and Indiana, even while finishing a game behind them in the standings. They’re better than their ninth-place slot looks."
                 },
                 {
-                  "header": "10. Washington Huskies (1–0)",
-                  "meta": "Week 0: W 58–14 vs. Manitoba Tech",
-                  "body": "Washington bounced back in a big way after a rough Year 2 finish, routing Manitoba Tech 58–14 behind 275 passing yards, five passing TDs, and 10.0 yards per play."
+                    header: "10. Oregon Ducks",
+                    meta: "Last Year: 7–5, 5–4 Conf; -9 Diff, -0.8 MOV",
+                    body: "Phillip Duck closed Year 2 by pitching a 56–0 shutout against Washington, which buys plenty of off-season optimism. Now they just need that version of the team to show up before Thanksgiving."
                 },
                 {
-                  "header": "11. USC Trojans (0–0)",
-                  "meta": "Week 0: Idle / Not on Scoreboard",
-                  "body": "USC was not listed on the Week 0 final score log provided here, holding steady just behind the Week 0 winners until the Trojans take the field."
+                    header: "11. Michigan Wolverines",
+                    meta: "Last Year: 7–5, 4–5 Conf; +83 Diff, 6.9 MOV",
+                    body: "Xavier Cerebro salvaged the season by beating Ohio State in Week 13, but a 4-5 conference mark leaves plenty of work to do in Ann Arbor."
                 },
                 {
-                  "header": "12. Penn State Nittany Lions (0–1)",
-                  "meta": "Week 0: L 42–49 (OT) vs. Saskatchewan",
-                  "body": "Penn State pushed Saskatchewan to the limit in a 49–42 overtime loss despite 476 total yards (355 passing, 3 passing TDs, 121 rushing, 3 rushing TDs). Dropping an OT home opener stings, even against a tough opponent."
+                    header: "12. Ohio State Buckeyes",
+                    meta: "Last Year: 5–7, 3–6 Conf; +68 Diff, 5.7 MOV",
+                    body: "A positive point differential and a sub-.500 record is the definition of an underachieving season, which is why Allen Hall is now running the show in Columbus. Expect a fast bounce-back."
                 },
                 {
-                  "header": "13. Michigan Wolverines (0–1)",
-                  "meta": "Week 0: L 45–52 (OT) vs. Gardner State",
-                  "body": "Xavier Cerebro’s offense put up 417 total yards (240 passing, 177 rushing, 6 total TDs) but fell 52–45 in overtime to Gardner State. Moving the ball wasn’t the issue; getting enough stops was."
+                    header: "13. Michigan State Spartans",
+                    meta: "Last Year: 5–7, 2–7 Conf; -76 Diff, -6.3 MOV",
+                    body: "Alex Van Dam went 3-0 outside the conference and 2-7 inside it. Until they figure out how to beat Big Ten competition consistently, they’re stuck in the bottom third."
                 },
                 {
-                  "header": "14. Oregon Ducks (0–0)",
-                  "meta": "Week 0: Idle / Not on Scoreboard",
-                  "body": "Oregon was not listed in the Week 0 final score log provided here, keeping the Ducks in the middle tier ahead of their next action."
+                    header: "14. Minnesota Golden Gophers",
+                    meta: "Last Year: 4–8, 3–6 Conf; -176 Diff, -14.7 MOV",
+                    body: "Jacob Jenning’s squad closed Year 2 on a genuine heater, knocking off Illinois and taking the Axe from Wisconsin. Carry that momentum into September and they won’t stay down here long."
                 },
                 {
-                  "header": "15. Michigan State Spartans (0–0)",
-                  "meta": "Week 0: Idle / Not on Scoreboard",
-                  "body": "Michigan State did not appear on the Week 0 score log provided here, sitting in the lower-middle tier as the early-season picture takes shape."
+                    header: "15. Wisconsin Badgers",
+                    meta: "Last Year: 3–9, 2–7 Conf; -162 Diff, -13.5 MOV",
+                    body: "Coach T bolted for Purdue, leaving a vacated sideline and a defense that gave up 420 points a year ago. Whoever takes over in Madison has a full rebuild on their hands."
                 },
                 {
-                  "header": "16. Ohio State Buckeyes (0–0)",
-                  "meta": "Week 0: Idle / Not on Scoreboard",
-                  "body": "Ohio State was not on the Week 0 score log provided here, with plenty of scrutiny still surrounding the program’s early-season trajectory."
+                    header: "16. Washington Huskies",
+                    meta: "Last Year: 3–9, 1–8 Conf; -172 Diff, -14.3 MOV",
+                    body: "Nick Bryson left for Eastern Iowa right after a 56-0 rivalry-week humiliation. Starting over with a new coach after giving up 417 points puts Seattle squarely in survival mode."
                 },
                 {
-                  "header": "17. Wisconsin Badgers (0–1)",
-                  "meta": "Week 0: L 35–38 vs. UM-Flathead",
-                  "body": "Wisconsin racked up 480 total yards (306 passing, 4 passing TDs, 174 rushing) but still lost 38–35 to UM-Flathead. Putting up nearly 500 yards and losing at home is a tough pill to swallow early."
+                    header: "17. Illinois Fighting Illini",
+                    meta: "Last Year: 1–11, 1–8 Conf; -234 Diff, -19.5 MOV",
+                    body: "Jared Peterson’s group played much better down the stretch losing by a single point to Minnesota and by eight to Northwestern—than a 1-11 record suggests. Turning close moral victories into actual wins is the only item on the docket."
                 },
                 {
-                  "header": "18. Illinois Fighting Illini (0–1)",
-                  "meta": "Week 0: L 0–20 vs. High Plains",
-                  "body": "Jared Peterson’s team got shut out 20–0 by High Plains in Week 0. Getting blanked to open the year is a rough start, and fixing the offense is job one right now."
+                    header: "18. Purdue Boilermakers",
+                    meta: "Last Year: 1–11, 0–9 Conf; -239 Diff, -19.9 MOV",
+                    body: "Winless in the conference and dead last in point differential last season, Purdue made a splash by hiring Miller Lite away from Wisconsin. There is nowhere to go but up in West Lafayette."
                 }
-              ]
-            },
-            "MCAA": {
-              "tag": "Power Rankings • MCAA Year 3 Week 1",
-              "title": "PFT’s Week 1 MCAA Power Rankings",
-              "intro": "Week 0 proved that the MCAA isn’t going to be a cakewalk for anyone—including the reigning king—while a couple of squads picked up impressive non-conference/cross-league statements right away.",
-              "items": [
+            ]
+        },
+        MCAA: {
+            tag: "Power Rankings • MCAA Year 3 Preseason",
+            title: "PFT’s Year 3 Preseason MCAA Power Rankings",
+            intro: "New year, new face in the conference Eastern Iowa officially replaces Notre Sainte but the target on Idaho Highland’s back hasn't moved an inch.",
+            items: [
                 {
-                  "header": "1. Idaho Highland Craghorns (0–1)",
-                  "meta": "Week 0: L 23–26 (OT) at Maryland",
-                  "body": "Garrett McCall’s squad took No. 1 Maryland to overtime on the road before falling 26–23 in the Game of the Week. Going toe-for-toe with Maryland in OT doesn’t knock Idaho Highland out of the top spot—it just confirms they can play with anyone."
+                    header: "1. Idaho Highland Craghorns",
+                    meta: "Last Year: 12–0, 8–0 Conf; +311 Diff, 25.9 MOV",
+                    body: "Garrett McCall ran the table at 12-0, went 8-0 at home, and outscored the competition by nearly 26 points a game. Until someone knocks off the king, Idaho Highland sits unchallenged at No. 1."
                 },
                 {
-                  "header": "2. Gardner State Prairie Bears (1–0)",
-                  "meta": "Week 0: W 52–45 (OT) at Michigan",
-                  "body": "Anthony Hooper’s squad went on the road and knocked off Michigan 52–45 in overtime, racking up 524 total yards (328 passing, 3 passing TDs, 196 rushing, 4 rushing TDs). That is a massive Week 0 resume builder."
+                    header: "2. Gardner State Prairie Bears",
+                    meta: "Last Year: 9–3, 6–2 Conf; +129 Diff, 10.8 MOV",
+                    body: "Anthony Hooper’s squad posted the second-best overall record (9-3) and second-best point differential (+129) in the MCAA. They are the cleanest bet to challenge Idaho Highland for the crown."
                 },
                 {
-                  "header": "3. Saskatchewan Harvest (1–0)",
-                  "meta": "Week 0: W 49–42 (OT) at Penn State",
-                  "body": "Ethan Stead’s team went into Penn State and pulled off a 49–42 overtime win behind 480 total yards (414 passing, 4 passing TDs, 10.0 yards per play). Road overtime wins against big-name opponents put the Harvest squarely in the top three."
+                    header: "3. Ozark State Hellbenders",
+                    meta: "Last Year: 8–4, 6–2 Conf; +64 Diff, 5.3 MOV",
+                    body: "Marty Byrde’s offense closed the year firing on all cylinders, hanging 39 points and 425 yards on Arrow Rock. With a +64 differential and a 5-1 home mark, Ozark State enters Year 3 as a legitimate title contender."
                 },
                 {
-                  "header": "4. UM-Flathead Yellowbellies (1–0)",
-                  "meta": "Week 0: W 38–35 at Wisconsin",
-                  "body": "After going 0–12 a year ago, UM-Flathead already has a win—and it came on the road against Wisconsin, 38–35, behind 400 total yards (300 passing, 2 passing TDs, 100 rushing, 2 rushing TDs). Just like that, the winless streak is history."
+                    header: "4. Cheyenne Mountain Raiders",
+                    meta: "Last Year: 8–4, 7–1 Conf; +20 Diff, 1.7 MOV",
+                    body: "Jon Gruden’s Raiders went 7-1 in league play, though a +20 overall differential and 434 points allowed prove they lived dangerously every single week. If the defense tightens up, they’ll be right back in the championship mix."
                 },
                 {
-                  "header": "5. High Plains Mustangs (1–0)",
-                  "meta": "Week 0: W 20–0 at Illinois",
-                  "body": "High Plains opened with a clean 20–0 shutout over Illinois, leaning on defensive execution to start Year 3 on the right foot."
+                    header: "5. Manitoba Tech Mammoth",
+                    meta: "Last Year: 7–5, 5–3 Conf; +12 Diff, 1.0 MOV",
+                    body: "Jeremy Wade’s team finished strong against UM-Flathead and went 5-1 at home. Pushing past seven wins comes down to fixing a defense that surrendered 381 points."
                 },
                 {
-                  "header": "6. Cheyenne Mountain Raiders (0–1)",
-                  "meta": "Week 0: L 30–48 at Northwestern",
-                  "body": "Jon Gruden’s Raiders fell 48–30 at Northwestern in a high-scoring opener, highlighting the same defensive vulnerability that plagued them at times a season ago."
+                    header: "6. Saskatchewan Harvest",
+                    meta: "Last Year: 7–5, 5–3 Conf; +38 Diff, 3.2 MOV",
+                    body: "Ethan Stead’s group quietly outscored opponents by 38 points better than both Cheyenne Mountain and Manitoba Tech and took care of business at home in the finale. Don't sleep on the Harvest making a jump."
                 },
                 {
-                  "header": "7. Park City Foxes (0–1)",
-                  "meta": "Week 0: L 32–65 at UCLA",
-                  "body": "Park City put up 482 total yards (338 passing, 3 passing TDs, 144 rushing) in a 65–32 loss at UCLA. The offense moved it, but keeping pace with that kind of firepower is a tall order."
+                    header: "7. Park City Foxes",
+                    meta: "Last Year: 7–5, 4–4 Conf; +50 Diff, 4.2 MOV",
+                    body: "Minky Binge’s offense topped 400 points and took undefeated Idaho Highland down to the wire (31-28) in Week 13. If they flip a couple of coin-flip conference losses, Park City is right in the thick of it."
                 },
                 {
-                  "header": "8. North Platte Express (0–1)",
-                  "meta": "Week 0: L 27–30 (OT) at Purdue",
-                  "body": "Coach Baker’s squad pushed Purdue to overtime before falling 30–27 (261 total yards, 134 rushing, 2 rushing TDs, 127 passing, 1 passing TD). Competitive on the road, though still looking for that first notch in the win column."
+                    header: "8. North Platte Express",
+                    meta: "Last Year: 6–6, 6–2 Conf; -22 Diff, -1.8 MOV",
+                    body: "Coach Baker’s squad went 0-4 outside the league and 6-2 inside it, capped off by a 355-yard rushing explosion in the finale. Survive September, and the Express can contend in conference play."
                 },
                 {
-                  "header": "9. Ozark State Hellbenders (0–1)",
-                  "meta": "Week 0: L 7–27 at Rutgers",
-                  "body": "Marty Byrde’s offense stalled out in a 27–7 loss at Rutgers, finishing with 220 total yards (142 passing, 1 passing TD, 78 rushing). Plenty of room to bounce back from there."
+                    header: "9. Eastern Iowa Falcons",
+                    meta: "Expansion / Replaces Notre Sainte; Last Year: 1–11, 1–7 Conf",
+                    body: "Notre Sainte and Mark Carney are gone, and Nick Bryson arrives from Washington to launch Eastern Iowa into the MCAA. Expansion teams rarely contend right away, so year one is all about establishing an identity."
                 },
                 {
-                  "header": "10. Manitoba Tech Mammoth (0–1)",
-                  "meta": "Week 0: L 14–58 at Washington",
-                  "body": "Manitoba Tech dropped a 58–14 decision at Washington despite 286 total yards (203 passing, 2 passing TDs, 83 rushing), giving up 10.0 yards per play defensively."
+                    header: "10. Arrow Rock Jaguars",
+                    meta: "Last Year: 4–8, 2–6 Conf; -124 Diff, -10.3 MOV",
+                    body: "Darius Whitaker’s defense gave up 366 points and got run off the field in the finale. Closing that physical gap in the trenches is priority number one."
                 },
                 {
-                  "header": "11. Menomonee Wolfpack (0–1)",
-                  "meta": "Week 0: L 31–35 at Minnesota",
-                  "body": "Menomonee battled hard in a 35–31 loss at Minnesota, showing plenty of fight in a close opener despite coming up just short."
+                    header: "11. St. Cloud Norsemen",
+                    meta: "Last Year: 3–9, 3–5 Conf; -188 Diff, -15.7 MOV",
+                    body: "Pete Callahan’s group actually picked up three conference wins, even though giving up 409 points including 52 in Week 13 left them with a -188 differential."
                 },
                 {
-                  "header": "12. Eastern Iowa Falcons (0–1)",
-                  "meta": "Week 0: L 3–36 at Iowa",
-                  "body": "Nick Bryson’s MCAA era opened with a 36–3 loss at Iowa (195 total yards, 130 passing, 65 rushing). Growing pains were expected in year one, and there’s plenty of tape to build on."
+                    header: "12. Menomonee Wolfpack",
+                    meta: "Last Year: 3–9, 2–6 Conf; -180 Diff, -15.0 MOV",
+                    body: "Michael O’Connell’s squad struggled to keep pace on the scoreboard, allowing 427 points across twelve games. They need major defensive upgrades to climb out of the basement tier."
                 },
                 {
-                  "header": "13. St. Cloud Norsemen (0–1)",
-                  "meta": "Week 0: L 7–62 at Nebraska",
-                  "body": "St. Cloud was buried 62–7 at Nebraska, managing just 47 total yards (-4 rushing, 51 passing). A rough opener to shake off quickly."
+                    header: "13. High Plains A&M Mustangs",
+                    meta: "Last Year: 2–10, 1–7 Conf; -213 Diff, -17.8 MOV",
+                    body: "Sawyer Delmont’s team gave up 456 points second-worst in the league and managed just one conference victory. Getting stops has to happen before anything else changes."
                 },
                 {
-                  "header": "14. Arrow Rock Jaguars (0–1)",
-                  "meta": "Week 0: L 7–63 at Indiana",
-                  "body": "Arrow Rock fell 63–7 at Indiana after giving up 565 total yards (239 total yards of offense for Arrow Rock: 107 rushing, 1 rushing TD, 132 passing). Major cleanup needed on both sides of the ball."
+                    header: "14. UM-Flathead Yellowbellies",
+                    meta: "Last Year: 0–12, 0–8 Conf; -211 Diff, -17.6 MOV",
+                    body: "UM-Flathead went 0-12 and gave up 475 points last year. Until they prove they can close out a game and get into the win column, they start at the bottom of the board."
                 }
-              ]
-            }
-          },
-  "teams": {
-    "MCAA": [
-      {
-        "name": "Saint Cloud Norsemen",
-        "short": "Saint Cloud",
-        "mascot": "Norsemen",
-        "coach": "Pete Callahan",
-        "record": "0-1",
-        "scheme": "MCAA",
-        "helmet": "saint-cloud.png",
-        "icon": "fa-helmet-safety",
-        "color": "#38bdf8",
-        "notes": "North Star flagship program competing in the MCAA."
-      },
-      {
-        "name": "Menomonee Wolfpack",
-        "short": "Menomonee",
-        "mascot": "Wolfpack",
-        "coach": "Michael O’Connell",
-        "record": "0-1",
-        "scheme": "MCAA",
-        "helmet": "menomonee.png",
-        "icon": "fa-helmet-safety",
-        "color": "#4ade80",
-        "notes": "Physical divisional rival in Week 3 action."
-      },
-      {
-        "name": "Idaho Highland Craghorns",
-        "short": "Idaho Highland",
-        "mascot": "Craghorns",
-        "coach": "Garrett McCall",
-        "record": "0-1",
-        "scheme": "MCAA",
-        "helmet": "idaho-highland.png",
-        "icon": "fa-helmet-safety",
-        "color": "#f59e0b",
-        "notes": "MCAA member program."
-      },
-      {
-        "name": "Cheyenne Mountain Raiders",
-        "short": "Cheyenne Mountain",
-        "mascot": "Raiders",
-        "coach": "Jon Gruden",
-        "record": "0-1",
-        "scheme": "MCAA",
-        "helmet": "cheyenne-mountain.png",
-        "icon": "fa-helmet-safety",
-        "color": "#f59e0b",
-        "notes": "MCAA member program."
-      },
-      {
-        "name": "Gardner State Prairie Bears",
-        "short": "Gardner State",
-        "mascot": "Prairie Bears",
-        "coach": "Tron Jones",
-        "record": "1-0",
-        "scheme": "MCAA",
-        "helmet": "gardner-state.png",
-        "icon": "fa-helmet-safety",
-        "color": "#22c55e",
-        "notes": "MCAA member program."
-      },
-      {
-        "name": "North Platte Express",
-        "short": "North Platte",
-        "mascot": "Express",
-        "coach": "Billy Baker",
-        "record": "0-1",
-        "scheme": "MCAA",
-        "helmet": "north-platte.png",
-        "icon": "fa-helmet-safety",
-        "color": "#f8fafc",
-        "notes": "MCAA member program."
-      },
-      {
-        "name": "Ozark State Hellbenders",
-        "short": "Ozark State",
-        "mascot": "Hellbenders",
-        "coach": "Marty Byrde",
-        "record": "0-1",
-        "scheme": "MCAA",
-        "helmet": "ozark-state.png",
-        "icon": "fa-helmet-safety",
-        "color": "#4ade80",
-        "notes": "MCAA member program."
-      },
-      {
-        "name": "Saskatchewan Harvest",
-        "short": "Saskatchewan",
-        "mascot": "Harvest",
-        "coach": "Ethan Stead",
-        "record": "1-0",
-        "scheme": "MCAA",
-        "helmet": "saskatchewan.png",
-        "icon": "fa-helmet-safety",
-        "color": "#eab308",
-        "notes": "MCAA member program."
-      },
-      {
-        "name": "Park City Foxes",
-        "short": "Park City",
-        "mascot": "Foxes",
-        "coach": "Minky Binge",
-        "record": "0-1",
-        "scheme": "MCAA",
-        "helmet": "park-city.png",
-        "icon": "fa-helmet-safety",
-        "color": "#f97316",
-        "notes": "MCAA member program."
-      },
-      {
-        "name": "Manitoba Tech Mammoth",
-        "short": "Manitoba Tech",
-        "mascot": "Mammoth",
-        "coach": "Jeremy Wade",
-        "record": "0-1",
-        "scheme": "MCAA",
-        "helmet": "manitoba-tech.png",
-        "icon": "fa-helmet-safety",
-        "color": "#a855f7",
-        "notes": "MCAA member program."
-      },
-      {
-        "name": "Arrow Rock",
-        "short": "Arrow Rock",
-        "mascot": "Jaguars",
-        "coach": "Darius Whitaker",
-        "record": "0-1",
-        "scheme": "MCAA",
-        "helmet": "arrow-rock.png",
-        "icon": "fa-helmet-safety",
-        "color": "#94a3b8",
-        "notes": "MCAA member program."
-      },
-      {
-        "name": "Eastern Iowa",
-        "short": "Eastern Iowa",
-        "mascot": "Falcons",
-        "coach": "Nick Bryson",
-        "record": "0-1",
-        "scheme": "MCAA",
-        "helmet": "eastern-iowa.png",
-        "icon": "fa-helmet-safety",
-        "color": "#94a3b8",
-        "notes": "MCAA member program."
-      },
-      {
-        "name": "High Plains A&M Mustangs",
-        "short": "High Plains",
-        "mascot": "Mustangs",
-        "coach": "Duke Cormier",
-        "record": "1-0",
-        "scheme": "MCAA",
-        "helmet": "high-plain.png",
-        "icon": "fa-helmet-safety",
-        "color": "#94a3b8",
-        "notes": "MCAA member program."
-      },
-      {
-        "name": "UM Flathead",
-        "short": "UM Flathead",
-        "mascot": "Yellowbellies",
-        "coach": "Eddie McDawns",
-        "record": "1-0",
-        "scheme": "MCAA",
-        "helmet": "um-flathead.png",
-        "icon": "fa-helmet-safety",
-        "color": "#94a3b8",
-        "notes": "MCAA member program."
-      }
-    ],
-    "MDSFL": [
-      {
-        "name": "Boise State Broncos",
-        "short": "Boise State",
-        "mascot": "Broncos",
-        "coach": "",
-        "record": "0-0",
-        "scheme": "MDSFL",
-        "helmet": "boise-state.png",
-        "icon": "fa-helmet-safety",
-        "color": "#f97316",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Illinois Fighting Illini",
-        "short": "Illinois",
-        "mascot": "Fighting Illini",
-        "coach": "Jared Peterson",
-        "record": "0-1",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6650.png",
-        "icon": "fa-helmet-safety",
-        "color": "#f97316",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Indiana Hoosiers",
-        "short": "Indiana",
-        "mascot": "Hoosiers",
-        "coach": "Himtohy Himpson",
-        "record": "1-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6651.png",
-        "icon": "fa-helmet-safety",
-        "color": "#ef4444",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Iowa Hawkeyes",
-        "short": "Iowa",
-        "mascot": "Hawkeyes",
-        "coach": "Bryson Steele",
-        "record": "1-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6652.png",
-        "icon": "fa-helmet-safety",
-        "color": "#eab308",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Iowa State Cyclones",
-        "short": "Iowa State",
-        "mascot": "Cyclones",
-        "coach": "",
-        "record": "0-0",
-        "scheme": "MDSFL",
-        "helmet": "iowa-state.png",
-        "icon": "fa-helmet-safety",
-        "color": "#f97316",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Maryland Terrapins",
-        "short": "Maryland",
-        "mascot": "Terrapins",
-        "coach": "Big Jim Tater Jr",
-        "record": "1-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6653.png",
-        "icon": "fa-helmet-safety",
-        "color": "#ef4444",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Michigan Wolverines",
-        "short": "Michigan",
-        "mascot": "Wolverines",
-        "coach": "Xavier Cerebo",
-        "record": "0-1",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6654.png",
-        "icon": "fa-helmet-safety",
-        "color": "#eab308",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Michigan State Spartans",
-        "short": "Michigan State",
-        "mascot": "Spartans",
-        "coach": "Alex Van Dam",
-        "record": "0-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6655.png",
-        "icon": "fa-helmet-safety",
-        "color": "#22c55e",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Minnesota Golden Gophers",
-        "short": "Minnesota",
-        "mascot": "Golden Gophers",
-        "coach": "Jacob Jennings",
-        "record": "1-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6656.png",
-        "icon": "fa-helmet-safety",
-        "color": "#eab308",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Missouri Tigers",
-        "short": "Missouri",
-        "mascot": "Tigers",
-        "coach": "",
-        "record": "0-0",
-        "scheme": "MDSFL",
-        "helmet": "mizzou.png",
-        "icon": "fa-helmet-safety",
-        "color": "#f97316",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "North Dakota State Bison",
-        "short": "North Dakota State",
-        "mascot": "Bison",
-        "coach": "",
-        "record": "0-0",
-        "scheme": "MDSFL",
-        "helmet": "ndsu.png",
-        "icon": "fa-helmet-safety",
-        "color": "#f97316",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Notre Dame Fighting Irish",
-        "short": "Notre Dame",
-        "mascot": "Irish",
-        "coach": "",
-        "record": "0-0",
-        "scheme": "MDSFL",
-        "helmet": "notre-dame.png",
-        "icon": "fa-helmet-safety",
-        "color": "#f97316",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Nebraska Cornhuskers",
-        "short": "Nebraska",
-        "mascot": "Cornhuskers",
-        "coach": "Ndamaken Suh",
-        "record": "1-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6657.png",
-        "icon": "fa-helmet-safety",
-        "color": "#ef4444",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Northwestern Wildcats",
-        "short": "Northwestern",
-        "mascot": "Wildcats",
-        "coach": "Landen Tornow",
-        "record": "1-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6658.png",
-        "icon": "fa-helmet-safety",
-        "color": "#a855f7",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Ohio State Buckeyes",
-        "short": "Ohio State",
-        "mascot": "Buckeyes",
-        "coach": "Allan Paul",
-        "record": "0-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6659.png",
-        "icon": "fa-helmet-safety",
-        "color": "#ef4444",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Oregon Ducks",
-        "short": "Oregon",
-        "mascot": "Ducks",
-        "coach": "Phillip K. Duck",
-        "record": "0-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6660.png",
-        "icon": "fa-helmet-safety",
-        "color": "#4ade80",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Penn State Nittany Lions",
-        "short": "Penn State",
-        "mascot": "Nittany Lions",
-        "coach": "Sam Beck",
-        "record": "0-1",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6662.png",
-        "icon": "fa-helmet-safety",
-        "color": "#38bdf8",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Purdue Boilermakers",
-        "short": "Purdue",
-        "mascot": "Boilermakers",
-        "coach": "Miller Light",
-        "record": "1-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6661.png",
-        "icon": "fa-helmet-safety",
-        "color": "#eab308",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Rutgers Scarlet Knights",
-        "short": "Rutgers",
-        "mascot": "Scarlet Knights",
-        "coach": "Dihk Long",
-        "record": "1-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6663.png",
-        "icon": "fa-helmet-safety",
-        "color": "#ef4444",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "UCLA Bruins",
-        "short": "UCLA",
-        "mascot": "Bruins",
-        "coach": "Don Keedyck",
-        "record": "1-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6664.png",
-        "icon": "fa-helmet-safety",
-        "color": "#38bdf8",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "USC Trojans",
-        "short": "USC",
-        "mascot": "Trojans",
-        "coach": "John Wayne",
-        "record": "0-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6665.png",
-        "icon": "fa-helmet-safety",
-        "color": "#f59e0b",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "UNLV Running Rebels",
-        "short": "UNLV",
-        "mascot": "Rebels",
-        "coach": "",
-        "record": "0-0",
-        "scheme": "MDSFL",
-        "helmet": "unlv.png",
-        "icon": "fa-helmet-safety",
-        "color": "#f97316",
-        "notes": "MDSFL member program."
-      },
-      {
-        "name": "Washington Huskies",
-        "short": "Washington",
-        "mascot": "Huskies",
-        "coach": "Purp Hazesmoker",
-        "record": "1-0",
-        "scheme": "MDSFL",
-        "helmet": "IMG_6666.png",
-        "icon": "fa-helmet-safety",
-        "color": "#a855f7",
-        "notes": "MDSFL member program."
-      }
-    ]
-  }
-}
+            ]
+        }
+    };
+
     const FALLBACK_PRESS_DATA = [
         {
             img: "coach-whitaker.png",
