@@ -3,16 +3,16 @@
     "MDSFL": {
       "heroImg": "IMG_6668.png",
       "heroAlt": "MDSFL Hero Feature",
-      "heroFallbacks": ["mdsfl-hero.png", "idaho-maryland.png"],
-      "headlineImg": "idaho-maryland.png",
-      "headlineAlt": "Idaho Highland vs. Maryland Week 0 matchup",
+      "heroFallbacks": ["mdsfl-hero.png", "idaho-ucla.png"],
+      "headlineImg": "idaho-ucla.png",
+      "headlineAlt": "Idaho Highland vs. UCLA Week 1 matchup",
       "headlineFallbacks": ["IMG_6668.png"],
       "headlineTag": "MDSFL/MCAA GAME OF THE WEEK",
-      "headlineTitle": "Revenge Tour Starts in Week 0",
+      "headlineTitle": "The Gauntlet Continues in Week 1",
       "featuredMatchup": {
-        "weekLabel": "Week 0 Matchup",
+        "weekLabel": "Week 1 Matchup",
         "away": "Idaho Highland",
-        "home": "Maryland",
+        "home": "UCLA",
         "status": "TBD",
         "score": "",
         "recapUrl": "#schedule"
@@ -22,17 +22,17 @@
       "heroImg": "mcaa-hero.png",
       "heroAlt": "MCAA Hero Feature",
       "heroFallbacks": ["IMG_6668.png"],
-      "headlineImg": "idaho-maryland.png",
+      "headlineImg": "idaho-ucla.png",
       "headlineAlt": "MCAA Headline",
       "headlineFallbacks": ["mcaa-hero.png", "IMG_6668.png"],
       "headlineTag": "MCAA/MDSFL GAME OF THE WEEK",
-      "headlineTitle": "The Crags Are Looking For Sweet Revenge",
+      "headlineTitle": "The Crags Are Looking to Bounce Back",
       "featuredMatchup": {
-        "weekLabel": "Week 0 Matchup",
-        "away": "Menomonee",
-        "home": "Saint Cloud",
-        "status": "FINAL",
-        "score": "21 - 41",
+        "weekLabel": "Week 1 Matchup",
+        "away": "Idaho Highland",
+        "home": "UCLA",
+        "status": "TBD",
+        "score": "",
         "recapUrl": "#more"
       }
     }
