@@ -357,7 +357,7 @@
         { "away": "High Plains", "awayLogo": "high-plain.png", "awayBg": "#c2410c", "home": "Oregon", "homeLogo": "IMG_6660.png", "homeBg": "#14532d", "spread": "OREGON -3.5", "ou": "44.5" },
         { "away": "Idaho Highland", "awayLogo": "idaho-highland.png", "awayBg": "#4a2545", "home": "UCLA", "homeLogo": "IMG_6664.png", "homeBg": "#1d4ed8", "spread": "UCLA -1.5", "ou": "72.5" },
         { "away": "Manitoba Tech", "awayLogo": "manitoba-tech.png", "awayBg": "#1e1b4b", "home": "Illinois", "homeLogo": "IMG_6650.png", "homeBg": "#c2410c", "spread": "MANITOBA TECH -6.5", "ou": "49.5" }
-      ],
+      ]
       "MCAA": [
         { "away": "USC", "awayLogo": "IMG_6665.png", "awayBg": "#881337", "home": "North Platte", "homeLogo": "north-platte.png", "homeBg": "#991b1b", "spread": "USC -3.5", "ou": "55.5" },
         { "away": "Ozark State", "awayLogo": "ozark-state.png", "awayBg": "#14532d", "home": "Rutgers", "homeLogo": "IMG_6663.png", "homeBg": "#991b1b", "spread": "RUTGERS -21.5", "ou": "61.5" },
