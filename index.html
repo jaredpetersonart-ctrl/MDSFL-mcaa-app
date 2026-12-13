@@ -232,6 +232,173 @@
             display: block;
         }
 
+        /* Standings View Styles */
+        .standings-header-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .standings-count-pill {
+            background: rgba(14, 74, 110, 0.55);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            color: var(--accent-blue);
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .stat-leaders-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .stat-leaders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .stat-leader-card {
+            background: #121722;
+            border: 1px solid var(--bg-card-border);
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .stat-leader-helmet {
+            width: 48px;
+            height: 36px;
+            object-fit: contain;
+            margin-bottom: 2px;
+        }
+
+        .stat-leader-cat {
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+        }
+
+        .stat-leader-team {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .stat-leader-val {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.25rem;
+            line-height: 1;
+            color: var(--text-primary);
+        }
+
+        .conference-table-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .conference-banner {
+            background: linear-gradient(90deg, rgba(14, 116, 144, 0.45) 0%, rgba(21, 26, 35, 0.95) 100%);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 9px 12px;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .standings-cols-head {
+            display: grid;
+            grid-template-columns: 42px 1fr 48px 56px 42px;
+            align-items: center;
+            padding: 8px 12px 6px;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .standings-row {
+            display: grid;
+            grid-template-columns: 42px 1fr 48px 56px 42px;
+            align-items: center;
+            padding: 8px 12px;
+            font-size: 0.84rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .standings-row:last-child {
+            border-bottom: none;
+        }
+
+        .standings-row.top-spot {
+            background: rgba(56, 189, 248, 0.06);
+        }
+
+        .standings-rank {
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        .standings-row.top-spot .standings-rank {
+            color: var(--accent-blue);
+        }
+
+        .standings-team-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+            min-width: 0;
+        }
+
+        .standings-helmet {
+            width: 28px;
+            height: 22px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .standings-team-name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .standings-stat {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .standings-stat.overall {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
         .matchup-card {
             background: var(--bg-card);
             border-radius: 16px;
@@ -828,6 +995,7 @@
 
     <nav class="sub-nav">
         <a href="#home" class="sub-tab active" data-pane="tab-home" onclick="switchSubTab(event, 'tab-home')">Home</a>
+        <a href="#standings" class="sub-tab" data-pane="tab-standings" onclick="switchSubTab(event, 'tab-standings')">Standings</a>
         <a href="#news" class="sub-tab" data-pane="tab-news" onclick="switchSubTab(event, 'tab-news')">News</a>
         <a href="#videos" class="sub-tab" data-pane="tab-videos" onclick="switchSubTab(event, 'tab-videos')">Videos</a>
         <a href="#photos" class="sub-tab" data-pane="tab-photos" onclick="switchSubTab(event, 'tab-photos')">Photos</a>
@@ -859,6 +1027,10 @@
                     </div>
                 </div>
             </div>
+        </div>
+
+        <div id="tab-standings" class="view-pane">
+            <div id="standings-container" style="display: flex; flex-direction: column; gap: 16px;"></div>
         </div>
 
         <div id="tab-news" class="view-pane">
@@ -1067,6 +1239,69 @@
         "unlv",
         "missouri"
     ]);
+
+    // =========================================================================
+    // MANUAL CONFERENCE STANDINGS (18 MDSFL SLOTS / 14 MCAA SLOTS)
+    // Cut & paste any { team: ... } row up or down to change its rank (#1-#18 / #1-#14)
+    // =========================================================================
+    const FALLBACK_STANDINGS_DATA = {
+        MDSFL: {
+            title: "MDSFL STANDINGS",
+            banner: "MDSFL CONFERENCE STANDINGS",
+            teamCountLabel: "18 TEAMS",
+            statLeaders: [
+                { label: "TOP OFFENSE", team: "UCLA", value: "65.0 PPG", helmet: "IMG_6664.png" },
+                { label: "TOP DEFENSE", team: "Iowa", value: "3.0 PAPG", helmet: "IMG_6652.png" },
+                { label: "TOP RUSHING", team: "Nebraska", value: "216.0 YPG", helmet: "IMG_6657.png" }
+            ],
+            teams: [
+                { team: "Maryland", helmet: "IMG_6653.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "UCLA", helmet: "IMG_6664.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "Nebraska", helmet: "IMG_6657.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "Indiana", helmet: "IMG_6651.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "Iowa", helmet: "IMG_6652.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "Rutgers", helmet: "IMG_6663.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "Northwestern", helmet: "IMG_6658.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "Minnesota", helmet: "IMG_6656.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "Purdue", helmet: "IMG_6661.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "Washington", helmet: "IMG_6666.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "USC", helmet: "IMG_6665.png", conf: "0-0", overall: "0-0", gb: "0.5" },
+                { team: "Oregon", helmet: "IMG_6660.png", conf: "0-0", overall: "0-0", gb: "0.5" },
+                { team: "Michigan State", helmet: "IMG_6655.png", conf: "0-0", overall: "0-0", gb: "0.5" },
+                { team: "Ohio State", helmet: "IMG_6659.png", conf: "0-0", overall: "0-0", gb: "0.5" },
+                { team: "Penn State", helmet: "IMG_6662.png", conf: "0-0", overall: "0-1", gb: "1.0" },
+                { team: "Michigan", helmet: "IMG_6654.png", conf: "0-0", overall: "0-1", gb: "1.0" },
+                { team: "Wisconsin", helmet: "IMG_6667.png", conf: "0-0", overall: "0-1", gb: "1.0" },
+                { team: "Illinois", helmet: "IMG_6650.png", conf: "0-0", overall: "0-1", gb: "1.0" }
+            ]
+        },
+        MCAA: {
+            title: "MCAA STANDINGS",
+            banner: "MCAA CONFERENCE STANDINGS",
+            teamCountLabel: "14 TEAMS",
+            statLeaders: [
+                { label: "TOP OFFENSE", team: "Gardner State", value: "52.0 PPG", helmet: "gardner-state.png" },
+                { label: "TOP DEFENSE", team: "High Plains", value: "0.0 PAPG", helmet: "high-plain.png" },
+                { label: "TOP RUSHING", team: "Gardner State", value: "196.0 YPG", helmet: "gardner-state.png" }
+            ],
+            teams: [
+                { team: "Gardner State", helmet: "gardner-state.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "Saskatchewan", helmet: "saskatchewan.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "UM Flathead", helmet: "um-flathead.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "High Plains", helmet: "high-plain.png", conf: "0-0", overall: "1-0", gb: "—" },
+                { team: "Idaho Highland", helmet: "idaho-highland.png", conf: "0-0", overall: "0-1", gb: "1.0" },
+                { team: "Cheyenne Mountain", helmet: "cheyenne-mountain.png", conf: "0-0", overall: "0-1", gb: "1.0" },
+                { team: "Park City", helmet: "park-city.png", conf: "0-0", overall: "0-1", gb: "1.0" },
+                { team: "North Platte", helmet: "north-platte.png", conf: "0-0", overall: "0-1", gb: "1.0" },
+                { team: "Ozark State", helmet: "ozark-state.png", conf: "0-0", overall: "0-1", gb: "1.0" },
+                { team: "Manitoba Tech", helmet: "manitoba-tech.png", conf: "0-0", overall: "0-1", gb: "1.0" },
+                { team: "Menomonee", helmet: "menomonee.png", conf: "0-0", overall: "0-1", gb: "1.0" },
+                { team: "Eastern Iowa", helmet: "eastern-iowa.png", conf: "0-0", overall: "0-1", gb: "1.0" },
+                { team: "Saint Cloud", helmet: "saint-cloud.png", conf: "0-0", overall: "0-1", gb: "1.0" },
+                { team: "Arrow Rock", helmet: "arrow-rock.png", conf: "0-0", overall: "0-1", gb: "1.0" }
+            ]
+        }
+    };
 
     const FALLBACK_HOME_DATA = {
         MDSFL: {
@@ -1433,6 +1668,7 @@
     };
 
     let HOME_DATA = JSON.parse(JSON.stringify(FALLBACK_HOME_DATA));
+    let STANDINGS_DATA = JSON.parse(JSON.stringify(FALLBACK_STANDINGS_DATA));
     let RANKINGS_DATA = JSON.parse(JSON.stringify(FALLBACK_RANKINGS_DATA));
     let PRESS_DATA = JSON.parse(JSON.stringify(FALLBACK_PRESS_DATA));
     let TEAMS_DATA = JSON.parse(JSON.stringify(FALLBACK_TEAMS_DATA));
@@ -1558,6 +1794,69 @@
         if (headlineTitle) headlineTitle.textContent = cfg.headlineTitle || `${league} Weekly Headline`;
     }
 
+    function renderStandings(league = currentLeague) {
+        const container = document.getElementById('standings-container');
+        if (!container) return;
+
+        const cfg = (STANDINGS_DATA && STANDINGS_DATA[league]) || FALLBACK_STANDINGS_DATA[league] || FALLBACK_STANDINGS_DATA.MDSFL;
+        const teamList = Array.isArray(cfg.teams) ? cfg.teams : [];
+
+        const leadersHtml = (cfg.statLeaders || []).map(sl => {
+            const matched = findTeamInfo(league, sl.team);
+            const helmetFile = normalizeHelmetFile(sl.helmet || matched.helmet || 'IMG_6668.png');
+            return `
+                <div class="stat-leader-card">
+                    <img src="${helmetFile}" alt="${sl.team}" class="stat-leader-helmet" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                    <div class="stat-leader-cat">${sl.label || ''}</div>
+                    <div class="stat-leader-team">${sl.team || ''}</div>
+                    <div class="stat-leader-val">${sl.value || ''}</div>
+                </div>
+            `;
+        }).join('');
+
+        const rowsHtml = teamList.map((row, idx) => {
+            const rankNum = idx + 1;
+            const matched = findTeamInfo(league, row.team);
+            const helmetFile = normalizeHelmetFile(row.helmet || matched.helmet || 'IMG_6668.png');
+            const rowClass = rankNum === 1 ? 'standings-row top-spot' : 'standings-row';
+
+            return `
+                <div class="${rowClass}">
+                    <div class="standings-rank">#${rankNum}</div>
+                    <div class="standings-team-cell">
+                        <img src="${helmetFile}" alt="${row.team}" class="standings-helmet" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                        <span class="standings-team-name">${row.team || ''}</span>
+                    </div>
+                    <div class="standings-stat">${row.conf ?? '0-0'}</div>
+                    <div class="standings-stat overall">${row.overall ?? '0-0'}</div>
+                    <div class="standings-stat">${row.gb ?? '—'}</div>
+                </div>
+            `;
+        }).join('');
+
+        container.innerHTML = `
+            <div class="standings-header-row">
+                <h2 class="section-title">${cfg.title || `${league} STANDINGS`}</h2>
+                <span class="standings-count-pill">${cfg.teamCountLabel || `${teamList.length} TEAMS`}</span>
+            </div>
+            <div>
+                <div class="stat-leaders-label">${league} STAT LEADERS</div>
+                <div class="stat-leaders-grid">${leadersHtml}</div>
+            </div>
+            <div class="conference-table-card">
+                <div class="conference-banner">${cfg.banner || `${league} CONFERENCE STANDINGS`}</div>
+                <div class="standings-cols-head">
+                    <div>RANK</div>
+                    <div>TEAM</div>
+                    <div style="text-align:center;">CONF</div>
+                    <div style="text-align:center;">OVERALL</div>
+                    <div style="text-align:center;">GB</div>
+                </div>
+                <div>${rowsHtml}</div>
+            </div>
+        `;
+    }
+
     function renderPowerRankings() {
         const container = document.getElementById('power-rankings-container');
         if (!container) return;
@@ -1634,6 +1933,7 @@
     function renderAllCurrentViews(league = currentLeague, week = currentWeek) {
         applyHomeHeadlines(league);
         renderHomeFeaturedMatchup(league);
+        renderStandings(league);
         renderPowerRankings();
         renderPressConferences();
         renderWeekPills();
@@ -1654,26 +1954,36 @@
             if (!data || typeof data !== 'object') return;
 
             if (data.home) HOME_DATA = data.home;
+            if (data.standings) STANDINGS_DATA = data.standings;
             if (data.powerRankings) RANKINGS_DATA = data.powerRankings;
             if (Array.isArray(data.pressConferences)) PRESS_DATA = data.pressConferences;
             if (data.teams) TEAMS_DATA = data.teams;
             if (data.trophies) TROPHY_GAMES_DATA = data.trophies;
             if (data.betting) BETTING_LINES_DATA = data.betting;
-            if (data.podcast && typeof data.podcast === 'object') {
-                setTextIfPresent('podcast-ep-tag', data.podcast.tag);
-                setTextIfPresent('podcast-ep-title', data.podcast.title);
-                setTextIfPresent('podcast-ep-desc', data.podcast.description);
-                const spotifyLink = document.getElementById('podcast-spotify-link');
-                if (spotifyLink && data.podcast.spotifyUrl) {
-                    spotifyLink.href = data.podcast.spotifyUrl;
-                }
-                if (data.podcast.audioFile) {
+            if (data.podcast) {
+                const latestEp = Array.isArray(data.podcast) ? data.podcast[0] : data.podcast;
+                if (latestEp && typeof latestEp === 'object') {
+                    setTextIfPresent('podcast-ep-tag', latestEp.tag);
+                    setTextIfPresent('podcast-ep-title', latestEp.title);
+                    setTextIfPresent('podcast-ep-desc', latestEp.description);
+
+                    const spotifyLink = document.getElementById('podcast-spotify-link');
+                    if (spotifyLink && latestEp.spotifyUrl) {
+                        spotifyLink.href = latestEp.spotifyUrl;
+                    }
+
                     const player = document.getElementById('podcast-audio-player');
                     const sourceEl = document.getElementById('podcast-audio-src');
-                    if (sourceEl) sourceEl.src = data.podcast.audioFile;
-                    if (player) {
-                        player.src = data.podcast.audioFile;
-                        player.load();
+                    if (latestEp.audioFile) {
+                        if (sourceEl) sourceEl.src = latestEp.audioFile;
+                        if (player) {
+                            player.style.display = '';
+                            player.src = latestEp.audioFile;
+                            player.load();
+                        }
+                    } else if (player) {
+                        player.removeAttribute('src');
+                        player.style.display = 'none';
                     }
                 }
             }
@@ -1945,8 +2255,10 @@
         });
 
         document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-        const homeNav = document.getElementById('bnav-home');
-        if (homeNav) homeNav.classList.add('active');
+        if (paneId === 'tab-home') {
+            const homeNav = document.getElementById('bnav-home');
+            if (homeNav) homeNav.classList.add('active');
+        }
     }
 
     function switchBottomNav(e, paneId, navId) {
