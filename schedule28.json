@@ -224,6 +224,17 @@
         "ctaUrl": "#recap"
       },
       {
+        "away": "Iowa",
+        "home": "Purdue",
+        "day": "SAT",
+        "status": "TBD",
+        "score": "",
+        "gotw": false,
+        "recapNote": "",
+        "ctaLabel": "Stream on Twitch",
+        "ctaUrl": "#recap"
+      },
+      {
         "away": "Park City",
         "home": "Menomonee",
         "day": "SAT",
