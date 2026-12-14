@@ -120,12 +120,13 @@
       "body": "“I want teams to realize one thing. I’m a southern boy who watch HBCUs go to war every Saturday. That taught me one thing, who see what a real team is made of when things get dirty. This year, we gonna see what these teams are made of.\n\nWhen you play Minnesota, it’s gonna be ugly. It’s finna be grimy, and it’s finna be dirty. You gonna earn every yard, every point, and you gonna get that football rammed down your throat. We’re gonna see who sinks or swims. This is one team.\nOne heartbeat. Be ready to see what your team’s heart looks like, cuz we’re ready to rip it out slow and painful.”"
     }
   ],
-  "powerRankings": {
-  "MDSFL": {
-    "tag": "Power Rankings • MDSFL Year 3 Week 2",
-    "title": "PFT’s Week 2 MDSFL Power Rankings",
-    "intro": "Week 1 is officially in the books, and the separation between contenders, pretenders, and programs in crisis is already starting to show. Some teams flexed with statements on the road; others got exposed in ugly fashion.",
-    "items": [
+  "powerRankings": [
+      {
+        "MDSFL": {
+          "tag": "Power Rankings • MDSFL Year 3 Week 2",
+          "title": "PFT’s Week 2 MDSFL Power Rankings",
+          "intro": "Week 1 is officially in the books, and the separation between contenders, pretenders, and programs in crisis is already starting to show. Some teams flexed with statements on the road; others got exposed in ugly fashion.",
+          "items": [
       {
         "header": "1. Maryland Terps (2–0)",
         "meta": "Week 1: W 55–21 at Michigan",
@@ -218,11 +219,11 @@
       }
     ]
   },
-  "MCAA": {
-    "tag": "Power Rankings • MCAA Year 3 Week 2",
-    "title": "PFT’s Week 2 MCAA Power Rankings",
-    "intro": "Two weeks into Year 3 and the MCAA hierarchy has been completely reshuffled. Gardner State is the lone undefeated team left standing at 2–0, a handful of squads are digging out of 1–1 splits, and last week’s top dog is suddenly staring up at the rest of the league at 0–2.",
-    "items": [
+      "MCAA": {
+        "tag": "Power Rankings • MCAA Year 3 Week 2",
+        "title": "PFT’s Week 2 MCAA Power Rankings",
+        "intro": "Two weeks into Year 3 and the MCAA hierarchy has been completely reshuffled. Gardner State is the lone undefeated team left standing at 2–0, a handful of squads are digging out of 1–1 splits, and last week’s top dog is suddenly staring up at the rest of the league at 0–2.",
+        "items": [
       {
         "header": "1. Gardner State Prairie Bears (2–0)",
         "meta": "Week 1: W 55–3 at Notre Sainte",
