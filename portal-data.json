@@ -370,21 +370,21 @@
       { "trophyName": "The Wasatch-Laramie Classic", "trophyImg": "wasatch-laramie.png", "leftLabel": "Raiders", "leftHelmet": "cheyenne-mountain.png", "rightLabel": "Foxes", "rightHelmet": "park-city.png", "status": "FINAL", "score": "56 - 38", "recap": "" }
     ]
   },
-  "betting": {
+   "betting": {
     "MDSFL": [
-      { "away": "Penn State", "awayLogo": "IMG_6662.png", "awayBg": "#1e3a8a", "home": "Arrow Rock", "homeLogo": "arrow-rock.png", "homeBg": "#6b1d2f", "spread": "PENN STATE -24.5", "ou": "56.5" },
-      { "away": "Cheyenne Mountain", "awayLogo": "cheyenne-mountain.png", "awayBg": "#1e3a8a", "home": "Saint Cloud", "homeLogo": "saint-cloud.png", "homeBg": "#0284c7", "spread": "CHEYENNE MOUNTAIN -14.5", "ou": "62.5" },
-      { "away": "Ohio State", "awayLogo": "IMG_6659.png", "awayBg": "#111827", "home": "Eastern Iowa", "homeLogo": "eastern-iowa.png", "homeBg": "#eab308", "spread": "OHIO STATE -7.5", "ou": "48.5" },
-      { "away": "High Plains", "awayLogo": "high-plain.png", "awayBg": "#c2410c", "home": "Oregon", "homeLogo": "IMG_6660.png", "homeBg": "#14532d", "spread": "OREGON -3.5", "ou": "44.5" },
-      { "away": "Idaho Highland", "awayLogo": "idaho-highland.png", "awayBg": "#4a2545", "home": "UCLA", "homeLogo": "IMG_6664.png", "homeBg": "#1d4ed8", "spread": "UCLA -1.5", "ou": "72.5" },
-      { "away": "Manitoba Tech", "awayLogo": "manitoba-tech.png", "awayBg": "#1e1b4b", "home": "Illinois", "homeLogo": "IMG_6650.png", "homeBg": "#c2410c", "spread": "MANITOBA TECH -6.5", "ou": "49.5" }
+      { "away": "Arrow Rock", "awayLogo": "arrow-rock.png", "awayBg": "#6b1d2f", "home": "Northwestern", "homeLogo": "IMG_6658.png", "homeBg": "#4c1d95", "spread": "NORTHWESTERN -34.5", "ou": "66.5" },
+      { "away": "Indiana", "awayLogo": "IMG_6651.png", "awayBg": "#991b1b", "home": "Gardner State", "homeLogo": "gardner-state.png", "homeBg": "#14532d", "spread": "INDIANA -3.5", "ou": "68.5" },
+      { "away": "High Plains", "awayLogo": "high-plain.png", "awayBg": "#c2410c", "home": "USC", "homeLogo": "IMG_6665.png", "homeBg": "#881337", "spread": "USC -17.5", "ou": "56.5" },
+      { "away": "Wisconsin", "awayLogo": "IMG_6667.png", "awayBg": "#991b1b", "home": "Menomonee", "homeLogo": "menomonee.png", "homeBg": "#0f2942", "spread": "MENOMONEE -1.5", "ou": "63.5" },
+      { "away": "Michigan", "awayLogo": "IMG_6654.png", "awayBg": "#1e3a8a", "home": "Park City", "homeLogo": "park-city.png", "homeBg": "#c2410c", "spread": "MICHIGAN -4.5", "ou": "69.5" },
+      { "away": "Maryland", "awayLogo": "IMG_6653.png", "awayBg": "#991b1b", "home": "Saint Cloud", "homeLogo": "saint-cloud.png", "homeBg": "#0284c7", "spread": "MARYLAND -27.5", "ou": "64.5" },
+      { "away": "Nebraska", "awayLogo": "IMG_6657.png", "awayBg": "#991b1b", "home": "UM Flathead", "homeLogo": "um-flathead.png", "homeBg": "#d97706", "spread": "NEBRASKA -14.5", "ou": "61.5" },
+      { "away": "UCLA", "awayLogo": "IMG_6664.png", "awayBg": "#1d4ed8", "home": "Washington", "homeLogo": "IMG_6666.png", "homeBg": "#4c1d95", "spread": "UCLA -9.5", "ou": "66.5" }
     ],
     "MCAA": [
-      { "away": "USC", "awayLogo": "IMG_6665.png", "awayBg": "#881337", "home": "North Platte", "homeLogo": "north-platte.png", "homeBg": "#991b1b", "spread": "USC -3.5", "ou": "55.5" },
-      { "away": "Ozark State", "awayLogo": "ozark-state.png", "awayBg": "#14532d", "home": "Rutgers", "homeLogo": "IMG_6663.png", "homeBg": "#991b1b", "spread": "RUTGERS -21.5", "ou": "61.5" },
-      { "away": "Park City", "awayLogo": "park-city.png", "awayBg": "#c2410c", "home": "Menomonee", "homeLogo": "menomonee.png", "homeBg": "#0f2942", "spread": "PARK CITY -6.5", "ou": "64.5" },
-      { "away": "Rutgers", "awayLogo": "IMG_6663.png", "awayBg": "#991b1b", "home": "Saskatchewan", "homeLogo": "saskatchewan.png", "homeBg": "#14532d", "spread": "SASKATCHEWAN -2.5", "ou": "54.5" },
-      { "away": "UM Flathead", "awayLogo": "um-flathead.png", "awayBg": "#d97706", "home": "Michigan State", "homeLogo": "IMG_6655.png", "homeBg": "#14532d", "spread": "MICHIGAN STATE -3.5", "ou": "52.5" }
+      { "away": "Eastern Iowa", "awayLogo": "eastern-iowa.png", "awayBg": "#eab308", "home": "Saskatchewan", "homeLogo": "saskatchewan.png", "homeBg": "#14532d", "spread": "SASKATCHEWAN -13.5", "ou": "51.5" },
+      { "away": "Idaho Highland", "awayLogo": "idaho-highland.png", "awayBg": "#4a2545", "home": "North Platte", "homeLogo": "north-platte.png", "homeBg": "#991b1b", "spread": "IDAHO HIGHLAND -3.5", "ou": "55.5" },
+      { "away": "Manitoba Tech", "awayLogo": "manitoba-tech.png", "awayBg": "#1e1b4b", "home": "Ozark State", "homeLogo": "ozark-state.png", "homeBg": "#14532d", "spread": "OZARK STATE -7.5", "ou": "52.5" }
     ]
   },
   "podcast": {
