@@ -1,18 +1,18 @@
 {
   "home": {
     "MDSFL": {
-      "heroImg": "IMG_6668.png",
+      "heroImg": "mdsfl-hero.png",
       "heroAlt": "MDSFL Hero Feature",
-      "heroFallbacks": ["mdsfl-hero.png", "idaho-ucla.png"],
-      "headlineImg": "idaho-ucla.png",
-      "headlineAlt": "Idaho Highland vs. UCLA Week 1 matchup",
+      "heroFallbacks": ["mdsfl-hero.png", ".png"],
+      "headlineImg": ".png",
+      "headlineAlt": "Nebraska vs. UM-Flathead Week 2 matchup",
       "headlineFallbacks": ["IMG_6668.png"],
       "headlineTag": "MDSFL/MCAA GAME OF THE WEEK",
-      "headlineTitle": "The Gauntlet Continues in Week 1",
+      "headlineTitle": "Nebraska Welcomes UM-Flathead to Their First GOTW",
       "featuredMatchup": {
         "weekLabel": "Week 1 Matchup",
-        "away": "Idaho Highland",
-        "home": "UCLA",
+        "away": "Nebraska",
+        "home": "UM-Flathead",
         "status": "TBD",
         "score": "",
         "recapUrl": "#schedule"
@@ -22,15 +22,15 @@
       "heroImg": "mcaa-hero.png",
       "heroAlt": "MCAA Hero Feature",
       "heroFallbacks": ["IMG_6668.png"],
-      "headlineImg": "idaho-ucla.png",
+      "headlineImg": ".png",
       "headlineAlt": "MCAA Headline",
       "headlineFallbacks": ["mcaa-hero.png", "IMG_6668.png"],
-      "headlineTag": "MCAA/MDSFL GAME OF THE WEEK",
-      "headlineTitle": "The Crags Are Looking to Bounce Back",
+      "headlineTag": "Yellowbellies Get GOTW",
+      "headlineTitle": "The Yellowbellies receive GOTW Honors",
       "featuredMatchup": {
-        "weekLabel": "Week 1 Matchup",
-        "away": "Idaho Highland",
-        "home": "UCLA",
+        "weekLabel": "Week 2 Matchup",
+        "away": "Nebraska",
+        "home": "UM-Flathead",
         "status": "TBD",
         "score": "",
         "recapUrl": "#more"
