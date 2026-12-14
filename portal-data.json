@@ -120,184 +120,183 @@
       "body": "“I want teams to realize one thing. I’m a southern boy who watch HBCUs go to war every Saturday. That taught me one thing, who see what a real team is made of when things get dirty. This year, we gonna see what these teams are made of.\n\nWhen you play Minnesota, it’s gonna be ugly. It’s finna be grimy, and it’s finna be dirty. You gonna earn every yard, every point, and you gonna get that football rammed down your throat. We’re gonna see who sinks or swims. This is one team.\nOne heartbeat. Be ready to see what your team’s heart looks like, cuz we’re ready to rip it out slow and painful.”"
     }
   ],
-  "powerRankings": [
-      {
-        "MDSFL": {
-          "tag": "Power Rankings • MDSFL Year 3 Week 2",
-          "title": "PFT’s Week 2 MDSFL Power Rankings",
-          "intro": "Week 1 is officially in the books, and the separation between contenders, pretenders, and programs in crisis is already starting to show. Some teams flexed with statements on the road; others got exposed in ugly fashion.",
-          "items": [
-      {
+  "powerRankings": {
+    "MDSFL": {
+      "tag": "Power Rankings • MDSFL Year 3 Week 2",
+      "title": "PFT’s Week 2 MDSFL Power Rankings",
+      "intro": "Week 1 is officially in the books, and the separation between contenders, pretenders, and programs in crisis is already starting to show. Some teams flexed with statements on the road; others got exposed in ugly fashion.",
+      "items": [
+        {
         "header": "1. Maryland Terps (2–0)",
         "meta": "Week 1: W 55–21 at Michigan",
         "body": "Big Jim Tater Jr. answered a tight Week 0 overtime scare by walking into Michigan and hanging 55 points on 441 total yards (314 passing, 3 passing TDs, 10.8 yards per play). Maryland looks completely locked in on both sides of the ball right now."
-      },
-      {
-        "header": "2. UCLA Bruins (2–0)",
-        "meta": "Week 1: W 42–31 vs. Idaho Highland",
-        "body": "Following up a 65-point Week 0 eruption with a 42–31 win over a tough Idaho Highland squad behind 523 total yards (309 passing, 214 rushing, 6 total TDs) keeps UCLA right on Maryland’s heels. When the Bruins convert 8-of-10 on third down, they’re nearly impossible to stop."
-      },
-      {
-        "header": "3. Iowa Hawkeyes (2–0)",
-        "meta": "Week 1: W 45–3 at Purdue",
-        "body": "Bryson Steele’s defense pitched another gem in a 45–3 road rout of Purdue, holding the Boilermakers to 212 total yards and 2.8 yards per pass. Nobody in the MDSFL makes life more miserable for an offense than Iowa."
-      },
-      {
-        "header": "4. Rutgers Scarlet Knights (2–0)",
-        "meta": "Week 1: W 41–14 at Saskatchewan",
-        "body": "Dihk Long’s group went on the road and dismantled Saskatchewan 41–14 behind 406 total yards (275 passing, 4 passing TDs, 13.1 yards per pass) and a 31-point second quarter. Starting 2–0 with that kind of efficiency puts Rutgers squarely in the upper tier."
-      },
-      {
-        "header": "5. Nebraska Cornhuskers (1–0)",
-        "meta": "Week 1: Idle",
-        "body": "A 62–7 Week 0 demolition of St. Cloud still carries weight, especially given how cleanly Nebraska controlled both lines of scrimmage. Now it’s about keeping that momentum rolling."
-      },
-      {
-        "header": "6. Indiana Hoosiers (1–0)",
-        "meta": "Week 1: Idle",
-        "body": "Himothy Himpson’s crew hung 63 points and 565 total yards on Arrow Rock in Week 0, looking explosive from the opening whistle. Until Indiana hits a bump in the road, that offensive ceiling demands respect."
-      },
-      {
-        "header": "7. Penn State Nittany Lions (1–1)",
-        "meta": "Week 1: W 73–21 at Arrow Rock",
-        "body": "After an overtime loss in Week 0, Penn State went to Arrow Rock and exploded for 73 points and 691 total yards (622 passing, 6 passing TDs, 17.3 yards per pass, 4 rushing TDs). You can’t ignore 691 yards in a single afternoon, even against overmatched competition."
-      },
-      {
-        "header": "8. USC Trojans (1–0)",
-        "meta": "Week 1: W 45–14 at North Platte",
-        "body": "John Wayne’s squad opened its Year 3 slate with a 45–14 win at North Platte, putting up 361 total yards (230 passing, 3 passing TDs, 131 rushing) and hitting 8.2 yards per play. Clean, decisive, and right where expected."
-      },
-      {
-        "header": "9. Northwestern Wildcats (1–0)",
-        "meta": "Week 1: Idle",
-        "body": "Landen Tornow’s offense came out firing in a 48–30 Week 0 win over Cheyenne Mountain, and Northwestern’s ground game has been a calling card early. Pairing that punch with steady situational stops is the next step."
-      },
-      {
-        "header": "10. Oregon Ducks (1–0)",
-        "meta": "Week 1: W 42–21 vs. High Plain A&M",
-        "body": "Opening Year 3 with a 42–21 home win over High Plain A&M behind 400 total yards (236 rushing, 2 rushing TDs, 164 passing) gives Oregon a smooth start. Solid execution on the ground set the tone."
-      },
-      {
-        "header": "11. Michigan State Spartans (1–0)",
-        "meta": "Week 1: W 36–34 vs. UM-Flathead",
-        "body": "Michigan State survived a 36–34 nail-biter at home against UM-Flathead behind 486 total yards (251 rushing, 235 passing, 10.8 yards per play) and a perfect 7-for-7 mark on third down. It wasn’t a defensive clinic, but getting a win is getting a win."
-      },
-      {
-        "header": "12. Washington Huskies (1–0)",
-        "meta": "Week 1: Idle",
-        "body": "Routing Manitoba Tech 58–14 on 10.0 yards per play in Week 0 erased a lot of bad memories from a year ago. Washington looks far more dangerous offensively out of the gate."
-      },
-      {
-        "header": "13. Ohio State Buckeyes (1–0)",
-        "meta": "Week 1: W 20–13 at Eastern Iowa",
-        "body": "Allen Hall’s Ohio State debut ended in a gritty 20–13 road win at Eastern Iowa, leaning on 249 rushing yards and 14 fourth-quarter points to pull away. The passing game only managed 55 yards, so there’s plenty of room to grow, but starting 1–0 beats the alternative."
-      },
-      {
-        "header": "14. Minnesota Golden Gophers (1–1)",
-        "meta": "Week 1: L 3–44 at Ozark State",
-        "body": "After surviving a 35–31 shootout in Week 0, Minnesota got blown out 44–3 at Ozark State (267 total yards, 0 offensive TDs). A 41-point drop-off from one week to the next raises real questions about consistency."
-      },
-      {
-        "header": "15. Purdue Boilermakers (1–1)",
-        "meta": "Week 1: L 3–45 vs. Iowa",
-        "body": "Coming off an emotional Week 0 overtime win, Purdue got steamrolled 45–3 at home by Iowa (212 total yards, 68 passing yards). Reality hit hard in West Lafayette in Week 1."
-      },
-      {
-        "header": "16. Wisconsin Badgers (0–1)",
-        "meta": "Week 1: Idle",
-        "body": "Dropping a 38–35 home game to UM-Flathead in Week 0 despite putting up 480 total yards is a tough early blow. Wisconsin needs to clean up the late breakdowns before things snowball."
-      },
-      {
-        "header": "17. Michigan Wolverines (0–2)",
-        "meta": "Week 1: L 21–55 vs. Maryland",
-        "body": "Following a 52–45 overtime loss in Week 0, Michigan got rolled 55–21 at home by Maryland while allowing 10.8 yards per play. Starting 0–2 with back-to-back high-scoring defeats puts major heat on Ann Arbor."
-      },
-      {
-        "header": "18. Illinois Fighting Illini (0–2)",
-        "meta": "Week 1: L 7–38 vs. Manitoba Tech",
-        "body": "After getting shut out 20–0 in Week 0, Jared Peterson’s squad lost 38–7 at home to Manitoba Tech (247 total yards, 1-for-8 on third down) and now heads into the bye week. Owning the disappointment and doing a full staff-wide audit during the bye is the only way forward from 0–2."
-      }
-    ]
-  },
-      "MCAA": {
-        "tag": "Power Rankings • MCAA Year 3 Week 2",
-        "title": "PFT’s Week 2 MCAA Power Rankings",
-        "intro": "Two weeks into Year 3 and the MCAA hierarchy has been completely reshuffled. Gardner State is the lone undefeated team left standing at 2–0, a handful of squads are digging out of 1–1 splits, and last week’s top dog is suddenly staring up at the rest of the league at 0–2.",
-        "items": [
-      {
-        "header": "1. Gardner State Prairie Bears (2–0)",
-        "meta": "Week 1: W 55–3 at Notre Sainte",
-        "body": "Gardner State is the only MCAA program still unbeaten at 2–0 after rolling past Notre Sainte 55–3 behind 545 total yards (292 passing, 253 rushing, 10.3 yards per play), building on a Week 0 road overtime win at Michigan. Balanced, explosive, and setting the pace in the conference right now."
-      },
-      {
-        "header": "2. Ozark State Hellbenders (1–1)",
-        "meta": "Week 1: W 44–3 vs. Minnesota",
-        "body": "Marty Byrde’s group bounced back in a big way from a Week 0 loss at Rutgers by blowing out Minnesota 44–3 behind 472 total yards (244 passing, 4 passing TDs, 228 rushing, 2 rushing TDs). That defensive clampdown is a huge statement after a rough opener."
-      },
-      {
-        "header": "3. Menomonee Wolfpack (1–1)",
-        "meta": "Week 1: W 45–30 vs. Park City",
-        "body": "Menomonee answered a narrow Week 0 loss at Minnesota with a 45–30 home win over Park City, piling up 497 total yards and five rushing touchdowns on 263 ground yards. The ground game is humming when the Wolfpack stay on schedule."
-      },
-      {
-        "header": "4. Saskatchewan Harvest (1–1)",
-        "meta": "Week 1: L 14–41 vs. Rutgers",
-        "body": "After pulling off a thrilling Week 0 road overtime win at Penn State, Ethan Stead’s squad got hit with a 41–14 home loss to Rutgers (203 total yards, 5.0 yards per play). Still dangerous offensively, though the protection and defense need to steady themselves."
-      },
-      {
-        "header": "5. UM-Flathead Yellowbellies (1–1)",
-        "meta": "Week 1: L 34–36 at Michigan State",
-        "body": "Eddie McDawns’ squad followed up its stunning Week 0 road win at Wisconsin by pushing Michigan State to the wire in a 36–34 road loss, racking up 430 total yards (241 passing, 3 passing TDs, 189 rushing). Going toe-for-toe with Big Ten opposition in consecutive weeks proves last year’s 0–12 season is ancient history."
-      },
-      {
-        "header": "6. High Plains A&M Mustangs (1–1)",
-        "meta": "Week 1: L 21–42 at Oregon",
-        "body": "High Plains opened Year 3 with a clean 20–0 shutout at Illinois before dropping a 42–21 road decision at Oregon (290 total yards, 229 passing, 61 rushing). Still a solid 1–1 start on the road against two MDSFL programs."
-      },
-      {
-        "header": "7. Saint Cloud Norsemen (1–1)",
-        "meta": "Week 1: W 36–34 (OT) vs. Cheyenne Mountain",
-        "body": "After getting buried 62–7 at Nebraska in Week 0, Saint Cloud rebounded in dramatic fashion with a 36–34 overtime home win over Cheyenne Mountain behind 467 total yards (352 passing, 115 rushing). Big resilience after a brutal opener."
-      },
-      {
-        "header": "8. Manitoba Tech Mammoth (1–1)",
-        "meta": "Week 1: W 38–7 at Illinois",
-        "body": "Manitoba Tech shook off a 58–14 Week 0 defeat at Washington by going on the road and beating Illinois 38–7 behind 318 total yards (228 rushing, 9.5 yards per rush, 8.8 yards per play). Running the ball like that changes the whole identity of the offense."
-      },
-      {
-        "header": "9. Cheyenne Mountain Raiders (0–2)",
-        "meta": "Week 1: L 34–36 (OT) at Saint Cloud",
-        "body": "Cheyenne Mountain rushed for 307 yards on 44 carries (7.0 yards per rush) in a 36–34 overtime loss at Saint Cloud, falling to 0–2 after a 48–30 Week 0 loss at Northwestern. Moving the football hasn’t been the issue; closing games out has."
-      },
-      {
-        "header": "10. Park City Foxes (0–2)",
-        "meta": "Week 1: L 30–45 at Menomonee",
-        "body": "Park City put up 481 total yards (410 passing, 2 passing TDs) in a 45–30 loss at Menomonee, dropping to 0–2 after a 65–32 Week 0 loss at UCLA. The passing attack can light up a scoreboard, but the defense is giving up way too many points."
-      },
-      {
-        "header": "11. North Platte Express (0–2)",
-        "meta": "Week 1: L 14–45 vs. USC",
-        "body": "After pushing Purdue to overtime in Week 0, North Platte fell 45–14 at home to USC despite totaling 366 yards (298 passing, 2 passing TDs). Competitive stretches haven’t translated into a win yet."
-      },
-      {
-        "header": "12. Eastern Iowa Falcons (0–2)",
-        "meta": "Week 1: L 13–20 vs. Ohio State",
-        "body": "Nick Bryson’s Falcons battled in a 20–13 home loss to Ohio State, holding the Buckeyes to 55 passing yards while generating 185 total yards of their own (115 rushing, 70 passing). Better fight in Week 1, even at 0–2."
-      },
-      {
-        "header": "13. Idaho Highland Craghorns (0–2)",
-        "meta": "Week 1: L 31–42 at UCLA",
-        "body": "From taking No. 2 Maryland to overtime in Week 0 to dropping a 42–31 road game at UCLA (303 total yards, 220 rushing at 11.0 yards per carry, only 7 first downs), Idaho Highland’s 0–2 record is jarring—even against two powerhouse MDSFL programs. The Crags still have explosiveness, but they need a win to stop the slide."
-      },
-      {
-        "header": "14. Arrow Rock Jaguars (0–2)",
-        "meta": "Week 1: L 21–73 vs. Penn State",
-        "body": "Darius Whitaker’s squad gave up 73 points and 691 total yards in a 73–21 home loss to Penn State after a 63–7 Week 0 defeat at Indiana. Major overhaul needed on defense before the schedule gets any kinder."
+        },
+        {
+          "header": "2. UCLA Bruins (2–0)",
+          "meta": "Week 1: W 42–31 vs. Idaho Highland",
+          "body": "Following up a 65-point Week 0 eruption with a 42–31 win over a tough Idaho Highland squad behind 523 total yards (309 passing, 214 rushing, 6 total TDs) keeps UCLA right on Maryland’s heels. When the Bruins convert 8-of-10 on third down, they’re nearly impossible to stop."
+        },
+        {
+          "header": "3. Iowa Hawkeyes (2–0)",
+          "meta": "Week 1: W 45–3 at Purdue",
+          "body": "Bryson Steele’s defense pitched another gem in a 45–3 road rout of Purdue, holding the Boilermakers to 212 total yards and 2.8 yards per pass. Nobody in the MDSFL makes life more miserable for an offense than Iowa."
+        },
+        {
+          "header": "4. Rutgers Scarlet Knights (2–0)",
+          "meta": "Week 1: W 41–14 at Saskatchewan",
+          "body": "Dihk Long’s group went on the road and dismantled Saskatchewan 41–14 behind 406 total yards (275 passing, 4 passing TDs, 13.1 yards per pass) and a 31-point second quarter. Starting 2–0 with that kind of efficiency puts Rutgers squarely in the upper tier."
+        },
+        {
+          "header": "5. Nebraska Cornhuskers (1–0)",
+          "meta": "Week 1: Idle",
+          "body": "A 62–7 Week 0 demolition of St. Cloud still carries weight, especially given how cleanly Nebraska controlled both lines of scrimmage. Now it’s about keeping that momentum rolling."
+        },
+        {
+          "header": "6. Indiana Hoosiers (1–0)",
+          "meta": "Week 1: Idle",
+          "body": "Himothy Himpson’s crew hung 63 points and 565 total yards on Arrow Rock in Week 0, looking explosive from the opening whistle. Until Indiana hits a bump in the road, that offensive ceiling demands respect."
+        },
+        {
+          "header": "7. Penn State Nittany Lions (1–1)",
+          "meta": "Week 1: W 73–21 at Arrow Rock",
+          "body": "After an overtime loss in Week 0, Penn State went to Arrow Rock and exploded for 73 points and 691 total yards (622 passing, 6 passing TDs, 17.3 yards per pass, 4 rushing TDs). You can’t ignore 691 yards in a single afternoon, even against overmatched competition."
+        },
+        {
+          "header": "8. USC Trojans (1–0)",
+          "meta": "Week 1: W 45–14 at North Platte",
+          "body": "John Wayne’s squad opened its Year 3 slate with a 45–14 win at North Platte, putting up 361 total yards (230 passing, 3 passing TDs, 131 rushing) and hitting 8.2 yards per play. Clean, decisive, and right where expected."
+        },
+        {
+          "header": "9. Northwestern Wildcats (1–0)",
+          "meta": "Week 1: Idle",
+          "body": "Landen Tornow’s offense came out firing in a 48–30 Week 0 win over Cheyenne Mountain, and Northwestern’s ground game has been a calling card early. Pairing that punch with steady situational stops is the next step."
+        },
+        {
+          "header": "10. Oregon Ducks (1–0)",
+          "meta": "Week 1: W 42–21 vs. High Plain A&M",
+          "body": "Opening Year 3 with a 42–21 home win over High Plain A&M behind 400 total yards (236 rushing, 2 rushing TDs, 164 passing) gives Oregon a smooth start. Solid execution on the ground set the tone."
+        },
+        {
+          "header": "11. Michigan State Spartans (1–0)",
+          "meta": "Week 1: W 36–34 vs. UM-Flathead",
+          "body": "Michigan State survived a 36–34 nail-biter at home against UM-Flathead behind 486 total yards (251 rushing, 235 passing, 10.8 yards per play) and a perfect 7-for-7 mark on third down. It wasn’t a defensive clinic, but getting a win is getting a win."
+        },
+        {
+          "header": "12. Washington Huskies (1–0)",
+          "meta": "Week 1: Idle",
+          "body": "Routing Manitoba Tech 58–14 on 10.0 yards per play in Week 0 erased a lot of bad memories from a year ago. Washington looks far more dangerous offensively out of the gate."
+        },
+        {
+          "header": "13. Ohio State Buckeyes (1–0)",
+          "meta": "Week 1: W 20–13 at Eastern Iowa",
+          "body": "Allen Hall’s Ohio State debut ended in a gritty 20–13 road win at Eastern Iowa, leaning on 249 rushing yards and 14 fourth-quarter points to pull away. The passing game only managed 55 yards, so there’s plenty of room to grow, but starting 1–0 beats the alternative."
+        },
+        {
+          "header": "14. Minnesota Golden Gophers (1–1)",
+          "meta": "Week 1: L 3–44 at Ozark State",
+          "body": "After surviving a 35–31 shootout in Week 0, Minnesota got blown out 44–3 at Ozark State (267 total yards, 0 offensive TDs). A 41-point drop-off from one week to the next raises real questions about consistency."
+        },
+        {
+          "header": "15. Purdue Boilermakers (1–1)",
+          "meta": "Week 1: L 3–45 vs. Iowa",
+          "body": "Coming off an emotional Week 0 overtime win, Purdue got steamrolled 45–3 at home by Iowa (212 total yards, 68 passing yards). Reality hit hard in West Lafayette in Week 1."
+        },
+        {
+          "header": "16. Wisconsin Badgers (0–1)",
+          "meta": "Week 1: Idle",
+          "body": "Dropping a 38–35 home game to UM-Flathead in Week 0 despite putting up 480 total yards is a tough early blow. Wisconsin needs to clean up the late breakdowns before things snowball."
+        },
+        {
+          "header": "17. Michigan Wolverines (0–2)",
+          "meta": "Week 1: L 21–55 vs. Maryland",
+          "body": "Following a 52–45 overtime loss in Week 0, Michigan got rolled 55–21 at home by Maryland while allowing 10.8 yards per play. Starting 0–2 with back-to-back high-scoring defeats puts major heat on Ann Arbor."
+        },
+        {
+          "header": "18. Illinois Fighting Illini (0–2)",
+          "meta": "Week 1: L 7–38 vs. Manitoba Tech",
+          "body": "After getting shut out 20–0 in Week 0, Jared Peterson’s squad lost 38–7 at home to Manitoba Tech (247 total yards, 1-for-8 on third down) and now heads into the bye week. Owning the disappointment and doing a full staff-wide audit during the bye is the only way forward from 0–2."
+        }
+      ]
+    },
+    "MCAA": {
+      "tag": "Power Rankings • MCAA Year 3 Week 2",
+      "title": "PFT’s Week 2 MCAA Power Rankings",
+      "intro": "Two weeks into Year 3 and the MCAA hierarchy has been completely reshuffled. Gardner State is the lone undefeated team left standing at 2–0, a handful of squads are digging out of 1–1 splits, and last week’s top dog is suddenly staring up at the rest of the league at 0–2.",
+      "items": [
+        {
+          "header": "1. Gardner State Prairie Bears (2–0)",
+          "meta": "Week 1: W 55–3 at Notre Sainte",
+          "body": "Gardner State is the only MCAA program still unbeaten at 2–0 after rolling past Notre Sainte 55–3 behind 545 total yards (292 passing, 253 rushing, 10.3 yards per play), building on a Week 0 road overtime win at Michigan. Balanced, explosive, and setting the pace in the conference right now."
+        },
+        {
+          "header": "2. Ozark State Hellbenders (1–1)",
+          "meta": "Week 1: W 44–3 vs. Minnesota",
+          "body": "Marty Byrde’s group bounced back in a big way from a Week 0 loss at Rutgers by blowing out Minnesota 44–3 behind 472 total yards (244 passing, 4 passing TDs, 228 rushing, 2 rushing TDs). That defensive clampdown is a huge statement after a rough opener."
+        },
+        {
+          "header": "3. Menomonee Wolfpack (1–1)",
+          "meta": "Week 1: W 45–30 vs. Park City",
+          "body": "Menomonee answered a narrow Week 0 loss at Minnesota with a 45–30 home win over Park City, piling up 497 total yards and five rushing touchdowns on 263 ground yards. The ground game is humming when the Wolfpack stay on schedule."
+        },
+        {
+          "header": "4. Saskatchewan Harvest (1–1)",
+          "meta": "Week 1: L 14–41 vs. Rutgers",
+          "body": "After pulling off a thrilling Week 0 road overtime win at Penn State, Ethan Stead’s squad got hit with a 41–14 home loss to Rutgers (203 total yards, 5.0 yards per play). Still dangerous offensively, though the protection and defense need to steady themselves."
+        },
+        {
+          "header": "5. UM-Flathead Yellowbellies (1–1)",
+          "meta": "Week 1: L 34–36 at Michigan State",
+          "body": "Eddie McDawns’ squad followed up its stunning Week 0 road win at Wisconsin by pushing Michigan State to the wire in a 36–34 road loss, racking up 430 total yards (241 passing, 3 passing TDs, 189 rushing). Going toe-for-toe with Big Ten opposition in consecutive weeks proves last year’s 0–12 season is ancient history."
+        },
+        {
+          "header": "6. High Plains A&M Mustangs (1–1)",
+          "meta": "Week 1: L 21–42 at Oregon",
+          "body": "High Plains opened Year 3 with a clean 20–0 shutout at Illinois before dropping a 42–21 road decision at Oregon (290 total yards, 229 passing, 61 rushing). Still a solid 1–1 start on the road against two MDSFL programs."
+        },
+        {
+          "header": "7. Saint Cloud Norsemen (1–1)",
+          "meta": "Week 1: W 36–34 (OT) vs. Cheyenne Mountain",
+          "body": "After getting buried 62–7 at Nebraska in Week 0, Saint Cloud rebounded in dramatic fashion with a 36–34 overtime home win over Cheyenne Mountain behind 467 total yards (352 passing, 115 rushing). Big resilience after a brutal opener."
+        },
+        {
+          "header": "8. Manitoba Tech Mammoth (1–1)",
+          "meta": "Week 1: W 38–7 at Illinois",
+          "body": "Manitoba Tech shook off a 58–14 Week 0 defeat at Washington by going on the road and beating Illinois 38–7 behind 318 total yards (228 rushing, 9.5 yards per rush, 8.8 yards per play). Running the ball like that changes the whole identity of the offense."
+        },
+        {
+          "header": "9. Cheyenne Mountain Raiders (0–2)",
+          "meta": "Week 1: L 34–36 (OT) at Saint Cloud",
+          "body": "Cheyenne Mountain rushed for 307 yards on 44 carries (7.0 yards per rush) in a 36–34 overtime loss at Saint Cloud, falling to 0–2 after a 48–30 Week 0 loss at Northwestern. Moving the football hasn’t been the issue; closing games out has."
+        },
+        {
+          "header": "10. Park City Foxes (0–2)",
+          "meta": "Week 1: L 30–45 at Menomonee",
+          "body": "Park City put up 481 total yards (410 passing, 2 passing TDs) in a 45–30 loss at Menomonee, dropping to 0–2 after a 65–32 Week 0 loss at UCLA. The passing attack can light up a scoreboard, but the defense is giving up way too many points."
+        },
+        {
+          "header": "11. North Platte Express (0–2)",
+          "meta": "Week 1: L 14–45 vs. USC",
+          "body": "After pushing Purdue to overtime in Week 0, North Platte fell 45–14 at home to USC despite totaling 366 yards (298 passing, 2 passing TDs). Competitive stretches haven’t translated into a win yet."
+        },
+        {
+          "header": "12. Eastern Iowa Falcons (0–2)",
+          "meta": "Week 1: L 13–20 vs. Ohio State",
+          "body": "Nick Bryson’s Falcons battled in a 20–13 home loss to Ohio State, holding the Buckeyes to 55 passing yards while generating 185 total yards of their own (115 rushing, 70 passing). Better fight in Week 1, even at 0–2."
+        },
+        {
+          "header": "13. Idaho Highland Craghorns (0–2)",
+          "meta": "Week 1: L 31–42 at UCLA",
+          "body": "From taking No. 2 Maryland to overtime in Week 0 to dropping a 42–31 road game at UCLA (303 total yards, 220 rushing at 11.0 yards per carry, only 7 first downs), Idaho Highland’s 0–2 record is jarring—even against two powerhouse MDSFL programs. The Crags still have explosiveness, but they need a win to stop the slide."
+        },
+        {
+          "header": "14. Arrow Rock Jaguars (0–2)",
+          "meta": "Week 1: L 21–73 vs. Penn State",
+          "body": "Darius Whitaker’s squad gave up 73 points and 691 total yards in a 73–21 home loss to Penn State after a 63–7 Week 0 defeat at Indiana. Major overhaul needed on defense before the schedule gets any kinder."
       }
     ]
   }
-}
-  "teams": {
+},
+"teams": {
     "MCAA": [
       { "name": "Saint Cloud Norsemen", "short": "Saint Cloud", "mascot": "Norsemen", "coach": "Pete Callahan", "record": "1-1", "scheme": "MCAA", "helmet": "saint-cloud.png", "icon": "fa-helmet-safety", "color": "#38bdf8", "notes": "North Star flagship program competing in the MCAA." },
       { "name": "Menomonee Wolfpack", "short": "Menomonee", "mascot": "Wolfpack", "coach": "Michael O’Connell", "record": "1-1", "scheme": "MCAA", "helmet": "menomonee.png", "icon": "fa-helmet-safety", "color": "#4ade80", "notes": "Physical divisional rival in Week 3 action." },
