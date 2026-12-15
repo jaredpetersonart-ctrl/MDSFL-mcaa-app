@@ -38,6 +38,23 @@
       }
     }
   },
+  "photos": [
+    {
+      "img": "fieldgoal-attempt.png",
+      "tag": "MDSFL",
+      "caption": ""
+    },
+    {
+      "img": "spencer-ware.png",
+      "tag": "MDSFL",
+      "caption": ""
+    },
+    {
+      "img": "coach-mcdawns.png",
+      "tag": "MDSFL",
+      "caption": ""
+    }
+  ],
   "standings": {
     "MDSFL": {
       "title": "MDSFL STANDINGS",
