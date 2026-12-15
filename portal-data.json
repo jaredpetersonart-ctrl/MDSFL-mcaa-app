@@ -97,7 +97,7 @@
       "teamCountLabel": "14 TEAMS",
       "banner": "MCAA CONFERENCE STANDINGS",
       "statLeaders": [
-        { "label": "TOP OFFENSE", "team": "Gardner State", "value": "53.0", "helmet": "gardner-state.png" },
+        { "label": "TOP OFFENSE", "team": "Gardner State", "value": "42.0", "helmet": "gardner-state.png" },
         { "label": "TOP DEFENSE", "team": "Ozark State", "value": "15.0", "helmet": "ozark-state.png" },
         { "label": "RUSHING OFF", "team": "Menomonee", "value": "247.5", "helmet": "menomonee.png" }
       ],
