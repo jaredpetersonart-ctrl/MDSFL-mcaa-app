@@ -382,7 +382,7 @@
       { "away": "UCLA", "awayLogo": "IMG_6664.png", "awayBg": "#1d4ed8", "home": "Washington", "homeLogo": "IMG_6666.png", "homeBg": "#4c1d95", "spread": "UCLA -9.5", "ou": "66.5" }
     ],
     "MCAA": [
-      { "away": "Eastern Iowa", "awayLogo": "eastern-iowa.png", "awayBg": "#eab308", "home": "Saskatchewan", "homeLogo": "saskatchewan.png", "homeBg": "#14532d", "spread": "SASKATCHEWAN -13.5", "ou": "51.5" },
+      { "away": "Eastern Iowa", "awayLogo": "eastern-iowa.png", "awayBg": "#eab308", "home": "Saskatchewan", "homeLogo": "saskatchewan-left.png", "homeBg": "#14532d", "spread": "SASKATCHEWAN -13.5", "ou": "51.5" },
       { "away": "Idaho Highland", "awayLogo": "idaho-highland.png", "awayBg": "#4a2545", "home": "North Platte", "homeLogo": "north-platte.png", "homeBg": "#991b1b", "spread": "IDAHO HIGHLAND -3.5", "ou": "55.5" },
       { "away": "Manitoba Tech", "awayLogo": "manitoba-tech.png", "awayBg": "#1e1b4b", "home": "Ozark State", "homeLogo": "ozark-state.png", "homeBg": "#14532d", "spread": "OZARK STATE -7.5", "ou": "52.5" }
     ]
