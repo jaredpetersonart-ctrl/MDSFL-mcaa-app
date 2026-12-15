@@ -1420,7 +1420,7 @@
 
         function isHiddenFromTeamTab(team) {
             if (!team) return false;
-            return [team.name, team.short, team.mascot]
+            return [team.name, team.short, team.mascot, team.team]
                 .filter(Boolean)
                 .some(label => HIDDEN_TEAM_TAB_NAMES.has(String(label).trim().toLowerCase()));
         }
@@ -1468,7 +1468,8 @@
             if (!container) return;
 
             const cfg = (STANDINGS_DATA && STANDINGS_DATA[league]) || FALLBACK_STANDINGS_DATA[league] || FALLBACK_STANDINGS_DATA.MDSFL;
-            const teamList = Array.isArray(cfg.teams) ? cfg.teams : [];
+            const rawTeamList = Array.isArray(cfg.teams) ? cfg.teams : [];
+            const teamList = rawTeamList.filter(row => !isHiddenFromTeamTab(row));
 
             const leadersHtml = (cfg.statLeaders || []).slice(0, 3).map(sl => {
                 const matched = findTeamInfo(league, sl.team);
@@ -1506,7 +1507,7 @@
             container.innerHTML = `
                 <div class="standings-header-row">
                     <h2 class="section-title">${cfg.title || `${league} STANDINGS`}</h2>
-                    <span class="standings-count-pill">${cfg.teamCountLabel || `${teamList.length} TEAMS`}</span>
+                    <span class="standings-count-pill">${teamList.length} TEAMS</span>
                 </div>
                 <div>
                     <div class="stat-leaders-label">${league} STAT LEADERS</div>
