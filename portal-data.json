@@ -1,4 +1,5 @@
 {
+  "currentWeek": 2,
   "home": {
     "MDSFL": {
       "heroImg": "mdsfl-hero.png",
@@ -37,24 +38,90 @@
       }
     }
   },
+  "standings": {
+    "MDSFL": {
+      "title": "MDSFL STANDINGS",
+      "teamCountLabel": "24 TEAMS",
+      "banner": "MDSFL CONFERENCE STANDINGS",
+      "statLeaders": [
+        { "label": "Top Record", "team": "Indiana", "value": "2-0 (1.000)", "helmet": "IMG_6651.png" },
+        { "label": "Top Record", "team": "Iowa", "value": "2-0 (1.000)", "helmet": "IMG_6652.png" },
+        { "label": "Top Record", "team": "Maryland", "value": "2-0 (1.000)", "helmet": "IMG_6653.png" },
+        { "label": "Top Record", "team": "Nebraska", "value": "2-0 (1.000)", "helmet": "IMG_6657.png" }
+      ],
+      "teams": [
+        { "team": "Indiana Hoosiers", "conf": "0-0", "overall": "2-0", "gb": "—", "helmet": "IMG_6651.png" },
+        { "team": "Iowa Hawkeyes", "conf": "0-0", "overall": "2-0", "gb": "—", "helmet": "IMG_6652.png" },
+        { "team": "Maryland Terrapins", "conf": "0-0", "overall": "2-0", "gb": "—", "helmet": "IMG_6653.png" },
+        { "team": "Nebraska Cornhuskers", "conf": "0-0", "overall": "2-0", "gb": "—", "helmet": "IMG_6657.png" },
+        { "team": "Rutgers Scarlet Knights", "conf": "0-0", "overall": "2-0", "gb": "—", "helmet": "IMG_6663.png" },
+        { "team": "UCLA Bruins", "conf": "0-0", "overall": "2-0", "gb": "—", "helmet": "IMG_6664.png" },
+        { "team": "Michigan State Spartans", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6655.png" },
+        { "team": "Ohio State Buckeyes", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6659.png" },
+        { "team": "Oregon Ducks", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6660.png" },
+        { "team": "USC Trojans", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6665.png" },
+        { "team": "Washington Huskies", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6666.png" },
+        { "team": "Michigan Wolverines", "conf": "0-0", "overall": "1-2", "gb": "1.5", "helmet": "IMG_6654.png" },
+        { "team": "Minnesota Golden Gophers", "conf": "0-0", "overall": "1-1", "gb": "1.0", "helmet": "IMG_6656.png" },
+        { "team": "Northwestern Wildcats", "conf": "0-0", "overall": "1-1", "gb": "1.0", "helmet": "IMG_6658.png" },
+        { "team": "Penn State Nittany Lions", "conf": "0-0", "overall": "1-1", "gb": "1.0", "helmet": "IMG_6662.png" },
+        { "team": "Purdue Boilermakers", "conf": "0-0", "overall": "1-1", "gb": "1.0", "helmet": "IMG_6661.png" },
+        { "team": "Wisconsin Badgers", "conf": "0-0", "overall": "1-1", "gb": "1.0", "helmet": "IMG_6667.png" },
+        { "team": "Illinois Fighting Illini", "conf": "0-0", "overall": "0-2", "gb": "2.0", "helmet": "IMG_6650.png" },
+        { "team": "Boise State Broncos", "conf": "0-0", "overall": "0-0", "gb": "1.0", "helmet": "boise-state.png" },
+        { "team": "Iowa State Cyclones", "conf": "0-0", "overall": "0-0", "gb": "1.0", "helmet": "iowa-state.png" },
+        { "team": "Missouri Tigers", "conf": "0-0", "overall": "0-0", "gb": "1.0", "helmet": "mizzou.png" },
+        { "team": "North Dakota State Bison", "conf": "0-0", "overall": "0-0", "gb": "1.0", "helmet": "ndsu.png" },
+        { "team": "Notre Dame Fighting Irish", "conf": "0-0", "overall": "0-0", "gb": "1.0", "helmet": "notre-dame.png" },
+        { "team": "UNLV Running Rebels", "conf": "0-0", "overall": "0-0", "gb": "1.0", "helmet": "unlv.png" }
+      ]
+    },
+    "MCAA": {
+      "title": "MCAA STANDINGS",
+      "teamCountLabel": "14 TEAMS",
+      "banner": "MCAA CONFERENCE STANDINGS",
+      "statLeaders": [
+        { "label": "Top Record", "team": "Gardner State", "value": "2-1 (.667)", "helmet": "gardner-state.png" },
+        { "label": "Top Record", "team": "Ozark State", "value": "1-1 (.500)", "helmet": "ozark-state.png" },
+        { "label": "Top Record", "team": "Saskatchewan", "value": "1-1 (.500)", "helmet": "saskatchewan.png" },
+        { "label": "Top Record", "team": "High Plains", "value": "1-1 (.500)", "helmet": "high-plain.png" }
+      ],
+      "teams": [
+        { "team": "Gardner State Prairie Bears", "conf": "0-0", "overall": "2-1", "gb": "—", "helmet": "gardner-state.png" },
+        { "team": "Ozark State Hellbenders", "conf": "0-0", "overall": "1-1", "gb": "0.5", "helmet": "ozark-state.png" },
+        { "team": "Saskatchewan Harvest", "conf": "0-0", "overall": "1-1", "gb": "0.5", "helmet": "saskatchewan.png" },
+        { "team": "Manitoba Tech Mammoth", "conf": "0-0", "overall": "1-1", "gb": "0.5", "helmet": "manitoba-tech.png" },
+        { "team": "High Plains A&M Mustangs", "conf": "0-0", "overall": "1-1", "gb": "0.5", "helmet": "high-plain.png" },
+        { "team": "Saint Cloud Norsemen", "conf": "0-0", "overall": "1-1", "gb": "0.5", "helmet": "saint-cloud.png" },
+        { "team": "Menomonee Wolfpack", "conf": "0-0", "overall": "1-2", "gb": "1.0", "helmet": "menomonee.png" },
+        { "team": "Arrow Rock Jaguars", "conf": "0-0", "overall": "1-2", "gb": "1.0", "helmet": "arrow-rock.png" },
+        { "team": "UM Flathead Yellowbellies", "conf": "0-0", "overall": "1-2", "gb": "1.0", "helmet": "um-flathead.png" },
+        { "team": "Idaho Highland Craghorns", "conf": "0-0", "overall": "0-2", "gb": "1.5", "helmet": "idaho-highland.png" },
+        { "team": "Cheyenne Mountain Raiders", "conf": "0-0", "overall": "0-2", "gb": "1.5", "helmet": "cheyenne-mountain.png" },
+        { "team": "North Platte Express", "conf": "0-0", "overall": "0-2", "gb": "1.5", "helmet": "north-platte.png" },
+        { "team": "Eastern Iowa Falcons", "conf": "0-0", "overall": "0-2", "gb": "1.5", "helmet": "eastern-iowa.png" },
+        { "team": "Park City Foxes", "conf": "0-0", "overall": "0-3", "gb": "2.0", "helmet": "park-city.png" }
+      ]
+    }
+  },
   "pressConferences": [
-      {
-        "img": "coach-long.png",
-        "alt": "Head Coach Dihk Long Rutgers Post-Game Press Conference",
-        "fallback": "news-hero.png",
-        "tag": "Press Conference • Rutgers Post-Game",
-        "title": "Head Coach Dihk Long - Post-Game Press Conference",
-        "body": "“First off, hats off to Coach Stead and Saskatchewan. That’s a tough, physical football team, and playing them in their building is never easy. It’s a great rivalry, and they punched us right in the mouth early. Respect to those guys for how hard they compete.\n\nI’m proud of how our group responded to real adversity tonight. Being down 14-7 after the first quarter on the road, nobody panicked. Our defense completely locked in, swarmed to the football, and shut the door the rest of the way. That allowed our offense to catch fire and score 31 in the second quarter.\n\nAnytime you put up over 400 yards of total offense on the road, you’re doing a lot of things right. Stearn was surgical again, going 17-for-21 with four touchdowns. Obviously, we have to clean up the two interceptions, and just like last week, we’ve got to be better on third down. Going 2-for-6 isn't going to cut it long-term, so that's a major point of emphasis moving forward.\n\nOn a tough note, our hearts hurt for Famah Toure. Losing a guy like that for the season is brutal. He’s a warrior and a massive part of what we do, so guys in that tight end room are going to have to step up in his absence.\n\nWe’re going to enjoy this one on the flight home, get healthy during the bye week, and get back to work before heading to North Platte.”"
-      },
-      {
-        "img": "coach-yellowbellies.png",
-        "alt": "Head Coach Eddie McDawns UM Flathead Yellowbellies Post-Game Press Conference",
-        "fallback": "news-hero.png",
-        "tag": "Press Conference • UM Flathead Post-Game",
-        "title": "Head Coach Eddie McDawns - Post-Game Press Conference",
-        "body": "“Let me start by saying this: we didn’t come to Michigan State looking for a moral victory. We came here to win a football game, and we fell two points short.\n\nI’ll take responsibility for that. We had a 20–7 lead at halftime, and we didn’t execute in the third quarter. We have to learn how to finish football games.\n\nBut if there’s one thing the world should understand after these first two weeks, it’s that UM Flathead is legitimate.\n\nLast season, this program went 0–12. People circled us on their schedules and expected an easy victory. Those days are over.\n\nLast week, we went into Wisconsin and won. Tonight, we went into Michigan State and fought until the very end.\n\nTay McKnight accounted for 327 yards and three touchdowns without throwing an interception. Ragnar Nelson-McKnight contributed 165 yards from scrimmage. C. Anne hauled in eight receptions for 97 yards and two touchdowns. Our defense continued fighting, with J. Murray recording nine tackles and N. Brown and W. Robinson each coming away with an interception.\n\nThese young men are proving they belong.\n\nWe’re not satisfied with being competitive. We’re building a program that expects to win, regardless of who’s standing across from us.\n\nTo our student body, alumni, and the entire Flathead community: keep believing. We’re coming home next week, and Nebraska is coming to our house.\n\nI want Glacier Bank Park filled with blue and gold. I want every opponent to understand what it means to play Yellowbellies football.\n\nWe may get knocked down, but we will never stay down. We will fight for every yard, every possession, and every second until that final whistle blows.\n\nWe’re 1–1, but our story is just beginning.\n\nRespect isn’t given. It’s earned. And we’re coming to earn ours.\n\nTOUGH TOGETHER. BELLY UP!”"
-     },
-     {
+    {
+      "img": "coach-long.png",
+      "alt": "Head Coach Dihk Long Rutgers Post-Game Press Conference",
+      "fallback": "news-hero.png",
+      "tag": "Press Conference • Rutgers Post-Game",
+      "title": "Head Coach Dihk Long - Post-Game Press Conference",
+      "body": "“First off, hats off to Coach Stead and Saskatchewan. That’s a tough, physical football team, and playing them in their building is never easy. It’s a great rivalry, and they punched us right in the mouth early. Respect to those guys for how hard they compete.\n\nI’m proud of how our group responded to real adversity tonight. Being down 14-7 after the first quarter on the road, nobody panicked. Our defense completely locked in, swarmed to the football, and shut the door the rest of the way. That allowed our offense to catch fire and score 31 in the second quarter.\n\nAnytime you put up over 400 yards of total offense on the road, you’re doing a lot of things right. Stearn was surgical again, going 17-for-21 with four touchdowns. Obviously, we have to clean up the two interceptions, and just like last week, we’ve got to be better on third down. Going 2-for-6 isn't going to cut it long-term, so that's a major point of emphasis moving forward.\n\nOn a tough note, our hearts hurt for Famah Toure. Losing a guy like that for the season is brutal. He’s a warrior and a massive part of what we do, so guys in that tight end room are going to have to step up in his absence.\n\nWe’re going to enjoy this one on the flight home, get healthy during the bye week, and get back to work before heading to North Platte.”"
+    },
+    {
+      "img": "coach-yellowbellies.png",
+      "alt": "Head Coach Eddie McDawns UM Flathead Yellowbellies Post-Game Press Conference",
+      "fallback": "news-hero.png",
+      "tag": "Press Conference • UM Flathead Post-Game",
+      "title": "Head Coach Eddie McDawns - Post-Game Press Conference",
+      "body": "“Let me start by saying this: we didn’t come to Michigan State looking for a moral victory. We came here to win a football game, and we fell two points short.\n\nI’ll take responsibility for that. We had a 20–7 lead at halftime, and we didn’t execute in the third quarter. We have to learn how to finish football games.\n\nBut if there’s one thing the world should understand after these first two weeks, it’s that UM Flathead is legitimate.\n\nLast season, this program went 0–12. People circled us on their schedules and expected an easy victory. Those days are over.\n\nLast week, we went into Wisconsin and won. Tonight, we went into Michigan State and fought until the very end.\n\nTay McKnight accounted for 327 yards and three touchdowns without throwing an interception. Ragnar Nelson-McKnight contributed 165 yards from scrimmage. C. Anne hauled in eight receptions for 97 yards and two touchdowns. Our defense continued fighting, with J. Murray recording nine tackles and N. Brown and W. Robinson each coming away with an interception.\n\nThese young men are proving they belong.\n\nWe’re not satisfied with being competitive. We’re building a program that expects to win, regardless of who’s standing across from us.\n\nTo our student body, alumni, and the entire Flathead community: keep believing. We’re coming home next week, and Nebraska is coming to our house.\n\nI want Glacier Bank Park filled with blue and gold. I want every opponent to understand what it means to play Yellowbellies football.\n\nWe may get knocked down, but we will never stay down. We will fight for every yard, every possession, and every second until that final whistle blows.\n\nWe’re 1–1, but our story is just beginning.\n\nRespect isn’t given. It’s earned. And we’re coming to earn ours.\n\nTOUGH TOGETHER. BELLY UP!”"
+    },
+    {
       "img": "coach-peterson.png",
       "alt": "Head Coach Jared Peterson Illinois Fighting Illini Post-Game Press Conference",
       "fallback": "illinois-presser.png",
@@ -69,14 +136,6 @@
       "tag": "Press Conference • Arrow Rock Post-Game",
       "title": "Head Coach Darius Whitaker - Post-Game Press Conference",
       "body": "Coach Whitaker on the 63-7 BTA from Indiana:\n\n“Not much I can really say about tonight’s game. It was a beating out there. KJ had a rough first game throwing the ball with 3 picks. Jayden Scott had a good game with 100 yards on the ground. Props to Indiana—they outplayed us in every way possible. We had some opportunities in the red zone and unfortunately couldn’t convert. The pick in the end zone was brutal to our momentum after Jayden had a huge run to get us inside the 10. Defense had a pick and a fumble, but we keep going. It’s the first game and the season is still young. We move on. PAWS UP”"
-    },
-    {
-      "img": "coach-yellowbellies.png",
-      "alt": "Head Coach Eddie McDawns UM Flathead Yellowbellies Post-Game Press Conference",
-      "fallback": "news-hero.png",
-      "tag": "Press Conference • UM Flathead Football Media Room",
-      "title": "Head Coach Eddie McDawns - Post-Game Press Conference",
-      "body": "“Last year, this program went 0–12. Tonight, we’re 1–0.\n\nBut this victory means more than a number in the win column. It represents every player who stayed, every coach who believed, and every student and fan who refused to give up on Yellowbellies football.\n\nWe walked into Wisconsin as underdogs. Nobody outside our locker room expected us to win, but we didn’t travel all that way to participate. We came to compete.\n\nTay McKnight showed tremendous leadership, completing 25 of 33 passes for 300 yards and two touchdowns. Casey Anne stepped up with 108 receiving yards, and C. Taylor made his presence felt defensively with seven tackles and two interceptions.\n\nPutting up 21 points in the third quarter showed what this offense is capable of. Wisconsin fought back, but our guys refused to surrender.\n\nNow, let’s be clear. One victory doesn’t complete a rebuild. We still have work to do, mistakes to correct, and a standard to establish.\n\nTo our student body and the entire Flathead community, I want you to believe again. Be proud to wear that blue and gold. When we return home, we want that stadium rocking.\n\nNext up is Michigan State. We’ll enjoy this victory tonight, but tomorrow, we’re back to work.\n\nLast season is history. This season is opportunity.\n\nWe’re not here to meet expectations. We’re here to exceed them.\n\nTough Together. Belly Up!”"
     },
     {
       "img": "rutgers-paper.png",
@@ -127,9 +186,9 @@
       "intro": "Week 1 is officially in the books, and the separation between contenders, pretenders, and programs in crisis is already starting to show. Some teams flexed with statements on the road; others got exposed in ugly fashion.",
       "items": [
         {
-        "header": "1. Maryland Terps (2–0)",
-        "meta": "Week 1: W 55–21 at Michigan",
-        "body": "Big Jim Tater Jr. answered a tight Week 0 overtime scare by walking into Michigan and hanging 55 points on 441 total yards (314 passing, 3 passing TDs, 10.8 yards per play). Maryland looks completely locked in on both sides of the ball right now."
+          "header": "1. Maryland Terps (2–0)",
+          "meta": "Week 1: W 55–21 at Michigan",
+          "body": "Big Jim Tater Jr. answered a tight Week 0 overtime scare by walking into Michigan and hanging 55 points on 441 total yards (314 passing, 3 passing TDs, 10.8 yards per play). Maryland looks completely locked in on both sides of the ball right now."
         },
         {
           "header": "2. UCLA Bruins (2–0)",
@@ -292,11 +351,11 @@
           "header": "14. Arrow Rock Jaguars (0–2)",
           "meta": "Week 1: L 21–73 vs. Penn State",
           "body": "Darius Whitaker’s squad gave up 73 points and 691 total yards in a 73–21 home loss to Penn State after a 63–7 Week 0 defeat at Indiana. Major overhaul needed on defense before the schedule gets any kinder."
-      }
-    ]
-  }
-},
-"teams": {
+        }
+      ]
+    }
+  },
+  "teams": {
     "MCAA": [
       { "name": "Saint Cloud Norsemen", "short": "Saint Cloud", "mascot": "Norsemen", "coach": "Pete Callahan", "record": "1-1", "scheme": "MCAA", "helmet": "saint-cloud.png", "icon": "fa-helmet-safety", "color": "#38bdf8", "notes": "North Star flagship program competing in the MCAA." },
       { "name": "Menomonee Wolfpack", "short": "Menomonee", "mascot": "Wolfpack", "coach": "Michael O’Connell", "record": "1-2", "scheme": "MCAA", "helmet": "menomonee.png", "icon": "fa-helmet-safety", "color": "#4ade80", "notes": "Physical divisional rival in Week 3 action." },
@@ -316,7 +375,7 @@
     "MDSFL": [
       { "name": "Boise State Broncos", "short": "Boise State", "mascot": "Broncos", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "boise-state.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
       { "name": "Illinois Fighting Illini", "short": "Illinois", "mascot": "Fighting Illini", "coach": "Jared Peterson", "record": "0-2", "scheme": "MDSFL", "helmet": "IMG_6650.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
-      { "name": "Indiana Hoosiers", "short": "Indiana", "mascot": "Hoosiers", "coach": "Himtohy Himpson", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6651.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
+      { "name": "Indiana Hoosiers", "short": "Indiana", "mascot": "Hoosiers", "coach": "Himothy Himpson", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6651.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
       { "name": "Iowa Hawkeyes", "short": "Iowa", "mascot": "Hawkeyes", "coach": "Bryson Steele", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6652.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MDSFL member program." },
       { "name": "Iowa State Cyclones", "short": "Iowa State", "mascot": "Cyclones", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "iowa-state.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
       { "name": "Maryland Terrapins", "short": "Maryland", "mascot": "Terrapins", "coach": "Big Jim Tater Jr", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6653.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
@@ -370,7 +429,7 @@
       { "trophyName": "The Wasatch-Laramie Classic", "trophyImg": "wasatch-laramie.png", "leftLabel": "Raiders", "leftHelmet": "cheyenne-mountain.png", "rightLabel": "Foxes", "rightHelmet": "park-city.png", "status": "FINAL", "score": "56 - 38", "recap": "" }
     ]
   },
-   "betting": {
+  "betting": {
     "MDSFL": [
       { "away": "Arrow Rock", "awayLogo": "arrow-rock.png", "awayBg": "#6b1d2f", "home": "Northwestern", "homeLogo": "IMG_6658.png", "homeBg": "#4c1d95", "spread": "NORTHWESTERN -34.5", "ou": "66.5" },
       { "away": "Indiana", "awayLogo": "IMG_6651.png", "awayBg": "#991b1b", "home": "Gardner State", "homeLogo": "gardner-state.png", "homeBg": "#14532d", "spread": "INDIANA -3.5", "ou": "68.5" },
