@@ -233,7 +233,6 @@
             display: block;
         }
 
-        /* Standings View Styles */
         .standings-header-row {
             display: flex;
             align-items: center;
@@ -803,17 +802,6 @@
             text-transform: uppercase;
         }
 
-        .more-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--bg-card-border);
-            color: var(--text-muted);
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
         .headline-card {
             background: var(--bg-card);
             border-radius: 16px;
@@ -1031,7 +1019,7 @@
                 </div>
 
                 <div style="display: flex; align-items: center; gap: 6px;">
-                    <a id="header-live-btn" href="#tab-videos" class="live-audio-btn" title="Live Stream" onclick="switchSubTab(event, 'tab-videos')">
+                    <a id="header-live-btn" href="https://www.youtube.com" target="_blank" rel="noopener" class="live-audio-btn" title="League YouTube Live Stream">
                         <span class="live-pulse"></span>
                         <span>LIVE</span>
                     </a>
@@ -1065,15 +1053,6 @@
                         <div id="headline-title-text" class="headline-text">Weekly Headline</div>
                     </div>
                 </div>
-                <div class="generic-card">
-                    <span id="podcast-ep-tag" class="headline-tag">PODCAST</span>
-                    <h3 id="podcast-ep-title" style="margin-top: 4px;">The Deep Dive</h3>
-                    <p id="podcast-ep-desc">Episode notes appear here.</p>
-                    <audio id="podcast-audio-player" controls style="width: 100%; margin-top: 10px; display: none;">
-                        <source id="podcast-audio-src" src="" type="audio/mpeg">
-                    </audio>
-                    <a id="podcast-spotify-link" href="#" target="_blank" rel="noopener" class="external-link-btn" style="display: none;">Listen on Spotify</a>
-                </div>
             </section>
 
             <section id="tab-standings" class="view-pane">
@@ -1081,6 +1060,13 @@
             </section>
 
             <section id="tab-news" class="view-pane">
+                <div class="headline-card">
+                    <img id="news-network-hero-img" src="news-hero.png" alt="MDSFL Network" class="headline-img" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                    <div class="headline-body">
+                        <span class="headline-tag">MDSFL NETWORK</span>
+                        <div class="headline-text">League News, Power Rankings &amp; Press Conferences</div>
+                    </div>
+                </div>
                 <div class="section-header">
                     <h2 class="section-title">Power Rankings</h2>
                 </div>
@@ -1093,21 +1079,28 @@
 
             <section id="tab-videos" class="view-pane">
                 <div class="section-header">
-                    <h2 class="section-title">Videos & Live Stream</h2>
+                    <h2 class="section-title">Videos</h2>
                 </div>
                 <div id="videos-container"></div>
             </section>
 
             <section id="tab-photos" class="view-pane">
                 <div class="section-header">
-                    <h2 class="section-title">Photo Gallery</h2>
+                    <h2 class="section-title">Photos</h2>
                 </div>
                 <div id="photos-container" class="photo-gallery-grid"></div>
             </section>
 
             <section id="tab-podcast" class="view-pane">
-                <div class="section-header">
-                    <h2 class="section-title">The Deep Dive Podcast</h2>
+                <div class="headline-card">
+                    <img id="podcast-hero-img" src="deep-dive.png" alt="The Deep Dive Podcast" class="headline-img" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                    <div class="headline-body">
+                        <span class="headline-tag">THE DEEP DIVE PODCAST</span>
+                        <div class="headline-text">Jason &amp; Becca</div>
+                    </div>
+                </div>
+                <div class="headline-card">
+                    <img id="podcast-hosts-img" src="jason-becca-deep-dive.png" alt="Jason and Becca" class="headline-img" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
                 </div>
                 <div id="podcast-tab-container"></div>
             </section>
@@ -1190,7 +1183,21 @@
             "IMG_6657.png"
         ]);
 
-        const HIDDEN_TEAM_TAB_NAMES = new Set([]);
+        const HIDDEN_TEAM_TAB_NAMES = new Set([
+            "boise state",
+            "boise state broncos",
+            "iowa state",
+            "iowa state cyclones",
+            "missouri",
+            "missouri tigers",
+            "notre dame",
+            "notre dame fighting irish",
+            "north dakota state",
+            "north dakota state bison",
+            "ndsu",
+            "unlv",
+            "unlv running rebels"
+        ]);
 
         const FALLBACK_HOME_DATA = {
             MDSFL: {
@@ -1271,10 +1278,23 @@
         let TROPHY_GAMES_DATA = JSON.parse(JSON.stringify(FALLBACK_TROPHY_GAMES_DATA));
         let BETTING_LINES_DATA = JSON.parse(JSON.stringify(FALLBACK_BETTING_LINES_DATA));
         let SCHEDULE_DATA = JSON.parse(JSON.stringify(FALLBACK_SCHEDULE_DATA));
-        let VIDEOS_DATA = [];
+        let VIDEOS_DATA = [
+            {
+                tag: "PRESS CONFERENCE",
+                title: "Purdue Post-Game Press Conference",
+                videoFile: "purdue-presser.mp4",
+                poster: "coach-miller.png"
+            }
+        ];
         let PHOTOS_DATA = [];
         let PODCAST_DATA = null;
-        let SITE_LINKS = { cartUrl: "#tab-betting", liveUrl: "#tab-videos" };
+        let SITE_LINKS = {
+            cartUrl: "#tab-betting",
+            liveUrl: "https://www.youtube.com",
+            newsHero: "news-hero.png",
+            podcastHero: "deep-dive.png",
+            podcastHostsImg: "jason-becca-deep-dive.png"
+        };
 
         const activeBetPicks = {};
         let currentLeague = 'MDSFL';
@@ -1324,16 +1344,31 @@
 
             const liveBtn = document.getElementById('header-live-btn');
             if (liveBtn) {
-                if (SITE_LINKS.liveUrl && SITE_LINKS.liveUrl.startsWith('http')) {
-                    liveBtn.href = SITE_LINKS.liveUrl;
+                const liveHref = SITE_LINKS.liveUrl || 'https://www.youtube.com';
+                liveBtn.href = liveHref;
+                if (liveHref.startsWith('http')) {
                     liveBtn.target = '_blank';
                     liveBtn.rel = 'noopener';
                     liveBtn.onclick = null;
                 } else {
-                    liveBtn.href = '#tab-videos';
                     liveBtn.target = '';
                     liveBtn.onclick = (e) => switchSubTab(e, 'tab-videos');
                 }
+            }
+
+            const newsHero = document.getElementById('news-network-hero-img');
+            if (newsHero && SITE_LINKS.newsHero) {
+                setImageWithFallbacks(newsHero, SITE_LINKS.newsHero, ['IMG_6668.png']);
+            }
+
+            const podcastHero = document.getElementById('podcast-hero-img');
+            if (podcastHero && SITE_LINKS.podcastHero) {
+                setImageWithFallbacks(podcastHero, SITE_LINKS.podcastHero, ['IMG_6668.png']);
+            }
+
+            const podcastHosts = document.getElementById('podcast-hosts-img');
+            if (podcastHosts && SITE_LINKS.podcastHostsImg) {
+                setImageWithFallbacks(podcastHosts, SITE_LINKS.podcastHostsImg, ['IMG_6668.png']);
             }
         }
 
@@ -1563,8 +1598,8 @@
             if (!items.length) {
                 container.innerHTML = `
                     <div class="generic-card">
-                        <h3>Broadcast & Highlights</h3>
-                        <p>Live streams and game highlight clips will appear here when posted in portal-data.json.</p>
+                        <h3>Videos</h3>
+                        <p>Add your video entries under <code>videos</code> in <code>portal-data.json</code>.</p>
                     </div>
                 `;
                 return;
@@ -1580,7 +1615,7 @@
                         <span class="headline-tag">${v.tag || 'Video'}</span>
                         <div class="headline-text">${v.title || 'Dynasty Clip'}</div>
                         ${v.description ? `<p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px;">${v.description}</p>` : ''}
-                        ${v.url ? `<a href="${v.url}" target="_blank" rel="noopener" class="external-link-btn">Watch Stream / Clip</a>` : ''}
+                        ${v.url ? `<a href="${v.url}" target="_blank" rel="noopener" class="external-link-btn">Watch on YouTube</a>` : ''}
                     </div>
                 </div>
             `).join('');
@@ -1590,21 +1625,12 @@
             const container = document.getElementById('photos-container');
             if (!container) return;
 
-            let gallery = Array.isArray(PHOTOS_DATA) && PHOTOS_DATA.length ? PHOTOS_DATA : [];
-            if (!gallery.length) {
-                const leagueTeams = TEAMS_DATA[league] || [];
-                gallery = leagueTeams.slice(0, 8).map(t => ({
-                    img: t.helmet || 'IMG_6668.png',
-                    tag: league,
-                    caption: t.short || t.name
-                }));
-            }
-
+            const gallery = Array.isArray(PHOTOS_DATA) && PHOTOS_DATA.length ? PHOTOS_DATA : [];
             if (!gallery.length) {
                 container.innerHTML = `
                     <div class="generic-card" style="grid-column: 1 / -1;">
-                        <h3>League Photos</h3>
-                        <p>Photos and helmet/turf showcases will appear here.</p>
+                        <h3>Photos</h3>
+                        <p>Add your gallery photo entries under <code>photos</code> in <code>portal-data.json</code>.</p>
                     </div>
                 `;
                 return;
@@ -1612,7 +1638,7 @@
 
             container.innerHTML = gallery.map(p => `
                 <div class="headline-card">
-                    <img src="${p.img}" alt="${p.caption || 'Photo'}" class="headline-img" style="height: 120px; object-fit: contain; padding: 8px;" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                    <img src="${p.img}" alt="${p.caption || 'Photo'}" class="headline-img" style="height: 150px;" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
                     <div class="headline-body" style="padding: 8px 10px;">
                         <span class="headline-tag">${p.tag || league}</span>
                         <div class="headline-text" style="font-size: 0.82rem;">${p.caption || ''}</div>
@@ -1696,33 +1722,7 @@
                 if (Array.isArray(data.videos)) VIDEOS_DATA = data.videos;
                 if (Array.isArray(data.photos)) PHOTOS_DATA = data.photos;
                 if (data.podcast) {
-                    const latestEp = Array.isArray(data.podcast) ? data.podcast[0] : data.podcast;
-                    PODCAST_DATA = latestEp;
-                    if (latestEp && typeof latestEp === 'object') {
-                        setTextIfPresent('podcast-ep-tag', latestEp.tag);
-                        setTextIfPresent('podcast-ep-title', latestEp.title);
-                        setTextIfPresent('podcast-ep-desc', latestEp.description);
-
-                        const spotifyLink = document.getElementById('podcast-spotify-link');
-                        if (spotifyLink && latestEp.spotifyUrl) {
-                            spotifyLink.href = latestEp.spotifyUrl;
-                            spotifyLink.style.display = 'inline-flex';
-                        }
-
-                        const player = document.getElementById('podcast-audio-player');
-                        const sourceEl = document.getElementById('podcast-audio-src');
-                        if (latestEp.audioFile) {
-                            if (sourceEl) sourceEl.src = latestEp.audioFile;
-                            if (player) {
-                                player.style.display = '';
-                                player.src = latestEp.audioFile;
-                                player.load();
-                            }
-                        } else if (player) {
-                            player.removeAttribute('src');
-                            player.style.display = 'none';
-                        }
-                    }
+                    PODCAST_DATA = Array.isArray(data.podcast) ? data.podcast[0] : data.podcast;
                 }
 
                 renderAllCurrentViews(currentLeague, currentWeek);
