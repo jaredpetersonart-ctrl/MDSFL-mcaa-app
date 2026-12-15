@@ -65,6 +65,12 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
+        .header-actions-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         .header-icon-btn {
             display: flex;
             align-items: center;
@@ -227,6 +233,7 @@
             display: block;
         }
 
+        /* Standings View Styles */
         .standings-header-row {
             display: flex;
             align-items: center;
@@ -895,6 +902,12 @@
             margin-top: 6px;
         }
 
+        .photo-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
         .generic-card {
             background: var(--bg-card);
             border-radius: 16px;
@@ -1000,9 +1013,15 @@
     <div class="app-shell">
         <header>
             <div class="header-top">
-                <a href="#tab-home" class="header-icon-btn" title="Home" onclick="switchBottomNav(event, 'tab-home', 'bnav-home')">
-                    <i class="fa-solid fa-football"></i>
-                </a>
+                <div class="header-actions-left">
+                    <a href="#tab-home" class="header-icon-btn" title="Home" onclick="switchBottomNav(event, 'tab-home', 'bnav-home')">
+                        <i class="fa-solid fa-football"></i>
+                    </a>
+                    <a id="header-cart-btn" href="#tab-betting" class="header-icon-btn" title="Merch & Cart" onclick="switchBottomNav(event, 'tab-betting', 'bnav-betting')">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </a>
+                </div>
+
                 <div class="league-toggle-container">
                     <span class="toggle-label">League</span>
                     <div class="league-toggle">
@@ -1010,17 +1029,24 @@
                         <button id="btn-mcaa" type="button" class="toggle-btn" onclick="switchLeague('MCAA')">MCAA</button>
                     </div>
                 </div>
-                <button id="notebook-brief-btn" type="button" class="live-audio-btn" style="display: none;" onclick="copyNotebookBrief()">
-                    <span class="live-pulse"></span>
-                    <span>BRIEF</span>
-                </button>
+
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <a id="header-live-btn" href="#tab-videos" class="live-audio-btn" title="Live Stream" onclick="switchSubTab(event, 'tab-videos')">
+                        <span class="live-pulse"></span>
+                        <span>LIVE</span>
+                    </a>
+                    <button id="notebook-brief-btn" type="button" class="header-icon-btn" title="Copy Podcast Brief" style="display: none; width: 32px; height: 32px; font-size: 0.75rem;" onclick="copyNotebookBrief()">
+                        <i class="fa-solid fa-clipboard"></i>
+                    </button>
+                </div>
             </div>
             <nav class="sub-nav" aria-label="League sections">
                 <a href="#tab-home" class="sub-tab active" data-pane="tab-home" onclick="switchSubTab(event, 'tab-home')">Home</a>
                 <a href="#tab-standings" class="sub-tab" data-pane="tab-standings" onclick="switchSubTab(event, 'tab-standings')">Standings</a>
-                <a href="#tab-rankings" class="sub-tab" data-pane="tab-rankings" onclick="switchSubTab(event, 'tab-rankings')">Power Rankings</a>
-                <a href="#tab-press" class="sub-tab" data-pane="tab-press" onclick="switchSubTab(event, 'tab-press')">Pressers</a>
-                <a href="#tab-trophies" class="sub-tab" data-pane="tab-trophies" onclick="switchSubTab(event, 'tab-trophies')">Trophies</a>
+                <a href="#tab-news" class="sub-tab" data-pane="tab-news" onclick="switchSubTab(event, 'tab-news')">News</a>
+                <a href="#tab-videos" class="sub-tab" data-pane="tab-videos" onclick="switchSubTab(event, 'tab-videos')">Videos</a>
+                <a href="#tab-photos" class="sub-tab" data-pane="tab-photos" onclick="switchSubTab(event, 'tab-photos')">Photos</a>
+                <a href="#tab-podcast" class="sub-tab" data-pane="tab-podcast" onclick="switchSubTab(event, 'tab-podcast')">Podcast</a>
             </nav>
         </header>
 
@@ -1054,12 +1080,36 @@
                 <div id="standings-container"></div>
             </section>
 
-            <section id="tab-rankings" class="view-pane">
+            <section id="tab-news" class="view-pane">
+                <div class="section-header">
+                    <h2 class="section-title">Power Rankings</h2>
+                </div>
                 <div id="power-rankings-container"></div>
+                <div class="section-header">
+                    <h2 class="section-title">Press Conferences</h2>
+                </div>
+                <div id="press-conferences-container"></div>
             </section>
 
-            <section id="tab-press" class="view-pane">
-                <div id="press-conferences-container"></div>
+            <section id="tab-videos" class="view-pane">
+                <div class="section-header">
+                    <h2 class="section-title">Videos & Live Stream</h2>
+                </div>
+                <div id="videos-container"></div>
+            </section>
+
+            <section id="tab-photos" class="view-pane">
+                <div class="section-header">
+                    <h2 class="section-title">Photo Gallery</h2>
+                </div>
+                <div id="photos-container" class="photo-gallery-grid"></div>
+            </section>
+
+            <section id="tab-podcast" class="view-pane">
+                <div class="section-header">
+                    <h2 class="section-title">The Deep Dive Podcast</h2>
+                </div>
+                <div id="podcast-tab-container"></div>
             </section>
 
             <section id="tab-trophies" class="view-pane">
@@ -1221,6 +1271,10 @@
         let TROPHY_GAMES_DATA = JSON.parse(JSON.stringify(FALLBACK_TROPHY_GAMES_DATA));
         let BETTING_LINES_DATA = JSON.parse(JSON.stringify(FALLBACK_BETTING_LINES_DATA));
         let SCHEDULE_DATA = JSON.parse(JSON.stringify(FALLBACK_SCHEDULE_DATA));
+        let VIDEOS_DATA = [];
+        let PHOTOS_DATA = [];
+        let PODCAST_DATA = null;
+        let SITE_LINKS = { cartUrl: "#tab-betting", liveUrl: "#tab-videos" };
 
         const activeBetPicks = {};
         let currentLeague = 'MDSFL';
@@ -1250,6 +1304,36 @@
             const briefBtn = document.getElementById('notebook-brief-btn');
             if (briefBtn) {
                 briefBtn.style.display = isAdmin ? 'flex' : 'none';
+            }
+        }
+
+        function applyHeaderLinks() {
+            const cartBtn = document.getElementById('header-cart-btn');
+            if (cartBtn) {
+                if (SITE_LINKS.cartUrl && SITE_LINKS.cartUrl.startsWith('http')) {
+                    cartBtn.href = SITE_LINKS.cartUrl;
+                    cartBtn.target = '_blank';
+                    cartBtn.rel = 'noopener';
+                    cartBtn.onclick = null;
+                } else {
+                    cartBtn.href = '#tab-betting';
+                    cartBtn.target = '';
+                    cartBtn.onclick = (e) => switchBottomNav(e, 'tab-betting', 'bnav-betting');
+                }
+            }
+
+            const liveBtn = document.getElementById('header-live-btn');
+            if (liveBtn) {
+                if (SITE_LINKS.liveUrl && SITE_LINKS.liveUrl.startsWith('http')) {
+                    liveBtn.href = SITE_LINKS.liveUrl;
+                    liveBtn.target = '_blank';
+                    liveBtn.rel = 'noopener';
+                    liveBtn.onclick = null;
+                } else {
+                    liveBtn.href = '#tab-videos';
+                    liveBtn.target = '';
+                    liveBtn.onclick = (e) => switchSubTab(e, 'tab-videos');
+                }
             }
         }
 
@@ -1351,7 +1435,7 @@
             const cfg = (STANDINGS_DATA && STANDINGS_DATA[league]) || FALLBACK_STANDINGS_DATA[league] || FALLBACK_STANDINGS_DATA.MDSFL;
             const teamList = Array.isArray(cfg.teams) ? cfg.teams : [];
 
-            const leadersHtml = (cfg.statLeaders || []).map(sl => {
+            const leadersHtml = (cfg.statLeaders || []).slice(0, 3).map(sl => {
                 const matched = findTeamInfo(league, sl.team);
                 const helmetFile = normalizeHelmetFile(sl.helmet || matched.helmet || 'IMG_6668.png');
                 return `
@@ -1471,6 +1555,94 @@
             });
         }
 
+        function renderVideosTab() {
+            const container = document.getElementById('videos-container');
+            if (!container) return;
+
+            const items = Array.isArray(VIDEOS_DATA) && VIDEOS_DATA.length ? VIDEOS_DATA : [];
+            if (!items.length) {
+                container.innerHTML = `
+                    <div class="generic-card">
+                        <h3>Broadcast & Highlights</h3>
+                        <p>Live streams and game highlight clips will appear here when posted in portal-data.json.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = items.map(v => `
+                <div class="headline-card">
+                    ${v.videoFile
+                        ? `<video controls class="headline-video" poster="${v.poster || 'week-2-gotw.png'}"><source src="${v.videoFile}" type="video/mp4"></video>`
+                        : `<img src="${v.poster || 'week-2-gotw.png'}" alt="${v.title || 'Video'}" class="headline-img" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">`
+                    }
+                    <div class="headline-body">
+                        <span class="headline-tag">${v.tag || 'Video'}</span>
+                        <div class="headline-text">${v.title || 'Dynasty Clip'}</div>
+                        ${v.description ? `<p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px;">${v.description}</p>` : ''}
+                        ${v.url ? `<a href="${v.url}" target="_blank" rel="noopener" class="external-link-btn">Watch Stream / Clip</a>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPhotosTab(league = currentLeague) {
+            const container = document.getElementById('photos-container');
+            if (!container) return;
+
+            let gallery = Array.isArray(PHOTOS_DATA) && PHOTOS_DATA.length ? PHOTOS_DATA : [];
+            if (!gallery.length) {
+                const leagueTeams = TEAMS_DATA[league] || [];
+                gallery = leagueTeams.slice(0, 8).map(t => ({
+                    img: t.helmet || 'IMG_6668.png',
+                    tag: league,
+                    caption: t.short || t.name
+                }));
+            }
+
+            if (!gallery.length) {
+                container.innerHTML = `
+                    <div class="generic-card" style="grid-column: 1 / -1;">
+                        <h3>League Photos</h3>
+                        <p>Photos and helmet/turf showcases will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = gallery.map(p => `
+                <div class="headline-card">
+                    <img src="${p.img}" alt="${p.caption || 'Photo'}" class="headline-img" style="height: 120px; object-fit: contain; padding: 8px;" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                    <div class="headline-body" style="padding: 8px 10px;">
+                        <span class="headline-tag">${p.tag || league}</span>
+                        <div class="headline-text" style="font-size: 0.82rem;">${p.caption || ''}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPodcastTab() {
+            const container = document.getElementById('podcast-tab-container');
+            if (!container) return;
+
+            const ep = PODCAST_DATA || {
+                tag: 'EPISODE 1 • YEAR 3 RECAP',
+                title: 'The Deep Dive',
+                description: 'Episode recap and audio player.',
+                audioFile: ''
+            };
+
+            container.innerHTML = `
+                <div class="generic-card">
+                    <span class="headline-tag">${ep.tag || 'PODCAST'}</span>
+                    <h3 style="margin-top: 6px;">${ep.title || 'The Deep Dive'}</h3>
+                    <p>${ep.description || ''}</p>
+                    ${ep.audioFile ? `<audio controls src="${ep.audioFile}" style="width: 100%; margin-top: 12px;"></audio>` : ''}
+                    ${ep.spotifyUrl ? `<a href="${ep.spotifyUrl}" target="_blank" rel="noopener" class="external-link-btn">Listen on Spotify</a>` : ''}
+                </div>
+            `;
+        }
+
         function parseJsonWithCleanup(rawText) {
             try {
                 return JSON.parse(rawText);
@@ -1481,11 +1653,15 @@
         }
 
         function renderAllCurrentViews(league = currentLeague, week = currentWeek) {
+            applyHeaderLinks();
             applyHomeHeadlines(league);
             renderHomeFeaturedMatchup(league);
             renderStandings(league);
             renderPowerRankings();
             renderPressConferences();
+            renderVideosTab();
+            renderPhotosTab(league);
+            renderPodcastTab();
             renderWeekPills();
             renderTeamsGrid(league);
             renderScheduleGames(league, week);
@@ -1507,6 +1683,9 @@
                     currentWeek = data.currentWeek;
                     setTextIfPresent('schedule-week-badge', 'WEEK ' + currentWeek);
                 }
+                if (data.links && typeof data.links === 'object') {
+                    SITE_LINKS = { ...SITE_LINKS, ...data.links };
+                }
                 if (data.home) HOME_DATA = data.home;
                 if (data.standings) STANDINGS_DATA = data.standings;
                 if (data.powerRankings) RANKINGS_DATA = data.powerRankings;
@@ -1514,8 +1693,11 @@
                 if (data.teams) TEAMS_DATA = data.teams;
                 if (data.trophies) TROPHY_GAMES_DATA = data.trophies;
                 if (data.betting) BETTING_LINES_DATA = data.betting;
+                if (Array.isArray(data.videos)) VIDEOS_DATA = data.videos;
+                if (Array.isArray(data.photos)) PHOTOS_DATA = data.photos;
                 if (data.podcast) {
                     const latestEp = Array.isArray(data.podcast) ? data.podcast[0] : data.podcast;
+                    PODCAST_DATA = latestEp;
                     if (latestEp && typeof latestEp === 'object') {
                         setTextIfPresent('podcast-ep-tag', latestEp.tag);
                         setTextIfPresent('podcast-ep-title', latestEp.title);
