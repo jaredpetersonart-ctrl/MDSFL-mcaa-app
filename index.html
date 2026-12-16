@@ -1163,6 +1163,17 @@
             </div>
         </div>
 
+        <div id="photo-modal" class="modal-backdrop" onclick="closePhotoModal(event)">
+            <div class="modal-card" onclick="event.stopPropagation()">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <span id="modal-photo-tag" class="headline-tag">PHOTO</span>
+                    <button type="button" onclick="closePhotoModal()" style="background: none; border: none; color: var(--text-muted); font-size: 1.3rem; cursor: pointer;">&times;</button>
+                </div>
+                <img id="modal-photo-img" src="IMG_6668.png" alt="Expanded Photo" style="width: 100%; max-height: 60vh; object-fit: contain; border-radius: 10px; background: #090c10; display: block;" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
+                <div id="modal-photo-caption" style="font-size: 0.9rem; font-weight: 600; color: var(--text-primary); margin-top: 10px; line-height: 1.4;"></div>
+            </div>
+        </div>
+
         <nav class="bottom-nav" aria-label="Primary navigation">
             <button id="bnav-home" type="button" class="nav-item active" onclick="switchBottomNav(event, 'tab-home', 'bnav-home')">
                 <i class="fa-solid fa-house"></i>
@@ -1743,8 +1754,8 @@
                 return;
             }
 
-            container.innerHTML = gallery.map(p => `
-                <div class="headline-card">
+            container.innerHTML = gallery.map((p, idx) => `
+                <div class="headline-card" style="cursor: pointer;" onclick="openPhotoModal(${idx})">
                     <img src="${p.img}" alt="${p.caption || 'Photo'}" class="headline-img" style="height: 150px;" data-fallbacks="IMG_6668.png" onerror="handleImageFallback(this)">
                     <div class="headline-body" style="padding: 8px 10px;">
                         <span class="headline-tag">${p.tag || league}</span>
@@ -1753,6 +1764,46 @@
                 </div>
             `).join('');
         }
+
+        function openPhotoModal(idx) {
+            const gallery = Array.isArray(PHOTOS_DATA) ? PHOTOS_DATA : [];
+            const photo = gallery[idx];
+            if (!photo) return;
+
+            const imgEl = document.getElementById('modal-photo-img');
+            const tagEl = document.getElementById('modal-photo-tag');
+            const captionEl = document.getElementById('modal-photo-caption');
+            const modalEl = document.getElementById('photo-modal');
+
+            if (imgEl) {
+                setImageWithFallbacks(imgEl, photo.img || 'IMG_6668.png', ['IMG_6668.png']);
+                imgEl.alt = photo.caption || photo.tag || 'Expanded Photo';
+            }
+            if (tagEl) {
+                tagEl.textContent = photo.tag || currentLeague || 'PHOTO';
+            }
+            if (captionEl) {
+                captionEl.textContent = photo.caption || '';
+                captionEl.style.display = photo.caption ? 'block' : 'none';
+            }
+            if (modalEl) {
+                modalEl.style.display = 'flex';
+            }
+        }
+
+        function closePhotoModal(e) {
+            const modalEl = document.getElementById('photo-modal');
+            if (!e || e.target === modalEl) {
+                if (modalEl) modalEl.style.display = 'none';
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePhotoModal();
+                closeTeamModal();
+            }
+        });
 
         function renderPodcastTab() {
             const container = document.getElementById('podcast-tab-container');
