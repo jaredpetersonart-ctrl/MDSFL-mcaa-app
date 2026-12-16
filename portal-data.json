@@ -46,7 +46,7 @@
     },
     {
       "img": "spencer-ware.png",
-      "tag": "MDSFL",
+      "tag": "MCAA",
       "caption": ""
     },
     {
@@ -71,11 +71,11 @@
         { "team": "Maryland Terrapins", "conf": "0-0", "overall": "2-0", "gb": "—", "helmet": "IMG_6653.png" },
         { "team": "Nebraska Cornhuskers", "conf": "0-0", "overall": "2-0", "gb": "—", "helmet": "IMG_6657.png" },
         { "team": "Rutgers Scarlet Knights", "conf": "0-0", "overall": "2-0", "gb": "—", "helmet": "IMG_6663.png" },
-        { "team": "UCLA Bruins", "conf": "0-0", "overall": "2-0", "gb": "—", "helmet": "IMG_6664.png" },
+        { "team": "UCLA Bruins", "conf": "0-0", "overall": "3-0", "gb": "—", "helmet": "IMG_6664.png" },
         { "team": "Michigan State Spartans", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6655.png" },
         { "team": "Ohio State Buckeyes", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6659.png" },
         { "team": "Oregon Ducks", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6660.png" },
-        { "team": "USC Trojans", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6665.png" },
+        { "team": "USC Trojans", "conf": "0-0", "overall": "2-0", "gb": "0.5", "helmet": "IMG_6665.png" },
         { "team": "Washington Huskies", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6666.png" },
         { "team": "Michigan Wolverines", "conf": "0-0", "overall": "1-2", "gb": "1.5", "helmet": "IMG_6654.png" },
         { "team": "Minnesota Golden Gophers", "conf": "0-0", "overall": "1-1", "gb": "1.0", "helmet": "IMG_6656.png" },
@@ -103,18 +103,18 @@
       ],
       "teams": [
         { "team": "Gardner State Prairie Bears", "conf": "0-0", "overall": "2-1", "gb": "—", "helmet": "gardner-state.png" },
-        { "team": "Ozark State Hellbenders", "conf": "0-0", "overall": "1-1", "gb": "0.5", "helmet": "ozark-state.png" },
-        { "team": "Saskatchewan Harvest", "conf": "0-0", "overall": "1-1", "gb": "0.5", "helmet": "saskatchewan.png" },
-        { "team": "Manitoba Tech Mammoth", "conf": "0-0", "overall": "1-1", "gb": "0.5", "helmet": "manitoba-tech.png" },
-        { "team": "High Plains A&M Mustangs", "conf": "0-0", "overall": "1-1", "gb": "0.5", "helmet": "high-plain.png" },
+        { "team": "Ozark State Hellbenders", "conf": "0-0", "overall": "2-1", "gb": "0.5", "helmet": "ozark-state.png" },
+        { "team": "Saskatchewan Harvest", "conf": "0-0", "overall": "2-1", "gb": "0.5", "helmet": "saskatchewan.png" },
+        { "team": "Manitoba Tech Mammoth", "conf": "0-0", "overall": "1-2", "gb": "0.5", "helmet": "manitoba-tech.png" },
+        { "team": "High Plains A&M Mustangs", "conf": "0-0", "overall": "1-2", "gb": "0.5", "helmet": "high-plain.png" },
         { "team": "Saint Cloud Norsemen", "conf": "0-0", "overall": "1-1", "gb": "0.5", "helmet": "saint-cloud.png" },
         { "team": "Menomonee Wolfpack", "conf": "0-0", "overall": "1-2", "gb": "1.0", "helmet": "menomonee.png" },
         { "team": "Arrow Rock Jaguars", "conf": "0-0", "overall": "1-2", "gb": "1.0", "helmet": "arrow-rock.png" },
         { "team": "UM Flathead Yellowbellies", "conf": "0-0", "overall": "1-2", "gb": "1.0", "helmet": "um-flathead.png" },
-        { "team": "Idaho Highland Craghorns", "conf": "0-0", "overall": "0-2", "gb": "1.5", "helmet": "idaho-highland.png" },
+        { "team": "Idaho Highland Craghorns", "conf": "0-0", "overall": "1-2", "gb": "1.5", "helmet": "idaho-highland.png" },
         { "team": "Cheyenne Mountain Raiders", "conf": "0-0", "overall": "0-2", "gb": "1.5", "helmet": "cheyenne-mountain.png" },
-        { "team": "North Platte Express", "conf": "0-0", "overall": "0-2", "gb": "1.5", "helmet": "north-platte.png" },
-        { "team": "Eastern Iowa Falcons", "conf": "0-0", "overall": "0-2", "gb": "1.5", "helmet": "eastern-iowa.png" },
+        { "team": "North Platte Express", "conf": "0-0", "overall": "0-3", "gb": "1.5", "helmet": "north-platte.png" },
+        { "team": "Eastern Iowa Falcons", "conf": "0-0", "overall": "0-3", "gb": "1.5", "helmet": "eastern-iowa.png" },
         { "team": "Park City Foxes", "conf": "0-0", "overall": "0-3", "gb": "2.0", "helmet": "park-city.png" }
       ]
     }
@@ -374,17 +374,17 @@
     "MCAA": [
       { "name": "Saint Cloud Norsemen", "short": "Saint Cloud", "mascot": "Norsemen", "coach": "Pete Callahan", "record": "1-1", "scheme": "MCAA", "helmet": "saint-cloud.png", "icon": "fa-helmet-safety", "color": "#38bdf8", "notes": "North Star flagship program competing in the MCAA." },
       { "name": "Menomonee Wolfpack", "short": "Menomonee", "mascot": "Wolfpack", "coach": "Michael O’Connell", "record": "1-2", "scheme": "MCAA", "helmet": "menomonee.png", "icon": "fa-helmet-safety", "color": "#4ade80", "notes": "Physical divisional rival in Week 3 action." },
-      { "name": "Idaho Highland Craghorns", "short": "Idaho Highland", "mascot": "Craghorns", "coach": "Garrett McCall", "record": "0-2", "scheme": "MCAA", "helmet": "idaho-highland.png", "icon": "fa-helmet-safety", "color": "#f59e0b", "notes": "MCAA member program." },
+      { "name": "Idaho Highland Craghorns", "short": "Idaho Highland", "mascot": "Craghorns", "coach": "Garrett McCall", "record": "1-2", "scheme": "MCAA", "helmet": "idaho-highland.png", "icon": "fa-helmet-safety", "color": "#f59e0b", "notes": "MCAA member program." },
       { "name": "Cheyenne Mountain Raiders", "short": "Cheyenne Mountain", "mascot": "Raiders", "coach": "Jon Gruden", "record": "0-2", "scheme": "MCAA", "helmet": "cheyenne-mountain.png", "icon": "fa-helmet-safety", "color": "#f59e0b", "notes": "MCAA member program." },
       { "name": "Gardner State Prairie Bears", "short": "Gardner State", "mascot": "Prairie Bears", "coach": "Tron Jones", "record": "2-1", "scheme": "MCAA", "helmet": "gardner-state.png", "icon": "fa-helmet-safety", "color": "#22c55e", "notes": "MCAA member program." },
-      { "name": "North Platte Express", "short": "North Platte", "mascot": "Express", "coach": "Billy Baker", "record": "0-2", "scheme": "MCAA", "helmet": "north-platte.png", "icon": "fa-helmet-safety", "color": "#f8fafc", "notes": "MCAA member program." },
-      { "name": "Ozark State Hellbenders", "short": "Ozark State", "mascot": "Hellbenders", "coach": "Marty Byrde", "record": "1-1", "scheme": "MCAA", "helmet": "ozark-state.png", "icon": "fa-helmet-safety", "color": "#4ade80", "notes": "MCAA member program." },
-      { "name": "Saskatchewan Harvest", "short": "Saskatchewan", "mascot": "Harvest", "coach": "Ethan Stead", "record": "1-1", "scheme": "MCAA", "helmet": "saskatchewan.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MCAA member program." },
+      { "name": "North Platte Express", "short": "North Platte", "mascot": "Express", "coach": "Billy Baker", "record": "0-3", "scheme": "MCAA", "helmet": "north-platte.png", "icon": "fa-helmet-safety", "color": "#f8fafc", "notes": "MCAA member program." },
+      { "name": "Ozark State Hellbenders", "short": "Ozark State", "mascot": "Hellbenders", "coach": "Marty Byrde", "record": "1-2", "scheme": "MCAA", "helmet": "ozark-state.png", "icon": "fa-helmet-safety", "color": "#4ade80", "notes": "MCAA member program." },
+      { "name": "Saskatchewan Harvest", "short": "Saskatchewan", "mascot": "Harvest", "coach": "Ethan Stead", "record": "2-1", "scheme": "MCAA", "helmet": "saskatchewan.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MCAA member program." },
       { "name": "Park City Foxes", "short": "Park City", "mascot": "Foxes", "coach": "Minky Binge", "record": "0-3", "scheme": "MCAA", "helmet": "park-city.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MCAA member program." },
-      { "name": "Manitoba Tech Mammoth", "short": "Manitoba Tech", "mascot": "Mammoth", "coach": "Jeremy Wade", "record": "1-1", "scheme": "MCAA", "helmet": "manitoba-tech.png", "icon": "fa-helmet-safety", "color": "#a855f7", "notes": "MCAA member program." },
+      { "name": "Manitoba Tech Mammoth", "short": "Manitoba Tech", "mascot": "Mammoth", "coach": "Jeremy Wade", "record": "1-2", "scheme": "MCAA", "helmet": "manitoba-tech.png", "icon": "fa-helmet-safety", "color": "#a855f7", "notes": "MCAA member program." },
       { "name": "Arrow Rock", "short": "Arrow Rock", "mascot": "Jaguars", "coach": "Darius Whitaker", "record": "1-2", "scheme": "MCAA", "helmet": "arrow-rock.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." },
-      { "name": "Eastern Iowa", "short": "Eastern Iowa", "mascot": "Falcons", "coach": "Nick Bryson", "record": "0-2", "scheme": "MCAA", "helmet": "eastern-iowa.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." },
-      { "name": "High Plains A&M Mustangs", "short": "High Plains", "mascot": "Mustangs", "coach": "Duke Cormier", "record": "1-1", "scheme": "MCAA", "helmet": "high-plain.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." },
+      { "name": "Eastern Iowa", "short": "Eastern Iowa", "mascot": "Falcons", "coach": "Nick Bryson", "record": "0-3", "scheme": "MCAA", "helmet": "eastern-iowa.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." },
+      { "name": "High Plains A&M Mustangs", "short": "High Plains", "mascot": "Mustangs", "coach": "Duke Cormier", "record": "1-2", "scheme": "MCAA", "helmet": "high-plain.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." },
       { "name": "UM Flathead", "short": "UM Flathead", "mascot": "Yellowbellies", "coach": "Eddie McDawns", "record": "1-2", "scheme": "MCAA", "helmet": "um-flathead.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." }
     ],
     "MDSFL": [
