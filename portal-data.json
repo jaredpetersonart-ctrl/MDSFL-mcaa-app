@@ -121,6 +121,16 @@
   },
   "pressConferences": [
     {
+      "tag": "PRESS CONFERENCE",
+      "title": "Coach Whitaker on the HUGE 28-23 win @ #12 Northwestern",
+      "img": "arrow-rock-presser.png",
+      "alt": "Coach Whitaker post-game press conference after 28-23 win at #12 Northwestern",
+      "fallbacks": [
+      "news-hero.png",
+      "IMG_6668.png"
+      "body": "“WHAT A WIN! Holy smokes. I’m so proud of the guys. Coming off 2 major ass beatings and everyone said we were done for. Going to Northwestern the #12 ranked team in the country and beating them at their place is a ginormous accomplishment. KJ had a huge game. 13/19 238 and 2 TDs and adding one on the ground. He also didn’t give up after giving up a fumble late in the game. Jayden Scott with 3 total TDs. Defense played awesome. 3 forced Turnovers . Kyree Sanders with the 2 picks. Huge fumble recovery. What a night. I’m going out to celebrate! PAWS UP! WE ARENT DEAD YET!”"
+    },
+    {
       "img": "coach-long.png",
       "alt": "Head Coach Dihk Long Rutgers Post-Game Press Conference",
       "fallback": "news-hero.png",
