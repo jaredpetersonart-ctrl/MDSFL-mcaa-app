@@ -119,7 +119,17 @@
       ]
     }
   },
-    "pressConferences": [
+  "leagueNews": [
+      {
+        "headline": "Pete Callahan: We are looking to turn the page on the past, we will start from the ground up. We also appreciate the fan support",
+        "author": "Marcus Vance",
+        "published": "December 16, 2026 2:30 PM",
+        "img": "saint-cloud-12-16-26.png",
+        "alt": "Saint Cloud Norsemen quarterback and running back during game action",
+        "body": "Norsemen head coach Pete Callahan met with the press today to speak about the future of Saint Cloud. He spoke about changes that are happening immediately and what this year is going to look like from a fan's perspective..."
+      }
+    ],
+     "pressConferences": [
       {
         "tag": "PRESS CONFERENCE",
         "title": "Coach Whitaker on the HUGE 28-23 win @ #12 Northwestern",
