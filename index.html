@@ -810,6 +810,56 @@
             text-transform: uppercase;
         }
 
+        .league-news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .news-article-card {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .news-article-card:last-child {
+            border-bottom: none;
+            padding-bottom: 4px;
+        }
+
+        .news-article-headline {
+            font-size: 1.45rem;
+            font-weight: 500;
+            line-height: 1.24;
+            color: var(--text-primary);
+            letter-spacing: -0.2px;
+        }
+
+        .news-article-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .news-article-img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            border-radius: 4px;
+            background: #121722;
+            display: block;
+            margin: 4px 0;
+        }
+
+        .news-article-body {
+            font-size: 0.94rem;
+            line-height: 1.58;
+            color: #e2e8f0;
+            white-space: pre-line;
+        }
+
         .headline-card {
             background: var(--bg-card);
             border-radius: 16px;
@@ -1076,6 +1126,10 @@
                     </div>
                 </div>
                 <div class="section-header">
+                    <h2 class="section-title">League News</h2>
+                </div>
+                <div id="league-news-container" class="league-news-list"></div>
+                <div class="section-header">
                     <h2 class="section-title">Power Rankings</h2>
                 </div>
                 <div id="power-rankings-container"></div>
@@ -1293,6 +1347,7 @@
         let STANDINGS_DATA = JSON.parse(JSON.stringify(FALLBACK_STANDINGS_DATA));
         let RANKINGS_DATA = JSON.parse(JSON.stringify(FALLBACK_RANKINGS_DATA));
         let PRESS_DATA = JSON.parse(JSON.stringify(FALLBACK_PRESS_DATA));
+        let LEAGUE_NEWS_DATA = [];
         let TEAMS_DATA = JSON.parse(JSON.stringify(FALLBACK_TEAMS_DATA));
         let TROPHY_GAMES_DATA = JSON.parse(JSON.stringify(FALLBACK_TROPHY_GAMES_DATA));
         let BETTING_LINES_DATA = JSON.parse(JSON.stringify(FALLBACK_BETTING_LINES_DATA));
@@ -1644,6 +1699,34 @@
             `;
         }
 
+        function renderLeagueNews() {
+            const container = document.getElementById('league-news-container');
+            if (!container) return;
+
+            const articles = Array.isArray(LEAGUE_NEWS_DATA) ? LEAGUE_NEWS_DATA : [];
+            if (!articles.length) {
+                container.innerHTML = `
+                    <div class="generic-card">
+                        <h3>League News</h3>
+                        <p>Add articles under <code>leagueNews</code> in <code>portal-data.json</code>.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = articles.map(art => `
+                <article class="news-article-card">
+                    <h3 class="news-article-headline">${art.headline || art.title || ''}</h3>
+                    <div class="news-article-meta">
+                        ${art.author ? `<div>By ${art.author}</div>` : ''}
+                        ${art.published ? `<div>Published ${art.published}</div>` : ''}
+                    </div>
+                    ${art.img ? `<img src="${art.img}" alt="${art.alt || art.headline || 'League News'}" class="news-article-img" data-fallbacks="news-hero.png,IMG_6668.png" onerror="handleImageFallback(this)">` : ''}
+                    ${art.body ? `<div class="news-article-body">${art.body}</div>` : ''}
+                </article>
+            `).join('');
+        }
+
         function renderPowerRankings() {
             const container = document.getElementById('power-rankings-container');
             if (!container) return;
@@ -1842,6 +1925,7 @@
             applyHomeHeadlines(league);
             renderHomeFeaturedMatchup(league);
             renderStandings(league);
+            renderLeagueNews();
             renderPowerRankings();
             renderPressConferences();
             renderVideosTab();
@@ -1873,6 +1957,7 @@
                 }
                 if (data.home) HOME_DATA = data.home;
                 if (data.standings) STANDINGS_DATA = data.standings;
+                if (Array.isArray(data.leagueNews)) LEAGUE_NEWS_DATA = data.leagueNews;
                 if (data.powerRankings) RANKINGS_DATA = data.powerRankings;
                 if (Array.isArray(data.pressConferences)) PRESS_DATA = data.pressConferences;
                 if (data.teams) TEAMS_DATA = data.teams;
@@ -2490,6 +2575,18 @@
                     if (m) brief += `Featured Game (${m.weekLabel}): ${m.away} @ ${m.home} | Status: ${m.status} ${m.score}\n\n`;
                 }
             });
+
+            if (Array.isArray(LEAGUE_NEWS_DATA) && LEAGUE_NEWS_DATA.length) {
+                brief += "=== LEAGUE NEWS ===\n";
+                LEAGUE_NEWS_DATA.forEach(art => {
+                    brief += `--- ${art.headline || art.title || ''} ---\n`;
+                    if (art.author || art.published) {
+                        brief += `${art.author ? `By ${art.author}` : ''}${art.author && art.published ? ' | ' : ''}${art.published ? `Published ${art.published}` : ''}\n`;
+                    }
+                    if (art.body) brief += `${art.body}\n`;
+                    brief += "\n";
+                });
+            }
 
             const teamLeagueMap = getTeamLeagueMap();
             [currentWeek, currentWeek + 1].forEach((wk, stepIdx) => {
