@@ -416,9 +416,9 @@
         "away": "Iowa State",
         "home": "Iowa",
         "day": "SAT",
-        "status": "TBD",
-        "score": "",
-        "gotw": true,
+        "status": "FINAL",
+        "score": "10-45",
+        "gotw": false,
         "recapNote": "",
         "ctaLabel": "Stream on Twitch",
         "ctaUrl": "#recap"
