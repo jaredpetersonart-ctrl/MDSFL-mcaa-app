@@ -223,11 +223,11 @@
         "alt": "Minnesota Head Football Coach Jacob Jennings Press Conference",
         "fallback": "news-hero.png",
         "tag": "Press Conference • Minnesota’s Football Complex",
-        "title": "Minnesota Head Football Coach Jacob Jennings",
-        "body": "“I want teams to realize one thing. I’m a southern boy who watch HBCUs go to war every Saturday. That taught me one thing, who see what a real team is made of when things get dirty. This year, we gonna see what these teams are made of.\n\nWhen you play Minnesota, it’s gonna be ugly. It’s finna be grimy, and it’s finna be dirty. You gonna earn every yard, every point, and you gonna get that football rammed down your throat. We’re gonna see who sinks or swims. This is one team.\nOne heartbeat. Be ready to see what your team’s heart looks like, cuz we’re ready to rip it out slow and painful.”"
+        "title": "Minnesota Head Football Coach Jacob Jennings",ou
+        "body": "“I want teams to realize one thing. I’m a southern boy who watch HBCUs go to war every Saturday. That taught me one thing, who see what a real team is made of when things get dirty. This year, we gonna see what these teams are made of.\n\nWhen you play Minnesota, it’s gonna be ugly. It’s finna be grimy, and it’s finna be dirty. You gonna earn every yard, every point, and y gonna get that football rammed down your throat. We’re gonna see who sinks or swims. This is one team.\nOne heartbeat. Be ready to see what your team’s heart looks like, cuz we’re ready to rip it out slow and painful.”"
       }
     ],
-  "powerRankings": {
+    "powerRankings": {
       "MDSFL": {
         "tag": "Power Rankings • MDSFL Year 3 Week 3",
         "title": "PFT’s Week 3 MDSFL Power Rankings",
@@ -402,103 +402,102 @@
           }
         ]
       }
+    },
+    "teams": {
+      "MCAA": [
+        { "name": "Saint Cloud Norsemen", "short": "Saint Cloud", "mascot": "Norsemen", "coach": "Pete Callahan", "record": "1-2", "scheme": "MCAA", "helmet": "saint-cloud.png", "icon": "fa-helmet-safety", "color": "#38bdf8", "notes": "North Star flagship program competing in the MCAA." },
+        { "name": "Menomonee Wolfpack", "short": "Menomonee", "mascot": "Wolfpack", "coach": "Michael O’Connell", "record": "1-2", "scheme": "MCAA", "helmet": "menomonee.png", "icon": "fa-helmet-safety", "color": "#4ade80", "notes": "Physical divisional rival in Week 3 action." },
+        { "name": "Idaho Highland Craghorns", "short": "Idaho Highland", "mascot": "Craghorns", "coach": "Garrett McCall", "record": "1-2", "scheme": "MCAA", "helmet": "idaho-highland.png", "icon": "fa-helmet-safety", "color": "#f59e0b", "notes": "MCAA member program." },
+        { "name": "Cheyenne Mountain Raiders", "short": "Cheyenne Mountain", "mascot": "Raiders", "coach": "Jon Gruden", "record": "1-2", "scheme": "MCAA", "helmet": "cheyenne-mountain.png", "icon": "fa-helmet-safety", "color": "#f59e0b", "notes": "MCAA member program." },
+        { "name": "Gardner State Prairie Bears", "short": "Gardner State", "mascot": "Prairie Bears", "coach": "Tron Jones", "record": "2-1", "scheme": "MCAA", "helmet": "gardner-state.png", "icon": "fa-helmet-safety", "color": "#22c55e", "notes": "MCAA member program." },
+        { "name": "North Platte Express", "short": "North Platte", "mascot": "Express", "coach": "Billy Baker", "record": "0-3", "scheme": "MCAA", "helmet": "north-platte.png", "icon": "fa-helmet-safety", "color": "#f8fafc", "notes": "MCAA member program." },
+        { "name": "Ozark State Hellbenders", "short": "Ozark State", "mascot": "Hellbenders", "coach": "Marty Byrde", "record": "1-2", "scheme": "MCAA", "helmet": "ozark-state.png", "icon": "fa-helmet-safety", "color": "#4ade80", "notes": "MCAA member program." },
+        { "name": "Saskatchewan Harvest", "short": "Saskatchewan", "mascot": "Harvest", "coach": "Ethan Stead", "record": "2-1", "scheme": "MCAA", "helmet": "saskatchewan.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MCAA member program." },
+        { "name": "Park City Foxes", "short": "Park City", "mascot": "Foxes", "coach": "Minky Binge", "record": "0-3", "scheme": "MCAA", "helmet": "park-city.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MCAA member program." },
+        { "name": "Manitoba Tech Mammoth", "short": "Manitoba Tech", "mascot": "Mammoth", "coach": "Jeremy Wade", "record": "1-2", "scheme": "MCAA", "helmet": "manitoba-tech.png", "icon": "fa-helmet-safety", "color": "#a855f7", "notes": "MCAA member program." },
+        { "name": "Arrow Rock", "short": "Arrow Rock", "mascot": "Jaguars", "coach": "Darius Whitaker", "record": "1-2", "scheme": "MCAA", "helmet": "arrow-rock.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." },
+        { "name": "Eastern Iowa", "short": "Eastern Iowa", "mascot": "Falcons", "coach": "Nick Bryson", "record": "0-3", "scheme": "MCAA", "helmet": "eastern-iowa.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." },
+        { "name": "High Plains A&M Mustangs", "short": "High Plains", "mascot": "Mustangs", "coach": "Duke Cormier", "record": "1-2", "scheme": "MCAA", "helmet": "high-plain.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." },
+        { "name": "UM Flathead", "short": "UM Flathead", "mascot": "Yellowbellies", "coach": "Eddie McDawns", "record": "1-2", "scheme": "MCAA", "helmet": "um-flathead.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." }
+      ],
+      "MDSFL": [
+        { "name": "Boise State Broncos", "short": "Boise State", "mascot": "Broncos", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "boise-state.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
+        { "name": "Illinois Fighting Illini", "short": "Illinois", "mascot": "Fighting Illini", "coach": "Jared Peterson", "record": "0-2", "scheme": "MDSFL", "helmet": "IMG_6650.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
+        { "name": "Indiana Hoosiers", "short": "Indiana", "mascot": "Hoosiers", "coach": "Himothy Himpson", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6651.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
+        { "name": "Iowa Hawkeyes", "short": "Iowa", "mascot": "Hawkeyes", "coach": "Bryson Steele", "record": "3-0", "scheme": "MDSFL", "helmet": "IMG_6652.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MDSFL member program." },
+        { "name": "Iowa State Cyclones", "short": "Iowa State", "mascot": "Cyclones", "coach": "", "record": "0-2", "scheme": "MDSFL", "helmet": "iowa-state.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
+        { "name": "Maryland Terrapins", "short": "Maryland", "mascot": "Terrapins", "coach": "Big Jim Tater Jr", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6653.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
+        { "name": "Michigan Wolverines", "short": "Michigan", "mascot": "Wolverines", "coach": "Xavier Cerebo", "record": "1-2", "scheme": "MDSFL", "helmet": "IMG_6654.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MDSFL member program." },
+        { "name": "Michigan State Spartans", "short": "Michigan State", "mascot": "Spartans", "coach": "Alex Van Dam", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6655.png", "icon": "fa-helmet-safety", "color": "#22c55e", "notes": "MDSFL member program." },
+        { "name": "Minnesota Golden Gophers", "short": "Minnesota", "mascot": "Golden Gophers", "coach": "Jacob Jennings", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6656.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MDSFL member program." },
+        { "name": "Missouri Tigers", "short": "Missouri", "mascot": "Tigers", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "mizzou.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
+        { "name": "North Dakota State Bison", "short": "North Dakota State", "mascot": "Bison", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "ndsu.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
+        { "name": "Notre Dame Fighting Irish", "short": "Notre Dame", "mascot": "Irish", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "notre-dame.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
+        { "name": "Nebraska Cornhuskers", "short": "Nebraska", "mascot": "Cornhuskers", "coach": "Ndamaken Suh", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6657.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
+        { "name": "Northwestern Wildcats", "short": "Northwestern", "mascot": "Wildcats", "coach": "Landen Tornow", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6658.png", "icon": "fa-helmet-safety", "color": "#a855f7", "notes": "MDSFL member program." },
+        { "name": "Ohio State Buckeyes", "short": "Ohio State", "mascot": "Buckeyes", "coach": "Allan Paul", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6659.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
+        { "name": "Oregon Ducks", "short": "Oregon", "mascot": "Ducks", "coach": "Phillip K. Duck", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6660.png", "icon": "fa-helmet-safety", "color": "#4ade80", "notes": "MDSFL member program." },
+        { "name": "Penn State Nittany Lions", "short": "Penn State", "mascot": "Nittany Lions", "coach": "Sam Beck", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6662.png", "icon": "fa-helmet-safety", "color": "#38bdf8", "notes": "MDSFL member program." },
+        { "name": "Purdue Boilermakers", "short": "Purdue", "mascot": "Boilermakers", "coach": "Miller Light", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6661.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MDSFL member program." },
+        { "name": "Rutgers Scarlet Knights", "short": "Rutgers", "mascot": "Scarlet Knights", "coach": "Dihk Long", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6663.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
+        { "name": "UCLA Bruins", "short": "UCLA", "mascot": "Bruins", "coach": "Don Keedyck", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6664.png", "icon": "fa-helmet-safety", "color": "#38bdf8", "notes": "MDSFL member program." },
+        { "name": "USC Trojans", "short": "USC", "mascot": "Trojans", "coach": "John Wayne", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6665.png", "icon": "fa-helmet-safety", "color": "#f59e0b", "notes": "MDSFL member program." },
+        { "name": "UNLV Running Rebels", "short": "UNLV", "mascot": "Rebels", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "unlv.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
+        { "name": "Washington Huskies", "short": "Washington", "mascot": "Huskies", "coach": "Purp Hazesmoker", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6666.png", "icon": "fa-helmet-safety", "color": "#a855f7", "notes": "MDSFL member program." },
+        { "name": "Wisconsin Badgers", "short": "Wisconsin", "mascot": "Badgers", "coach": "Sean Spencer", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6667.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." }
+      ]
+    },
+    "trophies": {
+      "MDSFL": [
+        { "trophyName": "Hawkeye State Trophy", "trophyImg": "hawkeye-state.png", "leftLabel": "EASTERN IOWA", "leftHelmet": "eastern-iowa.png", "rightLabel": "IOWA", "rightHelmet": "IMG_6652.png", "status": "TBD", "score": "", "recap": "In-state battle between Eastern Iowa and Iowa." },
+        { "trophyName": "Floyd of Rosedale", "trophyImg": "floyd-of-rosedale.png", "leftLabel": "IOWA", "leftHelmet": "IMG_6652.png", "rightLabel": "MINNESOTA", "rightHelmet": "IMG_6656.png", "status": "FINAL", "score": "52 - 13", "recap": "Iowa dominated the Floyd of Rosedale matchup 52-13." },
+        { "trophyName": "Illibuck Trophy", "trophyImg": "illibuck.png", "leftLabel": "ILLINOIS", "leftHelmet": "IMG_6650.png", "rightLabel": "OHIO STATE", "rightHelmet": "IMG_6659.png", "status": "TBD", "score": "", "recap": "Update Illibuck Trophy result when ready." },
+        { "trophyName": "Land of Lincoln Trophy", "trophyImg": "land-of-lincoln.png", "leftLabel": "ILLINOIS", "leftHelmet": "IMG_6650.png", "rightLabel": "NORTHWESTERN", "rightHelmet": "IMG_6658.png", "status": "FINAL", "score": "26 - 34", "recap": "Update Land of Lincoln Trophy result when ready." },
+        { "trophyName": "Purdue Cannon", "trophyImg": "purdue-cannon.png", "leftLabel": "ILLINOIS", "leftHelmet": "IMG_6650.png", "rightLabel": "PURDUE", "rightHelmet": "IMG_6661.png", "status": "FINAL", "score": "31 - 29", "recap": "Update Purdue Cannon result when ready." },
+        { "trophyName": "Old Oaken Bucket", "trophyImg": "old-oaken-bucket.png", "leftLabel": "INDIANA", "leftHelmet": "IMG_6651.png", "rightLabel": "PURDUE", "rightHelmet": "IMG_6661.png", "status": "FINAL", "score": "38 - 25", "recap": "Update Old Oaken Bucket result when ready." },
+        { "trophyName": "Old Brass Spittoon", "trophyImg": "old-brass-spittoon.png", "leftLabel": "INDIANA", "leftHelmet": "IMG_6651.png", "rightLabel": "MICHIGAN ST", "rightHelmet": "IMG_6655.png", "status": "FINAL", "score": "49 - 31", "recap": "Update Old Brass Spittoon result when ready." },
+        { "trophyName": "Paul Bunyan Trophy", "trophyImg": "paul-bunyan.png", "leftLabel": "MICHIGAN", "leftHelmet": "IMG_6654.png", "rightLabel": "MICHIGAN ST", "rightHelmet": "IMG_6655.png", "status": "FINAL", "score": "28 - 7", "recap": "Update Paul Bunyan Trophy result when ready." },
+        { "trophyName": "Land Grant Trophy", "trophyImg": "land-grant.png", "leftLabel": "MICHIGAN ST", "leftHelmet": "IMG_6655.png", "rightLabel": "PENN STATE", "rightHelmet": "IMG_6662.png", "status": "FINAL", "score": "17 - 59", "recap": "Update Land Grant Trophy result when ready." },
+        { "trophyName": "Little Brown Jug", "trophyImg": "little-brown-jug.png", "leftLabel": "MICHIGAN", "leftHelmet": "IMG_6654.png", "rightLabel": "MINNESOTA", "rightHelmet": "IMG_6656.png", "status": "TBD", "score": "", "recap": "Update Little Brown Jug result when ready." },
+        { "trophyName": "$5 Bits of Broken Chair", "trophyImg": "broken-chair.png", "leftLabel": "NEBRASKA", "leftHelmet": "IMG_6657.png", "rightLabel": "MINNESOTA", "rightHelmet": "IMG_6656.png", "status": "FINAL", "score": "41 - 3", "recap": "Update $5 Bits of Broken Chair result when ready." },
+        { "trophyName": "Paul Bunyan's Axe", "trophyImg": "bunnys-axe.png", "leftLabel": "MINNESOTA", "leftHelmet": "IMG_6656.png", "rightLabel": "WISCONSIN", "rightHelmet": "IMG_6667.png", "status": "FINAL", "score": "27 - 14", "recap": "Update Paul Bunyan's Axe result when ready." },
+        { "trophyName": "Heartland Trophy", "trophyImg": "heartland-trophy.png", "leftLabel": "IOWA", "leftHelmet": "IMG_6652.png", "rightLabel": "WISCONSIN", "rightHelmet": "IMG_6667.png", "status": "FINAL", "score": "38 - 32", "recap": "Update Heartland Trophy result when ready." },
+        { "trophyName": "Freedom Trophy", "trophyImg": "freedom-trophy.png", "leftLabel": "NEBRASKA", "leftHelmet": "IMG_6657.png", "rightLabel": "WISCONSIN", "rightHelmet": "IMG_6667.png", "status": "FINAL", "score": "38 - 17", "recap": "Update Freedom Trophy result when ready." },
+        { "trophyName": "Heroes Trophy", "trophyImg": "heroes-trophy.png", "leftLabel": "IOWA", "leftHelmet": "IMG_6652.png", "rightLabel": "NEBRASKA", "rightHelmet": "IMG_6657.png", "status": "FINAL", "score": "31 - 24", "recap": "Update Heroes Trophy result when ready." },
+        { "trophyName": "Governor's Bell Trophy", "trophyImg": "governors-victory-bell.png", "leftLabel": "PENN STATE", "leftHelmet": "IMG_6662.png", "rightLabel": "MINNESOTA", "rightHelmet": "IMG_6656.png", "status": "TBD", "score": "", "recap": "Update Governor's Bell Trophy result when ready." },
+        { "trophyName": "Victory Bell", "trophyImg": "victory-bell.png", "leftLabel": "USC", "leftHelmet": "IMG_6665.png", "rightLabel": "UCLA", "rightHelmet": "IMG_6664.png", "status": "FINAL", "score": "51 - 53", "recap": "Update Victory Bell result when ready." }
+      ],
+      "MCAA": [
+        { "trophyName": "The Great River Classic", "trophyImg": "great-river.png", "leftLabel": "SAINT CLOUD", "leftHelmet": "saint-cloud.png", "rightLabel": "MENOMONEE", "rightHelmet": "menomonee.png", "status": "FINAL", "score": "21 - 41", "recap": "MCAA divisional trophy archive." },
+        { "trophyName": "The Summit Cup", "trophyImg": "summit-cup.png", "leftLabel": "Craghorns", "leftHelmet": "idaho-highland.png", "rightLabel": "Yellowbellies", "rightHelmet": "um-flathead.png", "status": "FINAL", "score": "31 - 13", "recap": "" },
+        { "trophyName": "The I-80 Iron Classic", "trophyImg": "iron-horse.png", "leftLabel": "High Plain A&M", "leftHelmet": "high-plain.png", "rightLabel": "North Platte", "rightHelmet": "north-platte.png", "status": "FINAL", "score": "13 - 28", "recap": "" },
+        { "trophyName": "The Arrow and Stone Classic", "trophyImg": "arrow-stone.png", "leftLabel": "Jaguars", "leftHelmet": "arrow-rock.png", "rightLabel": "Hellbenders", "rightHelmet": "ozark-state.png", "status": "FINAL", "score": "14 - 39", "recap": "" },
+        { "trophyName": "The Prairie Dominion Classic", "trophyImg": "dominion-grain.png", "leftLabel": "Harvest", "leftHelmet": "saskatchewan.png", "rightLabel": "Mammoth", "rightHelmet": "manitoba-tech.png", "status": "FINAL", "score": "27 - 38", "recap": "" },
+        { "trophyName": "The Tallgrass Classic", "trophyImg": "tallgrass-classic.png", "leftLabel": "Falcons", "leftHelmet": "eastern-iowa.png", "rightLabel": "Prairie Bears", "rightHelmet": "gardner-state.png", "status": "TBD", "score": "", "recap": "" },
+        { "trophyName": "The Wasatch-Laramie Classic", "trophyImg": "wasatch-laramie.png", "leftLabel": "Raiders", "leftHelmet": "cheyenne-mountain.png", "rightLabel": "Foxes", "rightHelmet": "park-city.png", "status": "FINAL", "score": "56 - 38", "recap": "" }
+      ]
+    },
+    "betting": {
+      "MDSFL": [
+        { "away": "Arrow Rock", "awayLogo": "arrow-rock.png", "awayBg": "#6b1d2f", "home": "Northwestern", "homeLogo": "IMG_6658.png", "homeBg": "#4c1d95", "spread": "NORTHWESTERN -34.5", "ou": "66.5" },
+        { "away": "Indiana", "awayLogo": "IMG_6651.png", "awayBg": "#991b1b", "home": "Gardner State", "homeLogo": "gardner-state.png", "homeBg": "#14532d", "spread": "INDIANA -3.5", "ou": "68.5" },
+        { "away": "High Plains", "awayLogo": "high-plain.png", "awayBg": "#c2410c", "home": "USC", "homeLogo": "IMG_6665.png", "homeBg": "#881337", "spread": "USC -17.5", "ou": "56.5" },
+        { "away": "Wisconsin", "awayLogo": "IMG_6667.png", "awayBg": "#991b1b", "home": "Menomonee", "homeLogo": "menomonee.png", "homeBg": "#0f2942", "spread": "MENOMONEE -1.5", "ou": "63.5" },
+        { "away": "Michigan", "awayLogo": "IMG_6654.png", "awayBg": "#1e3a8a", "home": "Park City", "homeLogo": "park-city.png", "homeBg": "#c2410c", "spread": "MICHIGAN -4.5", "ou": "69.5" },
+        { "away": "Maryland", "awayLogo": "IMG_6653.png", "awayBg": "#991b1b", "home": "Saint Cloud", "homeLogo": "saint-cloud.png", "homeBg": "#0284c7", "spread": "MARYLAND -27.5", "ou": "64.5" },
+        { "away": "Nebraska", "awayLogo": "IMG_6657.png", "awayBg": "#991b1b", "home": "UM Flathead", "homeLogo": "um-flathead.png", "homeBg": "#d97706", "spread": "NEBRASKA -14.5", "ou": "61.5" },
+        { "away": "UCLA", "awayLogo": "IMG_6664.png", "awayBg": "#1d4ed8", "home": "Washington", "homeLogo": "IMG_6666.png", "homeBg": "#4c1d95", "spread": "UCLA -9.5", "ou": "66.5" }
+      ],
+      "MCAA": [
+        { "away": "Eastern Iowa", "awayLogo": "eastern-iowa.png", "awayBg": "#eab308", "home": "Saskatchewan", "homeLogo": "saskatchewan-left.png", "homeBg": "#14532d", "spread": "SASKATCHEWAN -13.5", "ou": "51.5" },
+        { "away": "Idaho Highland", "awayLogo": "idaho-highland.png", "awayBg": "#4a2545", "home": "North Platte", "homeLogo": "north-platte.png", "homeBg": "#991b1b", "spread": "IDAHO HIGHLAND -3.5", "ou": "55.5" },
+        { "away": "Manitoba Tech", "awayLogo": "manitoba-tech.png", "awayBg": "#1e1b4b", "home": "Ozark State", "homeLogo": "ozark-state.png", "homeBg": "#14532d", "spread": "OZARK STATE -7.5", "ou": "52.5" }
+      ]
+    },
+    "podcast": {
+      "tag": "EPISODE 1 • YEAR 3 RECAP",
+      "title": "The Deep Dive: How Winless Flathead Shocked Wisconsin",
+      "description": "Jason & Becca break down Week 1 upsets, press conferences, and next week's betting lines.",
+      "audioFile": "How_Winless_Flathead_Shocked_Wisconsin.mp3"
     }
-
-  "teams": {
-    "MCAA": [
-      { "name": "Saint Cloud Norsemen", "short": "Saint Cloud", "mascot": "Norsemen", "coach": "Pete Callahan", "record": "1-2", "scheme": "MCAA", "helmet": "saint-cloud.png", "icon": "fa-helmet-safety", "color": "#38bdf8", "notes": "North Star flagship program competing in the MCAA." },
-      { "name": "Menomonee Wolfpack", "short": "Menomonee", "mascot": "Wolfpack", "coach": "Michael O’Connell", "record": "1-2", "scheme": "MCAA", "helmet": "menomonee.png", "icon": "fa-helmet-safety", "color": "#4ade80", "notes": "Physical divisional rival in Week 3 action." },
-      { "name": "Idaho Highland Craghorns", "short": "Idaho Highland", "mascot": "Craghorns", "coach": "Garrett McCall", "record": "1-2", "scheme": "MCAA", "helmet": "idaho-highland.png", "icon": "fa-helmet-safety", "color": "#f59e0b", "notes": "MCAA member program." },
-      { "name": "Cheyenne Mountain Raiders", "short": "Cheyenne Mountain", "mascot": "Raiders", "coach": "Jon Gruden", "record": "1-2", "scheme": "MCAA", "helmet": "cheyenne-mountain.png", "icon": "fa-helmet-safety", "color": "#f59e0b", "notes": "MCAA member program." },
-      { "name": "Gardner State Prairie Bears", "short": "Gardner State", "mascot": "Prairie Bears", "coach": "Tron Jones", "record": "2-1", "scheme": "MCAA", "helmet": "gardner-state.png", "icon": "fa-helmet-safety", "color": "#22c55e", "notes": "MCAA member program." },
-      { "name": "North Platte Express", "short": "North Platte", "mascot": "Express", "coach": "Billy Baker", "record": "0-3", "scheme": "MCAA", "helmet": "north-platte.png", "icon": "fa-helmet-safety", "color": "#f8fafc", "notes": "MCAA member program." },
-      { "name": "Ozark State Hellbenders", "short": "Ozark State", "mascot": "Hellbenders", "coach": "Marty Byrde", "record": "1-2", "scheme": "MCAA", "helmet": "ozark-state.png", "icon": "fa-helmet-safety", "color": "#4ade80", "notes": "MCAA member program." },
-      { "name": "Saskatchewan Harvest", "short": "Saskatchewan", "mascot": "Harvest", "coach": "Ethan Stead", "record": "2-1", "scheme": "MCAA", "helmet": "saskatchewan.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MCAA member program." },
-      { "name": "Park City Foxes", "short": "Park City", "mascot": "Foxes", "coach": "Minky Binge", "record": "0-3", "scheme": "MCAA", "helmet": "park-city.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MCAA member program." },
-      { "name": "Manitoba Tech Mammoth", "short": "Manitoba Tech", "mascot": "Mammoth", "coach": "Jeremy Wade", "record": "1-2", "scheme": "MCAA", "helmet": "manitoba-tech.png", "icon": "fa-helmet-safety", "color": "#a855f7", "notes": "MCAA member program." },
-      { "name": "Arrow Rock", "short": "Arrow Rock", "mascot": "Jaguars", "coach": "Darius Whitaker", "record": "1-2", "scheme": "MCAA", "helmet": "arrow-rock.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." },
-      { "name": "Eastern Iowa", "short": "Eastern Iowa", "mascot": "Falcons", "coach": "Nick Bryson", "record": "0-3", "scheme": "MCAA", "helmet": "eastern-iowa.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." },
-      { "name": "High Plains A&M Mustangs", "short": "High Plains", "mascot": "Mustangs", "coach": "Duke Cormier", "record": "1-2", "scheme": "MCAA", "helmet": "high-plain.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." },
-      { "name": "UM Flathead", "short": "UM Flathead", "mascot": "Yellowbellies", "coach": "Eddie McDawns", "record": "1-2", "scheme": "MCAA", "helmet": "um-flathead.png", "icon": "fa-helmet-safety", "color": "#94a3b8", "notes": "MCAA member program." }
-    ],
-    "MDSFL": [
-      { "name": "Boise State Broncos", "short": "Boise State", "mascot": "Broncos", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "boise-state.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
-      { "name": "Illinois Fighting Illini", "short": "Illinois", "mascot": "Fighting Illini", "coach": "Jared Peterson", "record": "0-2", "scheme": "MDSFL", "helmet": "IMG_6650.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
-      { "name": "Indiana Hoosiers", "short": "Indiana", "mascot": "Hoosiers", "coach": "Himothy Himpson", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6651.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
-      { "name": "Iowa Hawkeyes", "short": "Iowa", "mascot": "Hawkeyes", "coach": "Bryson Steele", "record": "3-0", "scheme": "MDSFL", "helmet": "IMG_6652.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MDSFL member program." },
-      { "name": "Iowa State Cyclones", "short": "Iowa State", "mascot": "Cyclones", "coach": "", "record": "0-2", "scheme": "MDSFL", "helmet": "iowa-state.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
-      { "name": "Maryland Terrapins", "short": "Maryland", "mascot": "Terrapins", "coach": "Big Jim Tater Jr", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6653.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
-      { "name": "Michigan Wolverines", "short": "Michigan", "mascot": "Wolverines", "coach": "Xavier Cerebo", "record": "1-2", "scheme": "MDSFL", "helmet": "IMG_6654.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MDSFL member program." },
-      { "name": "Michigan State Spartans", "short": "Michigan State", "mascot": "Spartans", "coach": "Alex Van Dam", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6655.png", "icon": "fa-helmet-safety", "color": "#22c55e", "notes": "MDSFL member program." },
-      { "name": "Minnesota Golden Gophers", "short": "Minnesota", "mascot": "Golden Gophers", "coach": "Jacob Jennings", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6656.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MDSFL member program." },
-      { "name": "Missouri Tigers", "short": "Missouri", "mascot": "Tigers", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "mizzou.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
-      { "name": "North Dakota State Bison", "short": "North Dakota State", "mascot": "Bison", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "ndsu.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
-      { "name": "Notre Dame Fighting Irish", "short": "Notre Dame", "mascot": "Irish", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "notre-dame.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
-      { "name": "Nebraska Cornhuskers", "short": "Nebraska", "mascot": "Cornhuskers", "coach": "Ndamaken Suh", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6657.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
-      { "name": "Northwestern Wildcats", "short": "Northwestern", "mascot": "Wildcats", "coach": "Landen Tornow", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6658.png", "icon": "fa-helmet-safety", "color": "#a855f7", "notes": "MDSFL member program." },
-      { "name": "Ohio State Buckeyes", "short": "Ohio State", "mascot": "Buckeyes", "coach": "Allan Paul", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6659.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
-      { "name": "Oregon Ducks", "short": "Oregon", "mascot": "Ducks", "coach": "Phillip K. Duck", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6660.png", "icon": "fa-helmet-safety", "color": "#4ade80", "notes": "MDSFL member program." },
-      { "name": "Penn State Nittany Lions", "short": "Penn State", "mascot": "Nittany Lions", "coach": "Sam Beck", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6662.png", "icon": "fa-helmet-safety", "color": "#38bdf8", "notes": "MDSFL member program." },
-      { "name": "Purdue Boilermakers", "short": "Purdue", "mascot": "Boilermakers", "coach": "Miller Light", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6661.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MDSFL member program." },
-      { "name": "Rutgers Scarlet Knights", "short": "Rutgers", "mascot": "Scarlet Knights", "coach": "Dihk Long", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6663.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
-      { "name": "UCLA Bruins", "short": "UCLA", "mascot": "Bruins", "coach": "Don Keedyck", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6664.png", "icon": "fa-helmet-safety", "color": "#38bdf8", "notes": "MDSFL member program." },
-      { "name": "USC Trojans", "short": "USC", "mascot": "Trojans", "coach": "John Wayne", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6665.png", "icon": "fa-helmet-safety", "color": "#f59e0b", "notes": "MDSFL member program." },
-      { "name": "UNLV Running Rebels", "short": "UNLV", "mascot": "Rebels", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "unlv.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
-      { "name": "Washington Huskies", "short": "Washington", "mascot": "Huskies", "coach": "Purp Hazesmoker", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6666.png", "icon": "fa-helmet-safety", "color": "#a855f7", "notes": "MDSFL member program." },
-      { "name": "Wisconsin Badgers", "short": "Wisconsin", "mascot": "Badgers", "coach": "Sean Spencer", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6667.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." }
-    ]
-  },
-  "trophies": {
-    "MDSFL": [
-      { "trophyName": "Hawkeye State Trophy", "trophyImg": "hawkeye-state.png", "leftLabel": "EASTERN IOWA", "leftHelmet": "eastern-iowa.png", "rightLabel": "IOWA", "rightHelmet": "IMG_6652.png", "status": "TBD", "score": "", "recap": "In-state battle between Eastern Iowa and Iowa." },
-      { "trophyName": "Floyd of Rosedale", "trophyImg": "floyd-of-rosedale.png", "leftLabel": "IOWA", "leftHelmet": "IMG_6652.png", "rightLabel": "MINNESOTA", "rightHelmet": "IMG_6656.png", "status": "FINAL", "score": "52 - 13", "recap": "Iowa dominated the Floyd of Rosedale matchup 52-13." },
-      { "trophyName": "Illibuck Trophy", "trophyImg": "illibuck.png", "leftLabel": "ILLINOIS", "leftHelmet": "IMG_6650.png", "rightLabel": "OHIO STATE", "rightHelmet": "IMG_6659.png", "status": "TBD", "score": "", "recap": "Update Illibuck Trophy result when ready." },
-      { "trophyName": "Land of Lincoln Trophy", "trophyImg": "land-of-lincoln.png", "leftLabel": "ILLINOIS", "leftHelmet": "IMG_6650.png", "rightLabel": "NORTHWESTERN", "rightHelmet": "IMG_6658.png", "status": "FINAL", "score": "26 - 34", "recap": "Update Land of Lincoln Trophy result when ready." },
-      { "trophyName": "Purdue Cannon", "trophyImg": "purdue-cannon.png", "leftLabel": "ILLINOIS", "leftHelmet": "IMG_6650.png", "rightLabel": "PURDUE", "rightHelmet": "IMG_6661.png", "status": "FINAL", "score": "31 - 29", "recap": "Update Purdue Cannon result when ready." },
-      { "trophyName": "Old Oaken Bucket", "trophyImg": "old-oaken-bucket.png", "leftLabel": "INDIANA", "leftHelmet": "IMG_6651.png", "rightLabel": "PURDUE", "rightHelmet": "IMG_6661.png", "status": "FINAL", "score": "38 - 25", "recap": "Update Old Oaken Bucket result when ready." },
-      { "trophyName": "Old Brass Spittoon", "trophyImg": "old-brass-spittoon.png", "leftLabel": "INDIANA", "leftHelmet": "IMG_6651.png", "rightLabel": "MICHIGAN ST", "rightHelmet": "IMG_6655.png", "status": "FINAL", "score": "49 - 31", "recap": "Update Old Brass Spittoon result when ready." },
-      { "trophyName": "Paul Bunyan Trophy", "trophyImg": "paul-bunyan.png", "leftLabel": "MICHIGAN", "leftHelmet": "IMG_6654.png", "rightLabel": "MICHIGAN ST", "rightHelmet": "IMG_6655.png", "status": "FINAL", "score": "28 - 7", "recap": "Update Paul Bunyan Trophy result when ready." },
-      { "trophyName": "Land Grant Trophy", "trophyImg": "land-grant.png", "leftLabel": "MICHIGAN ST", "leftHelmet": "IMG_6655.png", "rightLabel": "PENN STATE", "rightHelmet": "IMG_6662.png", "status": "FINAL", "score": "17 - 59", "recap": "Update Land Grant Trophy result when ready." },
-      { "trophyName": "Little Brown Jug", "trophyImg": "little-brown-jug.png", "leftLabel": "MICHIGAN", "leftHelmet": "IMG_6654.png", "rightLabel": "MINNESOTA", "rightHelmet": "IMG_6656.png", "status": "TBD", "score": "", "recap": "Update Little Brown Jug result when ready." },
-      { "trophyName": "$5 Bits of Broken Chair", "trophyImg": "broken-chair.png", "leftLabel": "NEBRASKA", "leftHelmet": "IMG_6657.png", "rightLabel": "MINNESOTA", "rightHelmet": "IMG_6656.png", "status": "FINAL", "score": "41 - 3", "recap": "Update $5 Bits of Broken Chair result when ready." },
-      { "trophyName": "Paul Bunyan's Axe", "trophyImg": "bunnys-axe.png", "leftLabel": "MINNESOTA", "leftHelmet": "IMG_6656.png", "rightLabel": "WISCONSIN", "rightHelmet": "IMG_6667.png", "status": "FINAL", "score": "27 - 14", "recap": "Update Paul Bunyan's Axe result when ready." },
-      { "trophyName": "Heartland Trophy", "trophyImg": "heartland-trophy.png", "leftLabel": "IOWA", "leftHelmet": "IMG_6652.png", "rightLabel": "WISCONSIN", "rightHelmet": "IMG_6667.png", "status": "FINAL", "score": "38 - 32", "recap": "Update Heartland Trophy result when ready." },
-      { "trophyName": "Freedom Trophy", "trophyImg": "freedom-trophy.png", "leftLabel": "NEBRASKA", "leftHelmet": "IMG_6657.png", "rightLabel": "WISCONSIN", "rightHelmet": "IMG_6667.png", "status": "FINAL", "score": "38 - 17", "recap": "Update Freedom Trophy result when ready." },
-      { "trophyName": "Heroes Trophy", "trophyImg": "heroes-trophy.png", "leftLabel": "IOWA", "leftHelmet": "IMG_6652.png", "rightLabel": "NEBRASKA", "rightHelmet": "IMG_6657.png", "status": "FINAL", "score": "31 - 24", "recap": "Update Heroes Trophy result when ready." },
-      { "trophyName": "Governor's Bell Trophy", "trophyImg": "governors-victory-bell.png", "leftLabel": "PENN STATE", "leftHelmet": "IMG_6662.png", "rightLabel": "MINNESOTA", "rightHelmet": "IMG_6656.png", "status": "TBD", "score": "", "recap": "Update Governor's Bell Trophy result when ready." },
-      { "trophyName": "Victory Bell", "trophyImg": "victory-bell.png", "leftLabel": "USC", "leftHelmet": "IMG_6665.png", "rightLabel": "UCLA", "rightHelmet": "IMG_6664.png", "status": "FINAL", "score": "51 - 53", "recap": "Update Victory Bell result when ready." }
-    ],
-    "MCAA": [
-      { "trophyName": "The Great River Classic", "trophyImg": "great-river.png", "leftLabel": "SAINT CLOUD", "leftHelmet": "saint-cloud.png", "rightLabel": "MENOMONEE", "rightHelmet": "menomonee.png", "status": "FINAL", "score": "21 - 41", "recap": "MCAA divisional trophy archive." },
-      { "trophyName": "The Summit Cup", "trophyImg": "summit-cup.png", "leftLabel": "Craghorns", "leftHelmet": "idaho-highland.png", "rightLabel": "Yellowbellies", "rightHelmet": "um-flathead.png", "status": "FINAL", "score": "31 - 13", "recap": "" },
-      { "trophyName": "The I-80 Iron Classic", "trophyImg": "iron-horse.png", "leftLabel": "High Plain A&M", "leftHelmet": "high-plain.png", "rightLabel": "North Platte", "rightHelmet": "north-platte.png", "status": "FINAL", "score": "13 - 28", "recap": "" },
-      { "trophyName": "The Arrow and Stone Classic", "trophyImg": "arrow-stone.png", "leftLabel": "Jaguars", "leftHelmet": "arrow-rock.png", "rightLabel": "Hellbenders", "rightHelmet": "ozark-state.png", "status": "FINAL", "score": "14 - 39", "recap": "" },
-      { "trophyName": "The Prairie Dominion Classic", "trophyImg": "dominion-grain.png", "leftLabel": "Harvest", "leftHelmet": "saskatchewan.png", "rightLabel": "Mammoth", "rightHelmet": "manitoba-tech.png", "status": "FINAL", "score": "27 - 38", "recap": "" },
-      { "trophyName": "The Tallgrass Classic", "trophyImg": "tallgrass-classic.png", "leftLabel": "Falcons", "leftHelmet": "eastern-iowa.png", "rightLabel": "Prairie Bears", "rightHelmet": "gardner-state.png", "status": "TBD", "score": "", "recap": "" },
-      { "trophyName": "The Wasatch-Laramie Classic", "trophyImg": "wasatch-laramie.png", "leftLabel": "Raiders", "leftHelmet": "cheyenne-mountain.png", "rightLabel": "Foxes", "rightHelmet": "park-city.png", "status": "FINAL", "score": "56 - 38", "recap": "" }
-    ]
-  },
-  "betting": {
-    "MDSFL": [
-      { "away": "Arrow Rock", "awayLogo": "arrow-rock.png", "awayBg": "#6b1d2f", "home": "Northwestern", "homeLogo": "IMG_6658.png", "homeBg": "#4c1d95", "spread": "NORTHWESTERN -34.5", "ou": "66.5" },
-      { "away": "Indiana", "awayLogo": "IMG_6651.png", "awayBg": "#991b1b", "home": "Gardner State", "homeLogo": "gardner-state.png", "homeBg": "#14532d", "spread": "INDIANA -3.5", "ou": "68.5" },
-      { "away": "High Plains", "awayLogo": "high-plain.png", "awayBg": "#c2410c", "home": "USC", "homeLogo": "IMG_6665.png", "homeBg": "#881337", "spread": "USC -17.5", "ou": "56.5" },
-      { "away": "Wisconsin", "awayLogo": "IMG_6667.png", "awayBg": "#991b1b", "home": "Menomonee", "homeLogo": "menomonee.png", "homeBg": "#0f2942", "spread": "MENOMONEE -1.5", "ou": "63.5" },
-      { "away": "Michigan", "awayLogo": "IMG_6654.png", "awayBg": "#1e3a8a", "home": "Park City", "homeLogo": "park-city.png", "homeBg": "#c2410c", "spread": "MICHIGAN -4.5", "ou": "69.5" },
-      { "away": "Maryland", "awayLogo": "IMG_6653.png", "awayBg": "#991b1b", "home": "Saint Cloud", "homeLogo": "saint-cloud.png", "homeBg": "#0284c7", "spread": "MARYLAND -27.5", "ou": "64.5" },
-      { "away": "Nebraska", "awayLogo": "IMG_6657.png", "awayBg": "#991b1b", "home": "UM Flathead", "homeLogo": "um-flathead.png", "homeBg": "#d97706", "spread": "NEBRASKA -14.5", "ou": "61.5" },
-      { "away": "UCLA", "awayLogo": "IMG_6664.png", "awayBg": "#1d4ed8", "home": "Washington", "homeLogo": "IMG_6666.png", "homeBg": "#4c1d95", "spread": "UCLA -9.5", "ou": "66.5" }
-    ],
-    "MCAA": [
-      { "away": "Eastern Iowa", "awayLogo": "eastern-iowa.png", "awayBg": "#eab308", "home": "Saskatchewan", "homeLogo": "saskatchewan-left.png", "homeBg": "#14532d", "spread": "SASKATCHEWAN -13.5", "ou": "51.5" },
-      { "away": "Idaho Highland", "awayLogo": "idaho-highland.png", "awayBg": "#4a2545", "home": "North Platte", "homeLogo": "north-platte.png", "homeBg": "#991b1b", "spread": "IDAHO HIGHLAND -3.5", "ou": "55.5" },
-      { "away": "Manitoba Tech", "awayLogo": "manitoba-tech.png", "awayBg": "#1e1b4b", "home": "Ozark State", "homeLogo": "ozark-state.png", "homeBg": "#14532d", "spread": "OZARK STATE -7.5", "ou": "52.5" }
-    ]
-  },
-  "podcast": {
-    "tag": "EPISODE 1 • YEAR 3 RECAP",
-    "title": "The Deep Dive: How Winless Flathead Shocked Wisconsin",
-    "description": "Jason & Becca break down Week 1 upsets, press conferences, and next week's betting lines.",
-    "audioFile": "How_Winless_Flathead_Shocked_Wisconsin.mp3"
   }
-}
