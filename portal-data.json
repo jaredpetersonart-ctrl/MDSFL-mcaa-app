@@ -77,12 +77,13 @@
         { "team": "Ohio State Buckeyes", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6659.png" },
         { "team": "Oregon Ducks", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6660.png" },
         { "team": "Washington Huskies", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6666.png" },
-        { "team": "Michigan Wolverines", "conf": "0-0", "overall": "1-2", "gb": "1.5", "helmet": "IMG_6654.png" },
+        
         { "team": "Minnesota Golden Gophers", "conf": "0-0", "overall": "1-1", "gb": "1.0", "helmet": "IMG_6656.png" },
         { "team": "Northwestern Wildcats", "conf": "0-0", "overall": "1-1", "gb": "1.0", "helmet": "IMG_6658.png" },
         { "team": "Penn State Nittany Lions", "conf": "0-0", "overall": "1-1", "gb": "1.0", "helmet": "IMG_6662.png" },
         { "team": "Purdue Boilermakers", "conf": "0-0", "overall": "1-1", "gb": "1.0", "helmet": "IMG_6661.png" },
         { "team": "Wisconsin Badgers", "conf": "0-0", "overall": "1-1", "gb": "1.0", "helmet": "IMG_6667.png" },
+        { "team": "Michigan Wolverines", "conf": "0-0", "overall": "1-2", "gb": "1.5", "helmet": "IMG_6654.png" }, 
         { "team": "Illinois Fighting Illini", "conf": "0-0", "overall": "0-2", "gb": "2.0", "helmet": "IMG_6650.png" },
         { "team": "Boise State Broncos", "conf": "0-0", "overall": "0-0", "gb": "1.0", "helmet": "boise-state.png" },
         { "team": "Iowa State Cyclones", "conf": "0-0", "overall": "0-0", "gb": "1.0", "helmet": "iowa-state.png" },
@@ -112,7 +113,7 @@
         { "team": "Arrow Rock Jaguars", "conf": "0-0", "overall": "1-2", "gb": "1", "helmet": "arrow-rock.png" },
         { "team": "UM Flathead Yellowbellies", "conf": "0-0", "overall": "1-2", "gb": "1", "helmet": "um-flathead.png" },
         { "team": "Idaho Highland Craghorns", "conf": "0-0", "overall": "1-2", "gb": "1", "helmet": "idaho-highland.png" },
-        { "team": "Cheyenne Mountain Raiders", "conf": "0-0", "overall": "0-2", "gb": "1.5", "helmet": "cheyenne-mountain.png" },
+        { "team": "Cheyenne Mountain Raiders", "conf": "0-0", "overall": "1-2", "gb": "1.5", "helmet": "cheyenne-mountain.png" },
         { "team": "North Platte Express", "conf": "0-0", "overall": "0-3", "gb": "1.5", "helmet": "north-platte.png" },
         { "team": "Eastern Iowa Falcons", "conf": "0-0", "overall": "0-3", "gb": "2.0", "helmet": "eastern-iowa.png" },
         { "team": "Park City Foxes", "conf": "0-0", "overall": "0-3", "gb": "2.0", "helmet": "park-city.png" }
