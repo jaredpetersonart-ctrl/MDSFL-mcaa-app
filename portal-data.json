@@ -1,21 +1,21 @@
 {
-  "currentWeek": 2,
+  "currentWeek": 3,
   "home": {
     "MDSFL": {
       "heroImg": "mdsfl-hero.png",
       "heroAlt": "MDSFL Hero Feature",
       "heroFallbacks": ["mdsfl-hero.png", "IMG_6668.png"],
-      "headlineImg": "week-2-gotw.png",
-      "headlineAlt": "Nebraska vs. UM Flathead Week 2 matchup",
+      "headlineImg": "week-3-gotw.png",
+      "headlineAlt": "Manitoba Tech vs. Eastern Iowa Week 3 matchup",
       "headlineFallbacks": ["IMG_6668.png"],
-      "headlineTag": "MDSFL/MCAA GAME OF THE WEEK",
-      "headlineTitle": "Nebraska Welcomes UM Flathead to Their First GOTW",
+      "headlineTag": "MCAA GAME OF THE WEEK",
+      "headlineTitle": "Welcome to the MCAA and GOTW",
       "featuredMatchup": {
-        "weekLabel": "Week 2 Game of the Week",
-        "away": "Nebraska",
-        "home": "UM Flathead",
-        "status": "FINAL",
-        "score": "58-3",
+        "weekLabel": "Week 3 Game of the Week",
+        "away": "Manitoba Tech",
+        "home": "Eastern Iowa",
+        "status": "TBD",
+        "score": "",
         "recapUrl": "#schedule"
       }
     },
@@ -23,17 +23,17 @@
       "heroImg": "mcaa-hero.png",
       "heroAlt": "MCAA Hero Feature",
       "heroFallbacks": ["IMG_6668.png"],
-      "headlineImg": "week-2-gotw.png",
+      "headlineImg": "week-3-gotw.png",
       "headlineAlt": "MCAA Headline",
       "headlineFallbacks": ["mcaa-hero.png", "IMG_6668.png"],
-      "headlineTag": "Yellowbellies Get GOTW",
-      "headlineTitle": "The Yellowbellies receive GOTW Honors",
+      "headlineTag": "WELCOME TO THE MCAA AND GOTW",
+      "headlineTitle": "Even at 0-3 the Falcons Show They Will Be Contenders",
       "featuredMatchup": {
-        "weekLabel": "Week 2 Game of the Week",
-        "away": "Nebraska",
-        "home": "UM Flathead",
-        "status": "FINAL",
-        "score": "58-3",
+        "weekLabel": "Week 3 Game of the Week",
+        "away": "Manitoba Tech",
+        "home": "Eastern Iowa",
+        "status": "TBD",
+        "score": "",
         "recapUrl": "#more"
       }
     }
