@@ -85,6 +85,7 @@
             font-size: 0.9rem;
             transition: all 0.2s ease;
             cursor: pointer;
+            overflow: hidden;
         }
 
         .header-icon-btn:active {
@@ -1061,7 +1062,7 @@
             <div class="header-top">
                 <div class="header-actions-left">
                     <a href="#tab-home" class="header-icon-btn" title="Home" onclick="switchBottomNav(event, 'tab-home', 'bnav-home')">
-                        <i class="fa-solid fa-football"></i>
+                        <img id="header-logo-img" src="MDSFL-logo.png" alt="MDSFL Logo" style="width: 26px; height: 26px; object-fit: contain;">
                     </a>
                     <a id="header-cart-btn" href="#tab-betting" class="header-icon-btn" title="Merch & Cart" onclick="switchBottomNav(event, 'tab-betting', 'bnav-betting')">
                         <i class="fa-solid fa-cart-shopping"></i>
@@ -2236,6 +2237,13 @@
             currentLeague = league;
             document.getElementById('btn-mdsfl')?.classList.toggle('active', league === 'MDSFL');
             document.getElementById('btn-mcaa')?.classList.toggle('active', league === 'MCAA');
+
+            const logoImg = document.getElementById('header-logo-img');
+            if (logoImg) {
+                logoImg.src = league === 'MDSFL' ? 'MDSFL-logo.png' : 'mcaa-logo.png';
+                logoImg.alt = `${league} Logo`;
+            }
+
             setTextIfPresent('teams-dir-title', league + ' Programs');
             setTextIfPresent('archives-league-badge', league);
 
