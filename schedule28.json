@@ -435,6 +435,17 @@
         "ctaUrl": "#recap"
       },
       {
+        "away": "Black Hills St",
+        "home": "Cheyenne Mountain",
+        "day": "SAT",
+        "status": "FINAL",
+        "score": "35-38",
+        "gotw": true,
+        "recapNote": "",
+        "ctaLabel": "Stream on Twitch",
+        "ctaUrl": "#recap"
+      },
+      {
         "away": "UCLA",
         "home": "Washington",
         "day": "SAT",
