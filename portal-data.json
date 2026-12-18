@@ -498,6 +498,7 @@
       { "away": "Arrow Rock", "awayLogo": "arrow-rock.png", "awayBg": "#6b1d2f", "home": "Nebraska", "homeLogo": "IMG_6657.png", "homeBg": "#991b1b", "spread": "NEBRASKA -38.5", "ou": "64.5" },
       { "away": "Michigan", "awayLogo": "IMG_6654.png", "awayBg": "#1e3a8a", "home": "Cheyenne Mountain", "homeLogo": "cheyenne-mountain.png", "homeBg": "#1e3a8a", "spread": "MICHIGAN -6.5", "ou": "67.5" },
       { "away": "Northwestern", "awayLogo": "IMG_6658.png", "awayBg": "#4c1d95", "home": "Menomonee", "homeLogo": "menomonee.png", "homeBg": "#0f2942", "spread": "NORTHWESTERN -3.5", "ou": "54.5" },
+      { "away": "Saint Cloud", "awayLogo": "saint-cloud.png", "awayBg": "#0284c7", "home": "Minnesota", "homeLogo": "IMG_6656.png", "homeBg": "#5c161e", "spread": "MINNESOTA -28.5", "ou": "48.5" },
       { "away": "Rutgers", "awayLogo": "IMG_6663.png", "awayBg": "#991b1b", "home": "North Platte", "homeLogo": "north-platte.png", "homeBg": "#991b1b", "spread": "RUTGERS -31.5", "ou": "59.5" },
       { "away": "Ozark State", "awayLogo": "ozark-state.png", "awayBg": "#14532d", "home": "Ohio State", "homeLogo": "IMG_6659.png", "homeBg": "#111827", "spread": "OHIO STATE -10.5", "ou": "48.5" },
       { "away": "Michigan State", "awayLogo": "IMG_6655.png", "awayBg": "#14532d", "home": "Park City", "homeLogo": "park-city.png", "homeBg": "#c2410c", "spread": "MICHIGAN STATE -21.5", "ou": "71.5" },
