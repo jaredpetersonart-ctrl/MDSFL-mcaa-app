@@ -525,6 +525,17 @@
         "ctaUrl": "#recap"
       },
       {
+        "away": "Oregon",
+        "home": "Oregon State",
+        "day": "SAT",
+        "status": "TBD",
+        "score": "",
+        "gotw": false,
+        "recapNote": "",
+        "ctaLabel": "Stream on Twitch",
+        "ctaUrl": "#recap"
+      }, 
+      {
         "away": "Ozark State",
         "home": "Ohio State",
         "day": "SAT",
@@ -2174,6 +2185,17 @@
         "gotw": false,
         "recapNote": "",
         "ctaLabel": "Stream on YouTube",
+        "ctaUrl": "#recap"
+      },
+      {
+        "away": "Rutgers",
+        "home": "Oregon",
+        "day": "SAT",
+        "status": "TBD",
+        "score": "",
+        "gotw": false,
+        "recapNote": "",
+        "ctaLabel": "Stream on Twitch",
         "ctaUrl": "#recap"
       },
       {
