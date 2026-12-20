@@ -121,6 +121,17 @@
     }
   },
   "leagueNews": [
+     {
+        "img": "park-city-presser.png",
+        "alt": "Head Coach Joe Riley Park City Foxes introductory press conference",
+        "fallbacks": [
+        "news-hero.png",
+        "IMG_6668.png"
+      ],
+        "tag": "Press Conference • Park City Foxes",
+        "title": "Head Coach Joe Riley - Introductory Press Conference",
+        "body": "“First, I'd like to thank the Park City administration for giving me this opportunity. I'm excited to get to work and bring a new identity to this football program. Let's be honest. We're 0-3. That's not good enough, and everyone in this building knows it. But I'm not here to dwell on the past. I'm here to change the future. Starting today, things are going to be different. We're going to play aggressive, physical, disciplined football. Every position will be earned, every snap will matter, and nobody will be bigger than this program. To our players, this is your opportunity to rewrite the story. To our fans, I promise we're going to give you a team worth believing in. And to the rest of the league, don't mistake our 0-3 record for weakness. We're here to compete, we're here to win, and we're here to make Park City a name that nobody forgets.”\n\n“We will hunt together, we will win together!”"
+      },
       {
         "headline": "Northwestern Pulls the Plug on Freshman Starters: Tornow Announces Immediate Redshirt Mandate",
         "author": "Danica Kowalski, Northwestern Beat Writer",
