@@ -492,6 +492,17 @@
         "ctaUrl": "#recap"
       },
       {
+        "away": "Michigan State",
+        "home": "Park City",
+        "day": "SAT",
+        "status": "TBD",
+        "score": "",
+        "gotw": false,
+        "recapNote": "",
+        "ctaLabel": "Stream on Twitch",
+        "ctaUrl": "#recap"
+      }, 
+      {
         "away": "Manitoba Tech",
         "home": "Eastern Iowa",
         "day": "SAT",
