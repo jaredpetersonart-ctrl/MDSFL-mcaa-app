@@ -68,10 +68,10 @@
       "teams": [
         { "team": "UCLA Bruins", "conf": "0-0", "overall": "3-0", "gb": "—", "helmet": "IMG_6664.png" },
         { "team": "Maryland Terrapins", "conf": "0-0", "overall": "3-0", "gb": "—", "helmet": "IMG_6653.png" },
-        { "team": "Iowa Hawkeyes", "conf": "0-0", "overall": "3-0", "gb": "-, "helmet": "IMG_6652.png" },
-        { "team": "Indiana Hoosiers", "conf": "0-0", "overall": "2-0", "gb": "-", "helmet": "IMG_6651.png" },
-        { "team": "USC Trojans", "conf": "0-0", "overall": "3-0", "gb": "-", "helmet": "IMG_6665.png" },
-        { "team": "Nebraska Cornhuskers", "conf": "0-0", "overall": "3-0", "gb": "0.5", "helmet": "IMG_6657.png" },
+        { "team": "Iowa Hawkeyes", "conf": "0-0", "overall": "3-0", "gb": "0.5", "helmet": "IMG_6652.png" },
+        { "team": "Indiana Hoosiers", "conf": "0-0", "overall": "2-0", "gb": "0.5", "helmet": "IMG_6651.png" },
+        { "team": "USC Trojans", "conf": "0-0", "overall": "2-0", "gb": "0.5", "helmet": "IMG_6665.png" },
+        { "team": "Nebraska Cornhuskers", "conf": "0-0", "overall": "2-0", "gb": "0.5", "helmet": "IMG_6657.png" },
         { "team": "Rutgers Scarlet Knights", "conf": "0-0", "overall": "2-0", "gb": "0.5", "helmet": "IMG_6663.png" },
         { "team": "Michigan State Spartans", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6655.png" },
         { "team": "Ohio State Buckeyes", "conf": "0-0", "overall": "1-0", "gb": "0.5", "helmet": "IMG_6659.png" },
@@ -267,7 +267,7 @@
           {
             "header": "4. Nebraska Cornhuskers (2–0)",
             "meta": "Week 2: W 58–3 at UM Flathead (Game of the Week)",
-            "body": "The USC team didn’t just win the Game of the Week—they turned it into a massacre. Going on the road and hanging 58 points while holding UM Flathead to a single field goal sends a deafening message to the rest of the MDSFL."
+            "body": "Ndamaken Suh’s team didn’t just win the Game of the Week—they turned it into a massacre. Going on the road and hanging 58 points while holding UM Flathead to a single field goal sends a deafening message to the rest of the MDSFL."
           },
           {
             "header": "5. Indiana Hoosiers (2–0)",
@@ -277,7 +277,7 @@
           {
             "header": "6. USC Trojans (2–0)",
             "meta": "Week 2: W 42–7 vs. High Plains",
-            "body": "Trojans took care of business at home, routing High Plains 42–7 to move to 2–0 with back-to-back 30-plus-point victories. USC is cruising cleanly into Week 3 against Purdue."
+            "body": "John Wayne’s Trojans took care of business at home, routing High Plains 42–7 to move to 2–0 with back-to-back 30-plus-point victories. USC is cruising cleanly into Week 3 against Purdue."
           },
           {
             "header": "7. Rutgers Scarlet Knights (2–0)",
@@ -322,7 +322,7 @@
           {
             "header": "15. Purdue Boilermakers (1–1)",
             "meta": "Week 2: Idle",
-            "body": "Purdue rested up in Week 2 after being rolled 45–3 by Iowa. Life doesn’t get any easier with a Week 3 trip to USC looming."
+            "body": "Miller Light’s team rested up in Week 2 after being rolled 45–3 by Iowa. Life doesn’t get any easier with a Week 3 trip to USC looming."
           },
           {
             "header": "16. Northwestern Wildcats (1–1)",
@@ -449,15 +449,15 @@
         { "name": "Missouri Tigers", "short": "Missouri", "mascot": "Tigers", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "mizzou.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
         { "name": "North Dakota State Bison", "short": "North Dakota State", "mascot": "Bison", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "ndsu.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
         { "name": "Notre Dame Fighting Irish", "short": "Notre Dame", "mascot": "Irish", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "notre-dame.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
-        { "name": "Nebraska Cornhuskers", "short": "Nebraska", "mascot": "Cornhuskers", "coach": "TBA", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6657.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
+        { "name": "Nebraska Cornhuskers", "short": "Nebraska", "mascot": "Cornhuskers", "coach": "Ndamaken Suh", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6657.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
         { "name": "Northwestern Wildcats", "short": "Northwestern", "mascot": "Wildcats", "coach": "Landen Tornow", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6658.png", "icon": "fa-helmet-safety", "color": "#a855f7", "notes": "MDSFL member program." },
         { "name": "Ohio State Buckeyes", "short": "Ohio State", "mascot": "Buckeyes", "coach": "Allan Paul", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6659.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
         { "name": "Oregon Ducks", "short": "Oregon", "mascot": "Ducks", "coach": "Phillip K. Duck", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6660.png", "icon": "fa-helmet-safety", "color": "#4ade80", "notes": "MDSFL member program." },
         { "name": "Penn State Nittany Lions", "short": "Penn State", "mascot": "Nittany Lions", "coach": "Sam Beck", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6662.png", "icon": "fa-helmet-safety", "color": "#38bdf8", "notes": "MDSFL member program." },
-        { "name": "Purdue Boilermakers", "short": "Purdue", "mascot": "Boilermakers", "coach": "TBA", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6661.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MDSFL member program." },
+        { "name": "Purdue Boilermakers", "short": "Purdue", "mascot": "Boilermakers", "coach": "Miller Light", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6661.png", "icon": "fa-helmet-safety", "color": "#eab308", "notes": "MDSFL member program." },
         { "name": "Rutgers Scarlet Knights", "short": "Rutgers", "mascot": "Scarlet Knights", "coach": "Dihk Long", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6663.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." },
         { "name": "UCLA Bruins", "short": "UCLA", "mascot": "Bruins", "coach": "Don Keedyck", "record": "2-0", "scheme": "MDSFL", "helmet": "IMG_6664.png", "icon": "fa-helmet-safety", "color": "#38bdf8", "notes": "MDSFL member program." },
-        { "name": "USC Trojans", "short": "USC", "mascot": "Trojans", "coach": "TBA", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6665.png", "icon": "fa-helmet-safety", "color": "#f59e0b", "notes": "MDSFL member program." },
+        { "name": "USC Trojans", "short": "USC", "mascot": "Trojans", "coach": "John Wayne", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6665.png", "icon": "fa-helmet-safety", "color": "#f59e0b", "notes": "MDSFL member program." },
         { "name": "UNLV Running Rebels", "short": "UNLV", "mascot": "Rebels", "coach": "", "record": "0-0", "scheme": "MDSFL", "helmet": "unlv.png", "icon": "fa-helmet-safety", "color": "#f97316", "notes": "MDSFL member program." },
         { "name": "Washington Huskies", "short": "Washington", "mascot": "Huskies", "coach": "Purp Hazesmoker", "record": "1-0", "scheme": "MDSFL", "helmet": "IMG_6666.png", "icon": "fa-helmet-safety", "color": "#a855f7", "notes": "MDSFL member program." },
         { "name": "Wisconsin Badgers", "short": "Wisconsin", "mascot": "Badgers", "coach": "Sean Spencer", "record": "1-1", "scheme": "MDSFL", "helmet": "IMG_6667.png", "icon": "fa-helmet-safety", "color": "#ef4444", "notes": "MDSFL member program." }
