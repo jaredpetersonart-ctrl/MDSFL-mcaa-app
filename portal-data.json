@@ -256,176 +256,176 @@
     ],
     "powerRankings": {
       "MDSFL": {
-        "tag": "Power Rankings • MDSFL Year 3 Week 3",
-        "title": "PFT’s Week 3 MDSFL Power Rankings",
-        "intro": "Three weeks into Year 3 and the cream is rising fast—while a few massive Week 2 upsets reminded everyone that nobody gets a free pass on Saturday. Maryland, Iowa, and UCLA sit unbeaten at 3–0, Nebraska and Indiana made loud statements on the road, and Northwestern just absorbed one of the biggest shockers of the early season.",
+        "tag": "Power Rankings • MDSFL Year 3 Week 4",
+        "title": "PFT’s Week 4 MDSFL Power Rankings",
+        "intro": "Four weeks into Year 3 and the separation at the top is getting violent. Oregon dropped 89 points and 842 yards of offense, Nebraska and USC pitched 70-plus-point shutouts, and Rutgers kept rolling on the road. Meanwhile, Michigan State just got ambushed by a winless Park City team, Arrow Rock came crashing back down to earth, and Illinois is officially on the clock at 0–3.",
         "items": [
           {
-            "header": "1. Maryland Terrapins (3–0)",
-            "meta": "Week 2: W 56–7 at Saint Cloud",
-            "body": "Big Jim Tater Jr. keeps rolling without a hint of a letdown. After dismantling Michigan in Week 1, Maryland walked into Saint Cloud as a 27.5-point favorite and doubled that margin in a 56–7 rout. Until someone slows the Terps down, they own the No. 1 spot."
+            "header": "1. Maryland Terrapins (3–0) — Even",
+            "meta": "Week 3: Idle | Prev: 1",
+            "body": "Big Jim Tater Jr.’s group took Week 3 off and did nothing to lose the top spot. Until somebody actually slows Maryland down—or forces them to sweat in the fourth quarter—they remain the standard in the MDSFL."
           },
           {
-            "header": "2. Iowa Hawkeyes (3–0)",
-            "meta": "Week 2: W 45–10 vs. Iowa State",
-            "body": "Bryson Steele’s squad didn’t miss a beat in Week 2, burying Iowa State 45–10 to stay unbeaten at 3–0. Between pitching a 45–3 road clinic at Purdue and crushing an in-state foe, Iowa looks every bit like a championship contender."
+            "header": "2. Nebraska Cornhuskers (3–0) — ↑3",
+            "meta": "Week 3: W 72–0 vs. Arrow Rock | Prev: 4",
+            "body": "If you were wondering whether Arrow Rock’s upset of Northwestern was a sign of things to come, Ndamaken Suh’s Huskers answered that question with a 72–0 sledgehammer. Nebraska rolled up 501 yards on 49 plays (10.2 YPP), ran for 280, threw six touchdowns on 13-of-19 passing, and converted 5-of-7 on third down."
           },
           {
-            "header": "3. UCLA Bruins (3–0)",
-            "meta": "Week 2: W 38–14 at Washington",
-            "body": "Don Keedyck’s Bruins went on the road in a marquee conference matchup and handled Washington 38–14, easily covering the 9.5-point line. Three straight double-digit wins keep UCLA glued to the top tier."
+            "header": "3. USC Trojans (3–0) — ↑3",
+            "meta": "Week 3: W 70–0 vs. Purdue | Prev: 6",
+            "body": "John Wayne’s Trojans didn’t just beat Purdue—they turned a conference game into a video-game scrimmage. A 70–0 shutout with 481 yards on 40 plays (12.0 YPP), five rushing touchdowns, and a surgical 20-for-20 passing line for 331 yards and three scores."
           },
           {
-            "header": "4. Nebraska Cornhuskers (2–0)",
-            "meta": "Week 2: W 58–3 at UM Flathead (Game of the Week)",
-            "body": "Ndamaken Suh’s team didn’t just win the Game of the Week—they turned it into a massacre. Going on the road and hanging 58 points while holding UM Flathead to a single field goal sends a deafening message to the rest of the MDSFL."
+            "header": "4. Iowa Hawkeyes (3–0) — ↓2",
+            "meta": "Week 3: Idle | Prev: 2",
+            "body": "Bryson Steele’s squad sat idle in Week 3 and didn’t do anything wrong—they simply got leapfrogged by two teams that outscored their Week 3 opponents by a combined 142–0. Still unbeaten, still dangerous."
           },
           {
-            "header": "5. Indiana Hoosiers (2–0)",
-            "meta": "Week 2: W 42–19 at Gardner State",
-            "body": "The marquee cross-league showdown against the MCAA’s lone undefeated team turned into a showcase for Himothy Himpson’s Hoosiers. Winning 42–19 on the road against Gardner State proves Indiana’s Week 0 explosion was no fluke."
+            "header": "5. UCLA Bruins (3–0) — ↓2",
+            "meta": "Week 3: Idle | Prev: 3",
+            "body": "Like Iowa, Don Keedyck’s Bruins hit the bye week at 3–0 and watch the scoreboard fireworks from the couch. No panic in Westwood, just a crowded penthouse at the top of the MDSFL."
           },
           {
-            "header": "6. USC Trojans (2–0)",
-            "meta": "Week 2: W 42–7 vs. High Plains",
-            "body": "John Wayne’s Trojans took care of business at home, routing High Plains 42–7 to move to 2–0 with back-to-back 30-plus-point victories. USC is cruising cleanly into Week 3 against Purdue."
+            "header": "6. Oregon Ducks (2–0) — ↑3",
+            "meta": "Week 3: W 89–3 at Oregon State | Prev: 9",
+            "body": "Phillip K. Duck’s offense just detonated for 89 points and 842 total yards (15.9 YPP) in an 89–3 obliteration of Oregon State. Throwing for 626 yards and nine touchdowns on 14 completions (28.5 yards per attempt) is absurd, even in a rivalry mismatch."
           },
           {
-            "header": "7. Rutgers Scarlet Knights (2–0)",
-            "meta": "Week 2: Idle",
-            "body": "Dihk Long’s group spent Week 2 on the bye after opening 2–0 with a dominant 41–14 road win at Saskatchewan. Rested and dangerous, Rutgers hits the road to North Platte next."
+            "header": "7. Indiana Hoosiers (2–0) — ↓2",
+            "meta": "Week 3: Idle | Prev: 5",
+            "body": "Himothy Himpson’s group spent Week 3 on the bye after dismantling Gardner State 42–19. They drop two spots purely on volume and the video-game numbers Oregon, Nebraska, and USC just posted."
           },
           {
-            "header": "8. Penn State Nittany Lions (1–1)",
-            "meta": "Week 2: Idle",
-            "body": "Sam Beck’s squad was idle in Week 2, still riding the momentum of that 73-point, 691-yard explosion at Arrow Rock. At 1–1, Penn State remains one of the most explosive teams in the league."
+            "header": "8. Rutgers Scarlet Knights (3–0) — ↓1",
+            "meta": "Week 3: W 37–7 at North Platte | Prev: 7",
+            "body": "Don’t get fooled by the box score. Yes, North Platte outgained Rutgers 317–271 and piled up 20 first downs to 12—and still got handled 37–7. Dihk Long’s team took advantage of short fields, averaged 7.5 yards per play, and improved to 3–0."
           },
           {
-            "header": "9. Oregon Ducks (1–0)",
-            "meta": "Week 2: Idle",
-            "body": "Phillip K. Duck’s team had the week off after opening Year 3 with a smooth 42–21 home win over High Plains. Still unbeaten, just waiting for more tape to move higher."
+            "header": "9. Ohio State Buckeyes (2–0) — ↑2",
+            "meta": "Week 3: W 21–0 vs. Ozark State | Prev: 11",
+            "body": "Allan Paul’s Buckeyes pitched a 21–0 shutout over the MCAA’s No. 1 team, Ozark State. It wasn’t pretty—Ohio State got outgained 323–303—but 11-of-12 passing for 191 yards and two scores plus a bend-don’t-break defense gets the job done."
           },
           {
-            "header": "10. Michigan State Spartans (1–0)",
-            "meta": "Week 2: Idle",
-            "body": "Alex Van Dam’s Spartans sat idle following their gritty 36–34 Week 1 escape against UM Flathead. They’ll head to Park City in Week 3 looking to stay perfect."
+            "header": "10. Washington Huskies (2–1) — ↑2",
+            "meta": "Week 3: W 59–14 at Washington State | Prev: 12",
+            "body": "Purp Hazesmoker’s Huskies flushed that UCLA loss by hanging 59–14 on Washington State. Washington rushed for 298 yards and five touchdowns at 9.9 yards a carry while holding the Cougars to 41 rushing yards."
           },
           {
-            "header": "11. Ohio State Buckeyes (1–0)",
-            "meta": "Week 2: Idle",
-            "body": "Allan Paul’s Buckeyes had a bye to iron out the passing game after grinding out a 20–13 win at Eastern Iowa. A Week 3 home test against a rising Ozark State squad will tell us a lot more."
+            "header": "11. Penn State Nittany Lions (1–1) — ↓3",
+            "meta": "Week 3: Idle | Prev: 8",
+            "body": "Sam Beck’s squad spent another week watching others pile up wins. Still one of the league’s most explosive teams, just light on recent tape."
           },
           {
-            "header": "12. Washington Huskies (1–1)",
-            "meta": "Week 2: L 14–38 vs. UCLA",
-            "body": "Purp Hazesmoker’s Huskies ran into a buzzsaw at home against UCLA, falling 38–14 in their first real test of Year 3. Still plenty of upside here, but the gap against the league’s top tier showed up fast."
+            "header": "12. Minnesota Golden Gophers (2–1) — ↑2",
+            "meta": "Week 3: W 21–14 vs. Saint Cloud | Prev: 14",
+            "body": "Jacob Jennings’ Gophers got off the mat after the Ozark State embarrassment, grinding out a 21–14 win over Saint Cloud. Outgaining the Norsemen 427–308 with 317 passing yards and three touchdowns helps calm the waters in Minneapolis."
           },
           {
-            "header": "13. Wisconsin Badgers (1–1)",
-            "meta": "Week 2: W 26–7 at Menomonee",
-            "body": "Sean Spencer’s group bounced back in a big way after a frustrating Week 0 loss, walking into Menomonee as a slight underdog and suffocating the Wolfpack 26–7. That’s the kind of physical reset Wisconsin needed."
+            "header": "13. Wisconsin Badgers (1–1) — Even",
+            "meta": "Week 3: Idle | Prev: 13",
+            "body": "Sean Spencer’s group was idle in Week 3 after physically resetting at Menomonee. They hold steady in the middle of the pack."
           },
           {
-            "header": "14. Minnesota Golden Gophers (1–1)",
-            "meta": "Week 2: Idle",
-            "body": "Jacob Jennings’ Gophers got a much-needed bye week to flush that ugly 44–3 Week 1 loss at Ozark State. Getting back on track defensively is priority number one."
+            "header": "14. Northwestern Wildcats (2–1) — ↑2",
+            "meta": "Week 3: W 42–24 at Menomonee | Prev: 16",
+            "body": "Landen Tornow pulled the plug on his freshman starters, redshirted the class, and immediately watched his Wildcats go into Menomonee and win 42–24. Northwestern put up 451 yards (236 rushing, 215 passing) and got the exact response Tornow demanded."
           },
           {
-            "header": "15. Purdue Boilermakers (1–1)",
-            "meta": "Week 2: Idle",
-            "body": "Miller Light’s team rested up in Week 2 after being rolled 45–3 by Iowa. Life doesn’t get any easier with a Week 3 trip to USC looming."
+            "header": "15. Michigan State Spartans (1–1) — ↓5",
+            "meta": "Week 3: L 27–30 at Park City | Prev: 10",
+            "body": "Biggest thud of the week in the MDSFL. Alex Van Dam’s Spartans walked into 0–3 Park City as a massive favorite, averaged 8.2 yards per play (449 yards), went 9-of-13 on third down—and lost 30–27."
           },
           {
-            "header": "16. Northwestern Wildcats (1–1)",
-            "meta": "Week 2: L 23–28 vs. Arrow Rock",
-            "body": "There is no way to sugarcoat this one: Landen Tornow’s Wildcats entered Week 2 as a 34.5-point home favorite against an Arrow Rock team that had surrendered 136 points in two games—and lost outright, 28–23. That’s a staggering swing in the wrong direction."
+            "header": "16. Michigan Wolverines (2–2) — ↑1",
+            "meta": "Week 3: W 31–28 at Cheyenne Mountain | Prev: 17",
+            "body": "Xavier Cerebro’s team survived a scare at Cheyenne Mountain, escaping 31–28. Michigan threw for 248 yards and four touchdowns on 13-of-19 passing, but giving up 186 rushing yards on 34 carries keeps this defense firmly on the watch list."
           },
           {
-            "header": "17. Michigan Wolverines (1–2)",
-            "meta": "Week 2: W 56–38 at Park City",
-            "body": "Xavier Cerebro’s offense finally broke through to get Michigan into the win column, hanging 56 points on Park City. Giving up 38 keeps the defensive alarm bells ringing, though at least the losing streak is over."
+            "header": "17. Purdue Boilermakers (1–2) — ↓2",
+            "meta": "Week 3: L 0–70 at USC | Prev: 15",
+            "body": "Miller Light’s team has now been outscored 115–3 in its last two games (45–3 to Iowa, 70–0 at USC). Against USC, Purdue managed just 158 total yards and 59 passing yards. It’s getting dark in West Lafayette."
           },
           {
-            "header": "18. Illinois Fighting Illini (0–2)",
-            "meta": "Week 2: Idle",
-            "body": "Jared Peterson’s squad spent Week 2 on the bye dissecting an 0–2 start and conducting a staff-wide audit. With Northwestern reeling and Michigan finally winning, Illinois enters Week 3 at UM Flathead needing signs of life immediately."
+            "header": "18. Illinois Fighting Illini (0–3) — Even",
+            "meta": "Week 3: L 19–31 at UM Flathead | Prev: 18",
+            "body": "Coming off a bye-week staff audit, Jared Peterson’s Illini still couldn’t find a spark, falling 31–19 at UM Flathead. Just 195 yards of offense, 87 passing yards on 13-of-25 passing, and 1-of-6 on third down."
           }
         ]
       },
       "MCAA": {
-        "tag": "Power Rankings • MCAA Year 3 Week 3",
-        "title": "PFT’s Week 3 MCAA Power Rankings",
-        "intro": "Week 2 flipped the MCAA upside down. No undefeated teams remain, Ozark State and Saskatchewan surged to the top at 2–1, and Arrow Rock just authored the upset of the season by walking into Northwestern and stealing a win as a massive underdog.",
+        "tag": "Power Rankings • MCAA Year 3 Week 4",
+        "title": "PFT’s Week 4 MCAA Power Rankings",
+        "intro": "Another wild week in the MCAA. Park City just pulled off the biggest shock of Week 3 by knocking off Michigan State, Manitoba Tech grabbed the Game of the Week trophy, UM Flathead handled Illinois, and Arrow Rock’s magic carriage turned right back into a pumpkin in Lincoln.",
         "items": [
           {
-            "header": "1. Ozark State Hellbenders (2–1)",
-            "meta": "Week 2: W 28–21 vs. Manitoba Tech",
-            "body": "Marty Byrde’s group stacked a second straight win, grinding out a tough 28–21 home victory over Manitoba Tech to take over the top spot in the MCAA. Winning a physical one-score game keeps the Hellbenders riding high heading into Ohio State."
+            "header": "1. Manitoba Tech Mammoth (2–2) — ↑6",
+            "meta": "Week 3: W 29–14 at Eastern Iowa (GOTW) | Prev: 7",
+            "body": "Welcome to the top spot, Jeremy Wade. After taking Ozark State down to the wire in Week 2, Manitoba Tech owned the Week 3 Game of the Week at Eastern Iowa, 29–14. The Mammoth outgained the Falcons 363–230, piled up 21 first downs, and held them to 61 yards rushing."
           },
           {
-            "header": "2. Saskatchewan Harvest (2–1)",
-            "meta": "Week 2: W 45–11 vs. Eastern Iowa",
-            "body": "Ethan Stead’s Harvest responded to their Week 1 loss to Rutgers by annihilating Eastern Iowa 45–11 and easily covering the 13.5-point spread. That’s the kind of bounce-back performance that keeps a team firmly in the conference title chase."
+            "header": "2. Saskatchewan Harvest (2–1) — Even",
+            "meta": "Week 3: Idle | Prev: 2",
+            "body": "Ethan Stead’s Harvest stayed idle in Week 3 after dismantling Eastern Iowa 45–11. Right behind Manitoba Tech with plenty of momentum."
           },
           {
-            "header": "3. Gardner State Prairie Bears (2–1)",
-            "meta": "Week 2: L 19–42 vs. Indiana",
-            "body": "Tron Jones’ squad finally ran out of magic, falling 42–19 at home to an unbeaten Indiana team. No shame in losing to a top-five MDSFL contender, and Gardner State still owns the best resume of the early season."
+            "header": "3. Ozark State Hellbenders (2–2) — ↓2",
+            "meta": "Week 3: L 0–21 at Ohio State | Prev: 1",
+            "body": "Marty Byrde’s squad got shut out 21–0 at Ohio State, yet the tape actually looks decent. Ozark State outgained the Buckeyes 323–303, ran for 196 yards at 6.8 a pop, and converted 7-of-11 on third down. Just couldn’t finish drives."
           },
           {
-            "header": "4. Arrow Rock Jaguars (1–2)",
-            "meta": "Week 2: W 28–23 at Northwestern",
-            "body": "Nobody saw this coming. Darius Whitaker’s Jaguars gave up 63 and 73 points in the first two weeks, walked into Northwestern as a 34.5-point underdog, and walked out with a stunning 28–23 road victory. From dead last to a massive leap up the board."
+            "header": "4. UM Flathead Yellowbellies (2–2) — ↑5",
+            "meta": "Week 3: W 31–19 vs. Illinois | Prev: 9",
+            "body": "Eddie McDawns asked the Flathead faithful to show up after the Nebraska blowout, and his team delivered a 31–19 win over Illinois. The Yellowbellies controlled the game with 376 total yards, 8-of-11 on third down, and three rushing scores."
           },
           {
-            "header": "5. Idaho Highland Craghorns (1–2)",
-            "meta": "Week 2: W 63–21 at North Platte",
-            "body": "Garrett McCall’s Craghorns finally got off the schneid in emphatic fashion, erupting for 63 points on the road at North Platte. After opening 0–2 against Maryland and UCLA, getting a blowout win restores all the confidence in the world."
+            "header": "5. Gardner State Prairie Bears (2–1) — ↓2",
+            "meta": "Week 3: Idle | Prev: 3",
+            "body": "Tron Jones’ group had Week 3 off after falling to Indiana. Still firmly in the top five until someone in the conference knocks them down."
           },
           {
-            "header": "6. Menomonee Wolfpack (1–2)",
-            "meta": "Week 2: L 7–26 vs. Wisconsin",
-            "body": "Michael O’Connell’s team couldn’t find any rhythm against a physical Wisconsin front, falling 26–7 at home after putting up 45 points in Week 1. They’ll look to regroup quickly with Northwestern coming to town."
+            "header": "6. Park City Foxes (1–3) — ↑6",
+            "meta": "Week 3: W 30–27 vs. Michigan State | Prev: 12",
+            "body": "What a response by Minky Binge’s squad. After three straight shootouts where the defense gave up 45+ points, Park City stunned Michigan State 30–27 for its first win of the year. The Foxes put up 462 yards, went 23-of-24 passing for 250 yards and two touchdowns, and owned the fourth quarter 11–6."
           },
           {
-            "header": "7. Manitoba Tech Mammoth (1–2)",
-            "meta": "Week 2: L 21–28 at Ozark State",
-            "body": "Jeremy Wade’s Mammoth went toe-to-toe with the new No. 1 team in the MCAA before falling 28–21 on the road. Covering the 7.5-point spread shows last week’s win over Illinois wasn’t a mirage."
+            "header": "7. Idaho Highland Craghorns (1–2) — ↓2",
+            "meta": "Week 3: Idle | Prev: 5",
+            "body": "Garrett McCall’s Craghorns were idle in Week 3, riding the high of that 63-point road eruption at North Platte."
           },
           {
-            "header": "8. High Plains A&M Mustangs (1–2)",
-            "meta": "Week 2: L 7–42 at USC",
-            "body": "Duke Cormier’s Mustangs ran into a buzzsaw in Los Angeles, getting handled 42–7 by USC. Still, holding a 1–2 mark after opening with three straight road games against MDSFL teams is a tough early gauntlet."
+            "header": "8. High Plains A&M Mustangs (1–2) — Even",
+            "meta": "Week 3: Idle | Prev: 8",
+            "body": "Duke Cormier’s Mustangs got a much-needed bye after surviving a brutal three-game road gauntlet against MDSFL opponents."
           },
           {
-            "header": "9. UM Flathead Yellowbellies (1–2)",
-            "meta": "Week 2: L 3–58 vs. Nebraska (Game of the Week)",
-            "body": "Eddie McDawns’ Yellowbellies got their first Game of the Week spotlight—and immediately got hit by a freight train named Nebraska, 58–3. They’ll try to shake it off at home against an 0–2 Illinois squad in Week 3."
+            "header": "9. Menomonee Wolfpack (1–3) — ↓3",
+            "meta": "Week 3: L 24–42 vs. Northwestern | Prev: 6",
+            "body": "Michael O’Connell’s team ran for 205 yards on just 16 carries (12.8 yards per rush) and averaged 9.4 yards per play against Northwestern—and still lost 42–24 because they only ran 40 plays and went 3-of-9 on third down."
           },
           {
-            "header": "10. Saint Cloud Norsemen (1–2)",
-            "meta": "Week 2: L 7–56 vs. Maryland",
-            "body": "Pete Callahan’s Norsemen had no answers for No. 1 Maryland, falling 56–7 at home after their emotional overtime win over Cheyenne Mountain. Turning the page quickly is the only option here."
+            "header": "10. Cheyenne Mountain Raiders (0–3) — ↑1",
+            "meta": "Week 3: L 28–31 vs. Michigan | Prev: 11",
+            "body": "Jon Gruden’s Raiders nearly pulled off a massive home upset, falling just short to Michigan, 31–28. Running for 186 yards and going 7-of-11 on third down against a Big Ten front earns a bump even in a loss."
           },
           {
-            "header": "11. Cheyenne Mountain Raiders (1–2)",
-            "meta": "Week 2: Idle",
-            "body": "Jon Gruden’s Raiders took the week off to heal up after back-to-back high-scoring losses to open the year. They’ll jump right back into the fire hosting Michigan in Week 3."
+            "header": "11. Saint Cloud Norsemen (1–3) — ↓1",
+            "meta": "Week 3: L 14–21 at Minnesota | Prev: 10",
+            "body": "Pete Callahan’s Norsemen bounced back mentally from the Maryland drubbing and pushed Minnesota to the wire in a 21–14 road loss. Throwing for 247 yards and converting 6-of-16 third downs is real progress, even at 1–3."
           },
           {
-            "header": "12. Park City Foxes (0–3)",
-            "meta": "Week 2: L 38–56 vs. Michigan",
-            "body": "Minky Binge’s offense keeps putting points on the board—38 against Michigan—but the defense has now surrendered 65, 45, and 56 points across three games. You can’t win shootouts when nobody gets a stop."
+            "header": "12. Arrow Rock Jaguars (1–3) — ↓8",
+            "meta": "Week 3: L 0–72 at Nebraska | Prev: 4",
+            "body": "The hangover from beating Northwestern was brutal. Darius Whitaker’s Jaguars got vaporized at Nebraska, 72–0, managing just 201 total yards, 58 rushing yards, and 3-of-12 on third down. Back to the bottom tier."
           },
           {
-            "header": "13. Eastern Iowa Falcons (0–3)",
-            "meta": "Week 2: L 11–45 at Saskatchewan",
-            "body": "Nick Bryson’s Falcons couldn’t carry over their gritty Week 1 effort against Ohio State, getting blown out 45–11 at Saskatchewan. Still searching for consistency on both sides of the ball at 0–3."
+            "header": "13. Eastern Iowa Falcons (0–4) — Even",
+            "meta": "Week 3: L 14–29 vs. Manitoba Tech (GOTW) | Prev: 13",
+            "body": "Nick Bryson’s Falcons dropped the Game of the Week at home to Manitoba Tech, 29–14, mustering only 230 yards and 2-of-8 on third down. Still searching for answers at 0–4."
           },
           {
-            "header": "14. North Platte Express (0–3)",
-            "meta": "Week 2: L 21–63 vs. Idaho Highland",
-            "body": "Billy Baker’s Express surrendered 63 points at home to an 0–2 Idaho Highland team, falling to 0–3. With Rutgers visiting next, the defensive turnaround has to happen immediately."
+            "header": "14. North Platte Express (0–4) — Even",
+            "meta": "Week 3: L 7–37 vs. Rutgers | Prev: 14",
+            "body": "Billy Baker’s Express actually outgained Rutgers 317–271 and moved the chains 20 times, yet still lost 37–7. Until they turn yards into touchdowns instead of empty drives, they stay at No. 14."
           }
         ]
       }
