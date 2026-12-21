@@ -518,20 +518,17 @@
     },
      "betting": {
     "MDSFL": [
-      { "away": "Arrow Rock", "awayLogo": "arrow-rock.png", "awayBg": "#6b1d2f", "home": "Nebraska", "homeLogo": "IMG_6657.png", "homeBg": "#991b1b", "spread": "NEBRASKA -38.5", "ou": "64.5" },
-      { "away": "Michigan", "awayLogo": "IMG_6654.png", "awayBg": "#1e3a8a", "home": "Cheyenne Mountain", "homeLogo": "cheyenne-mountain.png", "homeBg": "#1e3a8a", "spread": "MICHIGAN -6.5", "ou": "67.5" },
-      { "away": "Northwestern", "awayLogo": "IMG_6658.png", "awayBg": "#4c1d95", "home": "Menomonee", "homeLogo": "menomonee.png", "homeBg": "#0f2942", "spread": "NORTHWESTERN -3.5", "ou": "54.5" },
-      { "away": "Saint Cloud", "awayLogo": "saint-cloud.png", "awayBg": "#0284c7", "home": "Minnesota", "homeLogo": "IMG_6656.png", "homeBg": "#5c161e", "spread": "MINNESOTA -28.5", "ou": "48.5" },
-      { "away": "Rutgers", "awayLogo": "IMG_6663.png", "awayBg": "#991b1b", "home": "North Platte", "homeLogo": "north-platte.png", "homeBg": "#991b1b", "spread": "RUTGERS -31.5", "ou": "59.5" },
-      { "away": "Ozark State", "awayLogo": "ozark-state.png", "awayBg": "#14532d", "home": "Ohio State", "homeLogo": "IMG_6659.png", "homeBg": "#111827", "spread": "OHIO STATE -10.5", "ou": "48.5" },
-      { "away": "Michigan State", "awayLogo": "IMG_6655.png", "awayBg": "#14532d", "home": "Park City", "homeLogo": "park-city.png", "homeBg": "#c2410c", "spread": "MICHIGAN STATE -21.5", "ou": "71.5" },
-      { "away": "Illinois", "awayLogo": "IMG_6650.png", "awayBg": "#c2410c", "home": "UM Flathead", "homeLogo": "um-flathead.png", "homeBg": "#d97706", "spread": "UM FLATHEAD -1.5", "ou": "46.5" },
-      { "away": "Purdue", "awayLogo": "IMG_6661.png", "awayBg": "#111827", "home": "USC", "homeLogo": "IMG_6665.png", "homeBg": "#881337", "spread": "USC -24.5", "ou": "58.5" }
-    ],
-    "MCAA": [
-      { "away": "Manitoba Tech", "awayLogo": "manitoba-tech.png", "awayBg": "#1e1b4b", "home": "Eastern Iowa", "homeLogo": "eastern-iowa.png", "homeBg": "#eab308", "spread": "MANITOBA TECH -10.5", "ou": "49.5" }
-    ]
-  },
+        { "away": "Indiana", "awayLogo": "IMG_6651.png", "awayBg": "#7f1d1d", "home": "Northwestern", "homeLogo": "IMG_6658.png", "homeBg": "#4c1d95", "spread": "IND -14.5", "ou": "56.5" },
+        { "away": "Maryland", "awayLogo": "IMG_6653.png", "awayBg": "#450a0a", "home": "Eastern Iowa", "homeLogo": "eastern-iowa.png", "homeBg": "#eab308", "spread": "MD -21.5", "ou": "51.5" },
+        { "away": "USC", "awayLogo": "IMG_6665.png", "awayBg": "#881337", "home": "Michigan State", "homeLogo": "IMG_6655.png", "homeBg": "#14532d", "spread": "USC -4.5", "ou": "58.5" },
+        { "away": "Ohio State", "awayLogo": "IMG_6659.png", "awayBg": "#111827", "home": "UCLA", "homeLogo": "IMG_6664.png", "homeBg": "#0c4a6e", "spread": "UCLA -3.5", "ou": "52.5" },
+        { "away": "Penn State", "awayLogo": "IMG_6662.png", "awayBg": "#0f172a", "home": "Manitoba Tech", "homeLogo": "manitoba-tech.png", "homeBg": "#1e1b4b", "spread": "PSU -6.5", "ou": "54.5" },
+        { "away": "Park City", "awayLogo": "park-city.png", "awayBg": "#c2410c", "home": "Washington", "homeLogo": "IMG_6666.png", "homeBg": "#2e1065", "spread": "WASH -24.5", "ou": "55.5" }
+      ],
+      "MCAA": [
+        { "away": "Arrow Rock", "awayLogo": "arrow-rock.png", "awayBg": "#6b1d2f", "home": "Saint Cloud", "homeLogo": "saint-cloud.png", "homeBg": "#0284c7", "spread": "ARROW ROCK -3.5", "ou": "49.5" }
+      ]
+    },
     "podcast": {
       "tag": "EPISODE 1 • YEAR 3 RECAP",
       "title": "The Deep Dive: How Winless Flathead Shocked Wisconsin",
