@@ -615,17 +615,6 @@
         "ctaUrl": "#recap"
       },
       {
-        "away": "High Plains",
-        "home": "Gardner State",
-        "day": "SAT",
-        "status": "FINAL",
-        "score": "7-38",
-        "gotw": false,
-        "recapNote": "",
-        "ctaLabel": "Stream on Twitch",
-        "ctaUrl": "#recap"
-      },
-      {
         "away": "Maryland",
         "home": "Eastern Iowa",
         "day": "SAT",
@@ -1601,8 +1590,8 @@
         "away": "High Plains",
         "home": "Gardner State",
         "day": "SAT",
-        "status": "TBD",
-        "score": "",
+        "status": "FINAL",
+        "score": "7-38",
         "gotw": false,
         "recapNote": "",
         "ctaLabel": "Stream on Twitch",
