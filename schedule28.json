@@ -651,9 +651,9 @@
         "away": "Wisconsin",
         "home": "Nebraska",
         "day": "SAT",
-        "status": "TBD",
-        "score": "",
-        "gotw": false,
+        "status": "FINAL",
+        "score": "21-35",
+        "gotw": true,
         "recapNote": "",
         "ctaLabel": "Stream on Twitch",
         "ctaUrl": "#recap"
