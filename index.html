@@ -1054,9 +1054,84 @@
             border-radius: 16px;
             padding: 16px;
         }
+
+        /* === TEMPORARY HOLIDAY SNOW === */
+        .snow-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 90;
+            overflow: hidden;
+            display: none;
+        }
+
+        body.holiday-theme .snow-overlay {
+            display: block;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            background: #ffffff;
+            border-radius: 50%;
+            opacity: 0.45;
+            animation-name: snowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10px) translateX(0);
+            }
+            50% {
+                transform: translateY(50vh) translateX(14px);
+            }
+            100% {
+                transform: translateY(105vh) translateX(-10px);
+            }
+        }
+
+        /* Snow accumulation along the top edge of schedule/matchup cards */
+        body.holiday-theme .matchup-card {
+            position: relative;
+            overflow: visible;
+        }
+
+        body.holiday-theme .matchup-card::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: 10px;
+            right: 10px;
+            height: 10px;
+            background: linear-gradient(180deg, #f8fafc 0%, #dbeafe 65%, rgba(219, 234, 254, 0) 100%);
+            border-radius: 10px 10px 4px 4px;
+            box-shadow:
+                0 2px 6px rgba(186, 230, 253, 0.25),
+                18px -2px 0 -1px #f1f5f9;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        body.holiday-theme .matchup-card::after {
+            content: "";
+            position: absolute;
+            top: -7px;
+            left: 18px;
+            width: 44px;
+            height: 8px;
+            background: #f8fafc;
+            border-radius: 50%;
+            opacity: 0.92;
+            pointer-events: none;
+            z-index: 3;
+        }
     </style>
 </head>
 <body>
+    <div id="snow-overlay" class="snow-overlay" aria-hidden="true"></div>
+
     <div class="app-shell">
         <header>
             <div class="header-top">
@@ -1262,7 +1337,8 @@
             "IMG_6664.png",
             "IMG_6666.png"
         ]);
-     const HIDDEN_TEAM_TAB_NAMES = new Set([
+
+        const HIDDEN_TEAM_TAB_NAMES = new Set([
             "boise state",
             "boise state broncos",
             "iowa state",
@@ -1274,10 +1350,8 @@
             "north dakota state",
             "north dakota state bison",
             "ndsu",
-            "oregon state",
             "unlv",
-            "unlv running rebels",
-            "washington state"
+            "unlv running rebels"
         ]);
 
         const FALLBACK_HOME_DATA = {
@@ -2726,7 +2800,32 @@
             }
         }
 
+        function initHolidaySnow() {
+            const now = new Date();
+            const isHoliday = (now.getMonth() === 11) || (now.getMonth() === 0 && now.getDate() <= 2);
+            if (!isHoliday) return;
+
+            document.body.classList.add('holiday-theme');
+            const overlay = document.getElementById('snow-overlay');
+            if (!overlay || overlay.children.length > 0) return;
+
+            const flakeCount = 26;
+            for (let i = 0; i < flakeCount; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                const size = (Math.random() * 3 + 2).toFixed(1);
+                flake.style.width = `${size}px`;
+                flake.style.height = `${size}px`;
+                flake.style.left = `${(Math.random() * 100).toFixed(1)}%`;
+                flake.style.opacity = (Math.random() * 0.4 + 0.2).toFixed(2);
+                flake.style.animationDuration = `${(Math.random() * 9 + 9).toFixed(1)}s`;
+                flake.style.animationDelay = `-${(Math.random() * 12).toFixed(1)}s`;
+                overlay.appendChild(flake);
+            }
+        }
+
         applyAdminAccess();
+        initHolidaySnow();
         renderAllCurrentViews(currentLeague, currentWeek);
 
         loadPortalJson();
