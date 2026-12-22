@@ -40,6 +40,36 @@
   },
   "photos": [
     {
+      "img": "mammoth-illini.png",
+      "tag": "MDSFL",
+      "caption": ""
+    },
+    {
+      "img": "hawkeyes-harvest.png",
+      "tag": "MDSFL",
+      "caption": ""
+    }, 
+    {
+      "img": "jags-lions-catch.png",
+      "tag": "MDSFL",
+      "caption": ""
+    },
+    {
+      "img": "express-crags.png",
+      "tag": "MCAA",
+      "caption": ""
+    },
+    {
+      "img": "craghorns.png",
+      "tag": "MCAA",
+      "caption": ""
+    },
+    {
+      "img": "ducks-crags.png",
+      "tag": "MDSFL",
+      "caption": ""
+    }, 
+    {
       "img": "fieldgoal-attempt.png",
       "tag": "MDSFL",
       "caption": ""
