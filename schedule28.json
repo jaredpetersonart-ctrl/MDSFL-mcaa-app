@@ -743,7 +743,7 @@
         "day": "SAT",
         "status": "TBD",
         "score": "",
-        "gotw": false,
+        "gotw": true,
         "recapNote": "",
         "ctaLabel": "Stream on Twitch",
         "ctaUrl": "#recap"
