@@ -569,16 +569,37 @@
       ]
     },
      "betting": {
-    "MDSFL": [
-        { "away": "Indiana", "awayLogo": "IMG_6651.png", "awayBg": "#7f1d1d", "home": "Northwestern", "homeLogo": "IMG_6658.png", "homeBg": "#4c1d95", "spread": "IND -14.5", "ou": "56.5" },
-        { "away": "Maryland", "awayLogo": "IMG_6653.png", "awayBg": "#450a0a", "home": "Eastern Iowa", "homeLogo": "eastern-iowa.png", "homeBg": "#eab308", "spread": "MD -21.5", "ou": "51.5" },
-        { "away": "USC", "awayLogo": "IMG_6665.png", "awayBg": "#881337", "home": "Michigan State", "homeLogo": "IMG_6655.png", "homeBg": "#14532d", "spread": "USC -4.5", "ou": "58.5" },
-        { "away": "Ohio State", "awayLogo": "IMG_6659.png", "awayBg": "#111827", "home": "UCLA", "homeLogo": "IMG_6664.png", "homeBg": "#0c4a6e", "spread": "UCLA -3.5", "ou": "52.5" },
-        { "away": "Penn State", "awayLogo": "IMG_6662.png", "awayBg": "#0f172a", "home": "Manitoba Tech", "homeLogo": "manitoba-tech.png", "homeBg": "#1e1b4b", "spread": "PSU -6.5", "ou": "54.5" },
-        { "away": "Park City", "awayLogo": "park-city.png", "awayBg": "#c2410c", "home": "Washington", "homeLogo": "IMG_6666.png", "homeBg": "#2e1065", "spread": "WASH -24.5", "ou": "55.5" }
+      "MDSFL": [
+        { "away": "Purdue", "awayLogo": "IMG_6661.png", "awayBg": "#111827", "home": "Illinois", "homeLogo": "IMG_6650.png", "homeBg": "#c2410c", "spread": "ILLINOIS -3.5", "ou": "47.5" },
+        { "away": "Washington", "awayLogo": "IMG_6666.png", "awayBg": "#4c1d95", "home": "Indiana", "homeLogo": "IMG_6651.png", "homeBg": "#991b1b", "spread": "INDIANA -13.5", "ou": "63.5" },
+        { "away": "Wisconsin", "awayLogo": "IMG_6667.png", "awayBg": "#991b1b", "home": "Iowa", "homeLogo": "IMG_6652.png", "homeBg": "#eab308", "spread": "IOWA -10.5", "ou": "52.5" },
+        { "away": "Maryland", "awayLogo": "IMG_6653.png", "awayBg": "#991b1b", "home": "UCLA", "homeLogo": "IMG_6664.png", "homeBg": "#1e3a8a", "spread": "MARYLAND -3.5", "ou": "68.5" },
+        { "away": "Michigan State", "awayLogo": "IMG_6655.png", "awayBg": "#14532d", "home": "Oregon", "homeLogo": "IMG_6660.png", "homeBg": "#14532d", "spread": "OREGON -21.5", "ou": "76.5" },
+        { "away": "Minnesota", "awayLogo": "IMG_6656.png", "awayBg": "#7f1d1d", "home": "Rutgers", "homeLogo": "IMG_6663.png", "homeBg": "#991b1b", "spread": "RUTGERS -6.5", "ou": "51.5" },
+        { "away": "Penn State", "awayLogo": "IMG_6662.png", "awayBg": "#0f2942", "home": "Nebraska", "homeLogo": "IMG_6657.png", "homeBg": "#991b1b", "spread": "NEBRASKA -7.5", "ou": "67.5" },
+        { "away": "Ohio State", "awayLogo": "IMG_6659.png", "awayBg": "#111827", "home": "High Plains", "homeLogo": "high-plain.png", "homeBg": "#0f2942", "spread": "OHIO STATE -17.5", "ou": "56.5" }
       ],
       "MCAA": [
-        { "away": "Arrow Rock", "awayLogo": "arrow-rock.png", "awayBg": "#6b1d2f", "home": "Saint Cloud", "homeLogo": "saint-cloud.png", "homeBg": "#0284c7", "spread": "ARROW ROCK -3.5", "ou": "49.5" }
+        { "away": "Menomonee", "awayLogo": "menomonee.png", "awayBg": "#0f2942", "home": "Cheyenne Mountain", "homeLogo": "cheyenne-mountain.png", "homeBg": "#1e3a8a", "spread": "MENOMONEE -3.5", "ou": "58.5" },
+        { "away": "Eastern Iowa", "awayLogo": "eastern-iowa.png", "awayBg": "#eab308", "home": "Iowa State", "homeLogo": "iowa-state.png", "homeBg": "#991b1b", "spread": "IOWA STATE -24.5", "ou": "53.5" },
+        { "away": "Saint Cloud", "awayLogo": "saint-cloud.png", "awayBg": "#0f2942", "home": "Gardner State", "homeLogo": "gardner-state.png", "homeBg": "#14532d", "spread": "GARDNER STATE -10.5", "ou": "61.5" },
+        { "away": "Boise State", "awayLogo": "boise-state.png", "awayBg": "#1e3a8a", "home": "Idaho Highland", "homeLogo": "idaho-highland.png", "homeBg": "#4c1d95", "spread": "IDAHO HIGHLAND -3.5", "ou": "74.5" },
+        { "away": "North Dakota State", "awayLogo": "ndsu.png", "awayBg": "#14532d", "home": "Manitoba Tech", "homeLogo": "manitoba-tech.png", "homeBg": "#1e1b4b", "spread": "MANITOBA TECH -6.5", "ou": "63.5" },
+        { "away": "North Platte", "awayLogo": "north-platte.png", "awayBg": "#991b1b", "home": "UM Flathead", "homeLogo": "um-flathead.png", "homeBg": "#d97706", "spread": "UM FLATHEAD -14.5", "ou": "52.5" },
+        { "away": "Missouri", "awayLogo": "mizzou.png", "awayBg": "#111827", "home": "Ozark State", "homeLogo": "ozark-state.png", "homeBg": "#14532d", "spread": "OZARK STATE -7.5", "ou": "49.5" },
+        { "away": "Saskatchewan", "awayLogo": "saskatchewan.png", "awayBg": "#14532d", "home": "Park City", "homeLogo": "park-city.png", "homeBg": "#c2410c", "spread": "SASKATCHEWAN -3.5", "ou": "68.5" }
+      ]
+    },
+      "MDSFL": [
+          { "away": "Indiana", "awayLogo": "IMG_6651.png", "awayBg": "#7f1d1d", "home": "Northwestern", "homeLogo": "IMG_6658.png", "homeBg": "#4c1d95", "spread": "IND -14.5", "ou": "56.5" },
+          { "away": "Maryland", "awayLogo": "IMG_6653.png", "awayBg": "#450a0a", "home": "Eastern Iowa", "homeLogo": "eastern-iowa.png", "homeBg": "#eab308", "spread": "MD -21.5", "ou": "51.5" },
+          { "away": "USC", "awayLogo": "IMG_6665.png", "awayBg": "#881337", "home": "Michigan State", "homeLogo": "IMG_6655.png", "homeBg": "#14532d", "spread": "USC -4.5", "ou": "58.5" },
+          { "away": "Ohio State", "awayLogo": "IMG_6659.png", "awayBg": "#111827", "home": "UCLA", "homeLogo": "IMG_6664.png", "homeBg": "#0c4a6e", "spread": "UCLA -3.5", "ou": "52.5" },
+          { "away": "Penn State", "awayLogo": "IMG_6662.png", "awayBg": "#0f172a", "home": "Manitoba Tech", "homeLogo": "manitoba-tech.png", "homeBg": "#1e1b4b", "spread": "PSU -6.5", "ou": "54.5" },
+          { "away": "Park City", "awayLogo": "park-city.png", "awayBg": "#c2410c", "home": "Washington", "homeLogo": "IMG_6666.png", "homeBg": "#2e1065", "spread": "WASH -24.5", "ou": "55.5" }
+        ],
+        "MCAA": [
+          { "away": "Arrow Rock", "awayLogo": "arrow-rock.png", "awayBg": "#6b1d2f", "home": "Saint Cloud", "homeLogo": "saint-cloud.png", "homeBg": "#0284c7", "spread": "ARROW ROCK -3.5", "ou": "49.5" }
       ]
     },
     "podcast": {
