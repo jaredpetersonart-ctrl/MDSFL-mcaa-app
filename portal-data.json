@@ -188,6 +188,17 @@
     ],
      "pressConferences": [
       {
+        "img": "arrow-rock-12-23-26.png",
+        "alt": "Head Coach Darius Whitaker Arrow Rock Postgame Press Conference vs Saint Cloud",
+        "fallbacks": [
+          "news-hero.png",
+          "IMG_6668.png"
+        ],
+        "tag": "Press Conference • Arrow Rock Postgame",
+        "title": "Head Coach Darius Whitaker - Postgame Press Conference (vs. Saint Cloud)",
+        "body": "“I’m going to keep this short. We collapsed big time. Up 21–6 at half you can’t take your foot off the gas and we did just that. Can’t go scoreless in the second half ’til the last minute against a team like that. Stefan Moss had a great game and KJ had a good game with no turnovers, but it wasn’t good enough to win. We move on. Paws up.”"
+      }, 
+      {
         "img": "norsemen-presser-12-23-26.png",
         "alt": "Head Coach Pete Callahan Saint Cloud Norsemen Postgame Press Conference vs Arrow Rock",
         "fallbacks": [
