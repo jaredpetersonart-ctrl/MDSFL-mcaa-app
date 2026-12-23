@@ -568,7 +568,7 @@
         { "trophyName": "The Wasatch-Laramie Classic", "trophyImg": "wasatch-laramie.png", "leftLabel": "Raiders", "leftHelmet": "cheyenne-mountain.png", "rightLabel": "Foxes", "rightHelmet": "park-city.png", "status": "FINAL", "score": "56 - 38", "recap": "" }
       ]
     },
-     "betting": {
+    "betting": {
       "MDSFL": [
         { "away": "Purdue", "awayLogo": "IMG_6661.png", "awayBg": "#111827", "home": "Illinois", "homeLogo": "IMG_6650.png", "homeBg": "#c2410c", "spread": "ILLINOIS -3.5", "ou": "47.5" },
         { "away": "Washington", "awayLogo": "IMG_6666.png", "awayBg": "#4c1d95", "home": "Indiana", "homeLogo": "IMG_6651.png", "homeBg": "#991b1b", "spread": "INDIANA -13.5", "ou": "63.5" },
