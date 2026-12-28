@@ -180,6 +180,17 @@
     ],
     "pressConferences": [
       {
+        "img": "yellowbellies-12-28-26.png",
+        "alt": "Head Coach Eddie McDawns UM Flathead Postgame Press Conference vs Norht Platte",
+        "fallbacks": [
+          "news-hero.png",
+          "IMG_6668.png"
+        ],
+        "tag": "Press Conference • UM-Flathead Postgame",
+        "title": "Head Coach Eddie McDawns - Postgame Press Conference (vs. North Platte)",
+        "body": "”This is what we've been working for, oue first conference win!”"
+      }, 
+      {
         "img": "arrow-rock-12-23-26.png",
         "alt": "Head Coach Darius Whitaker Arrow Rock Postgame Press Conference vs Saint Cloud",
         "fallbacks": [
