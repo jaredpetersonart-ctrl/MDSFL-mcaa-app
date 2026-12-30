@@ -1,21 +1,21 @@
 {
-  "currentWeek": 5,
+  "currentWeek": 6,
   "home": {
     "MDSFL": {
       "heroImg": "mdsfl-holiday-hero.png",
       "heroAlt": "MDSFL Hero Feature",
       "heroFallbacks": ["mdsfl-hero.png", "IMG_6668.png"],
-      "headlineImg": "week-5-gotw.png",
-      "headlineAlt": "Maryland vs. UCLA Week 5 matchup",
+      "headlineImg": "week-6-gotw.png",
+      "headlineAlt": "Iowa vs. USC Week 6 matchup",
       "headlineFallbacks": ["IMG_6668.png"],
       "headlineTag": "MDSFL GAME OF THE WEEK",
-      "headlineTitle": "Number 1 Meets Number 2",
+      "headlineTitle": "The 4-1 Hawkeyes travel to Southern Cal",
       "featuredMatchup": {
-        "weekLabel": "Week 5 Game of the Week",
-        "away": "Maryland",
-        "home": "UCLA",
-        "status": "FINAL",
-        "score": "31-37",
+        "weekLabel": "Week 6 Game of the Week",
+        "away": "Iowa",
+        "home": "USC",
+        "status": "TBD",
+        "score": "",
         "recapUrl": "#schedule"
       }
     },
@@ -23,17 +23,17 @@
       "heroImg": "mcaa-hero.png",
       "heroAlt": "MCAA Hero Feature",
       "heroFallbacks": ["IMG_6668.png"],
-      "headlineImg": "week-5-gotw.png",
-      "headlineAlt": "MDSFL ",
+      "headlineImg": "week-6-mcaa-gotw.png",
+      "headlineAlt": "MCAA ",
       "headlineFallbacks": ["mcaa-hero.png", "IMG_6668.png"],
-      "headlineTag": "NUMBER 1 VS NUMBER 2",
-      "headlineTitle": "Maryland at UCLA",
+      "headlineTag": "NUMBER 1 VS NUMBER 21",
+      "headlineTitle": "UCLA at Gardner State",
       "featuredMatchup": {
-        "weekLabel": "Week 5 Game of the Week",
-        "away": "Maryland",
-        "home": "UCLA",
-        "status": "FINAL",
-        "score": "31-37",
+        "weekLabel": "Week 6 MCAA Game of the Week",
+        "away": "UCLA",
+        "home": "Gardner State",
+        "status": "TBD",
+        "score": "",
         "recapUrl": "#more"
       }
     }
