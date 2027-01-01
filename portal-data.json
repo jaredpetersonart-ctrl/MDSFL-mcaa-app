@@ -40,6 +40,11 @@
   },
   "photos": [
     {
+      "img": "smith-sanoe.png",
+      "tag": "MDSFL",
+      "caption": "Carter Smith hands the ball off to Ansu Sanoe vs High Plains A&M"
+    },
+    {
       "img": "saint-cloud-gardner-state-presser.png",
       "tag": "MCAA",
       "caption": ""
