@@ -165,6 +165,17 @@
     }
   },
   "leagueNews": [
+    {
+      "id": "mdsfl-w6-michigan-northwestern",
+      "author": "Hank Gallagher",
+      "role": "MDSFL Staff Writer",
+      "matchup": "Northwestern @ Michigan",
+      "venue": "Ann Arbor",
+      "final": "27-13",
+      "winner": "Michigan",
+      "photo": "michigan-1-1-27.png",
+      "blurb": "The Maize Rage in Ann Arbor had to sweat out an opening stretch that felt more like a chess match than a breakout, with Northwestern's defense bottling up early lanes and keeping the crowd on edge. Once Michigan settled into its rhythm, though, the Wolverines flipped the script and pulled away for a 27–13 win over the Wildcats, turning a tense afternoon into a full-throated Big House celebration."
+     },
      {
         "headline": "Callahan cautiously optimistic after 34–17 loss at No. 23 Gardner State",
         "author": "Saint Cloud SID Transcript",
