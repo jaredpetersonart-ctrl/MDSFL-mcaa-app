@@ -594,7 +594,7 @@
       "MDSFL": [
         { "trophyName": "Hawkeye State Trophy", "trophyImg": "hawkeye-state.png", "leftLabel": "EASTERN IOWA", "leftHelmet": "eastern-iowa.png", "rightLabel": "IOWA", "rightHelmet": "IMG_6652.png", "status": "TBD", "score": "", "recap": "In-state battle between Eastern Iowa and Iowa." },
         { "trophyName": "Floyd of Rosedale", "trophyImg": "floyd-of-rosedale.png", "leftLabel": "IOWA", "leftHelmet": "IMG_6652.png", "rightLabel": "MINNESOTA", "rightHelmet": "IMG_6656.png", "status": "TBD", "score": "", "recap": "Iowa dominated the Floyd of Rosedale matchup 52-13." },
-        { "trophyName": "George Jewett Trophy", "trophyImg": "george-jewett.png", "leftLabel": "NORTHWESTERN", "leftHelmet": "IMG_6658.png", "rightLabel": "MICHIGAN", "rightHelmet": "IMG_6654.png", "status": "TBD", "score": "", "recap": "Update George Jewett Trophy result when ready." },
+        { "trophyName": "George Jewett Trophy", "trophyImg": "george-jewett.png", "leftLabel": "NORTHWESTERN", "leftHelmet": "IMG_6658.png", "rightLabel": "MICHIGAN", "rightHelmet": "IMG_6654.png", "status": "FINAL", "score": "13 - 27", "recap": "Update George Jewett Trophy result when ready." },
         { "trophyName": "Illibuck Trophy", "trophyImg": "illibuck.png", "leftLabel": "ILLINOIS", "leftHelmet": "IMG_6650.png", "rightLabel": "OHIO STATE", "rightHelmet": "IMG_6659.png", "status": "TBD", "score": "", "recap": "Update Illibuck Trophy result when ready." },
         { "trophyName": "Land of Lincoln Trophy", "trophyImg": "land-of-lincoln.png", "leftLabel": "ILLINOIS", "leftHelmet": "IMG_6650.png", "rightLabel": "NORTHWESTERN", "rightHelmet": "IMG_6658.png", "status": "TBD", "score": "", "recap": "Update Land of Lincoln Trophy result when ready." },
         { "trophyName": "Purdue Cannon", "trophyImg": "purdue-cannon.png", "leftLabel": "ILLINOIS", "leftHelmet": "IMG_6650.png", "rightLabel": "PURDUE", "rightHelmet": "IMG_6661.png", "status": "TBD", "score": "", "recap": "Update Purdue Cannon result when ready." },
@@ -612,13 +612,13 @@
         { "trophyName": "Victory Bell", "trophyImg": "victory-bell.png", "leftLabel": "USC", "leftHelmet": "IMG_6665.png", "rightLabel": "UCLA", "rightHelmet": "IMG_6664.png", "status": "TBD", "score": "", "recap": "Update Victory Bell result when ready." }
       ],
       "MCAA": [
-        { "trophyName": "The Great River Classic", "trophyImg": "great-river.png", "leftLabel": "SAINT CLOUD", "leftHelmet": "saint-cloud.png", "rightLabel": "MENOMONEE", "rightHelmet": "menomonee.png", "status": "FINAL", "score": "21 - 41", "recap": "MCAA divisional trophy archive." },
-        { "trophyName": "The Summit Cup", "trophyImg": "summit-cup.png", "leftLabel": "Craghorns", "leftHelmet": "idaho-highland.png", "rightLabel": "Yellowbellies", "rightHelmet": "um-flathead.png", "status": "FINAL", "score": "31 - 13", "recap": "" },
-        { "trophyName": "The I-80 Iron Classic", "trophyImg": "iron-horse.png", "leftLabel": "High Plain A&M", "leftHelmet": "high-plain.png", "rightLabel": "North Platte", "rightHelmet": "north-platte.png", "status": "FINAL", "score": "13 - 28", "recap": "" },
-        { "trophyName": "The Arrow and Stone Classic", "trophyImg": "arrow-stone.png", "leftLabel": "Jaguars", "leftHelmet": "arrow-rock.png", "rightLabel": "Hellbenders", "rightHelmet": "ozark-state.png", "status": "FINAL", "score": "14 - 39", "recap": "" },
-        { "trophyName": "The Prairie Dominion Classic", "trophyImg": "dominion-grain.png", "leftLabel": "Harvest", "leftHelmet": "saskatchewan.png", "rightLabel": "Mammoth", "rightHelmet": "manitoba-tech.png", "status": "FINAL", "score": "27 - 38", "recap": "" },
+        { "trophyName": "The Great River Classic", "trophyImg": "great-river.png", "leftLabel": "SAINT CLOUD", "leftHelmet": "saint-cloud.png", "rightLabel": "MENOMONEE", "rightHelmet": "menomonee.png", "status": "TBD", "score": "", "recap": "MCAA divisional trophy archive." },
+        { "trophyName": "The Summit Cup", "trophyImg": "summit-cup.png", "leftLabel": "Craghorns", "leftHelmet": "idaho-highland.png", "rightLabel": "Yellowbellies", "rightHelmet": "um-flathead.png", "status": "TBD", "score": "", "recap": "" },
+        { "trophyName": "The I-80 Iron Classic", "trophyImg": "iron-horse.png", "leftLabel": "High Plain A&M", "leftHelmet": "high-plain.png", "rightLabel": "North Platte", "rightHelmet": "north-platte.png", "status": "TBD", "score": "", "recap": "" },
+        { "trophyName": "The Arrow and Stone Classic", "trophyImg": "arrow-stone.png", "leftLabel": "Jaguars", "leftHelmet": "arrow-rock.png", "rightLabel": "Hellbenders", "rightHelmet": "ozark-state.png", "status": "TBD", "score": "", "recap": "" },
+        { "trophyName": "The Prairie Dominion Classic", "trophyImg": "dominion-grain.png", "leftLabel": "Harvest", "leftHelmet": "saskatchewan.png", "rightLabel": "Mammoth", "rightHelmet": "manitoba-tech.png", "status": "TBD", "score": "", "recap": "" },
         { "trophyName": "The Tallgrass Classic", "trophyImg": "tallgrass-classic.png", "leftLabel": "Falcons", "leftHelmet": "eastern-iowa.png", "rightLabel": "Prairie Bears", "rightHelmet": "gardner-state.png", "status": "TBD", "score": "", "recap": "" },
-        { "trophyName": "The Wasatch-Laramie Classic", "trophyImg": "wasatch-laramie.png", "leftLabel": "Raiders", "leftHelmet": "cheyenne-mountain.png", "rightLabel": "Foxes", "rightHelmet": "park-city.png", "status": "FINAL", "score": "56 - 38", "recap": "" }
+        { "trophyName": "The Wasatch-Laramie Classic", "trophyImg": "wasatch-laramie.png", "leftLabel": "Raiders", "leftHelmet": "cheyenne-mountain.png", "rightLabel": "Foxes", "rightHelmet": "park-city.png", "status": "TBD", "score": "", "recap": "" }
       ]
     },
      "betting": {
